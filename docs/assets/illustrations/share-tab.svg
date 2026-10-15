@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img">
+<title>Share one browser tab: friends see it live, with its sound</title>
+<style>
+.sweep-a { transform-origin: 140px -20px; animation: swa 9s ease-in-out infinite alternate; }
+.sweep-b { transform-origin: 500px -20px; animation: swb 9s ease-in-out infinite alternate; }
+@keyframes swa { from { transform: rotate(-10deg); } to { transform: rotate(8deg); } }
+@keyframes swb { from { transform: rotate(10deg); } to { transform: rotate(-8deg); } }
+.live { animation: pulse 1.6s ease-in-out infinite; } @keyframes pulse { 50% { opacity: .25; } }
+.flow { stroke-dasharray: 3 6; animation: flow 1.2s linear infinite; } @keyframes flow { to { stroke-dashoffset: -18; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<defs>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#cfd5dd" stroke-opacity=".35" stroke-width=".6"/></pattern>
+  <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f8796" stop-opacity=".22"/><stop offset="1" stop-color="#6f8796" stop-opacity="0"/></linearGradient>
+</defs>
+<rect x=".5" y=".5" width="639" height="399" rx="18" fill="#f6f7f9" stroke="#cfd5dd"/>
+<rect x="1" y="1" width="638" height="398" rx="18" fill="url(#grid)"/>
+<path class="sweep-a" d="M130 -20h20L300 400H40Z" fill="url(#beam)"/><path class="sweep-b" d="M490 -20h20L580 400H330Z" fill="url(#beam)"/>
+<g transform="translate(40 70)">
+  <rect width="384" height="260" rx="12" fill="#ffffff" stroke="#cfd5dd" stroke-width="1.5"/>
+  <path d="M0 30H384" stroke="#cfd5dd" stroke-width="1.5"/>
+  <circle cx="16" cy="15" r="3.5" fill="#cfd5dd"/><circle cx="28" cy="15" r="3.5" fill="#cfd5dd"/><circle cx="40" cy="15" r="3.5" fill="#cfd5dd"/>
+  <rect x="56" y="8" width="220" height="14" rx="7" fill="#e7ebf0"/>
+  <text x="66" y="18.5" font-size="9.5" fill="#6b7684" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">the tab you share</text>
+  <rect x="18" y="46" width="161.28" height="12" rx="4" fill="#e7ebf0"/>
+  <rect x="18" y="66" width="230.39999999999998" height="7" rx="3.5" fill="#e7ebf0"/>
+  <rect x="18" y="80" width="199.68" height="7" rx="3.5" fill="#e7ebf0"/>
+  <rect x="18" y="100" width="153.60000000000002" height="140" rx="8" fill="#e7ebf0" opacity=".7"/>
+  <rect x="172.8" y="100" width="192" height="66" rx="8" fill="#e7ebf0" opacity=".5"/>
+  <rect x="172.8" y="174" width="192" height="66" rx="8" fill="#e7ebf0" opacity=".5"/>
+</g>
+<g transform="translate(330 56)"><rect width="74" height="24" rx="12" fill="#ffffff" stroke="#cfd5dd"/><circle class="live" cx="16" cy="12" r="4.5" fill="#3f6d69"/><text x="28" y="16.5" font-size="11" font-weight="700" fill="#2b3542" letter-spacing=".08em" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">LIVE</text></g>
+<g transform="translate(482 86)"><rect width="118" height="76" rx="9" fill="#ffffff" stroke="#cfd5dd" stroke-width="1.5"/><rect x="8" y="8" width="102" height="52" rx="5" fill="#e7ebf0"/><rect x="14" y="14" width="40" height="6" rx="3" fill="#cfd5dd"/><circle cx="102" cy="68" r="3" fill="#7fb2a8"/></g>
+<path class="flow" d="M424 200 C450 200 450 124 482 124" fill="none" stroke="#3f6d69" stroke-width="1.5"/><g transform="translate(482 182)"><rect width="118" height="76" rx="9" fill="#ffffff" stroke="#cfd5dd" stroke-width="1.5"/><rect x="8" y="8" width="102" height="52" rx="5" fill="#e7ebf0"/><rect x="14" y="14" width="40" height="6" rx="3" fill="#cfd5dd"/><circle cx="102" cy="68" r="3" fill="#c7a0a8"/></g>
+<path class="flow" d="M424 200 C450 200 450 220 482 220" fill="none" stroke="#3f6d69" stroke-width="1.5"/><g transform="translate(482 278)"><rect width="118" height="76" rx="9" fill="#ffffff" stroke="#cfd5dd" stroke-width="1.5"/><rect x="8" y="8" width="102" height="52" rx="5" fill="#e7ebf0"/><rect x="14" y="14" width="40" height="6" rx="3" fill="#cfd5dd"/><circle cx="102" cy="68" r="3" fill="#b8ad8a"/></g>
+<path class="flow" d="M424 200 C450 200 450 316 482 316" fill="none" stroke="#3f6d69" stroke-width="1.5"/>
+</svg>

@@ -33,7 +33,7 @@
     "core": "node scripts/sync-core.mjs",
     "core:check": "node scripts/sync-core.mjs --check",
     "art": "node scripts/art/build-art.mjs",
-    "art:png": "node scripts/art/render-png.mjs",
+    "art:png": "node scripts/art/render-png.mjs --previews --hero",
     "site": "node scripts/site/build-site.mjs",
     "site:check": "node scripts/site/build-site.mjs --check && node scripts/site/check-links.mjs",
     "pack:extension": "node scripts/pack-extension.mjs",

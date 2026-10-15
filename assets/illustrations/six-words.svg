@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 380" width="612" height="380" role="img">
+<title>Invite with six words or a QR code, then compare six confirmation words</title>
+<style>
+.tile { animation: rise .6s cubic-bezier(.2,.8,.2,1) both; }
+.t0 { animation-delay: 0s; }
+.t1 { animation-delay: 0.15s; }
+.t2 { animation-delay: 0.3s; }
+.t3 { animation-delay: 0.44999999999999996s; }
+.t4 { animation-delay: 0.6s; }
+.t5 { animation-delay: 0.75s; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+.ok { stroke-dasharray: 30; stroke-dashoffset: 30; animation: draw 4s ease-in-out infinite; }
+@keyframes draw { 40%, 100% { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<defs>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#cfd5dd" stroke-opacity=".35" stroke-width=".6"/></pattern>
+  <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f8796" stop-opacity=".22"/><stop offset="1" stop-color="#6f8796" stop-opacity="0"/></linearGradient>
+</defs>
+<rect x=".5" y=".5" width="611" height="379" rx="18" fill="#f6f7f9" stroke="#cfd5dd"/>
+<rect x="1" y="1" width="610" height="378" rx="18" fill="url(#grid)"/>
+<text x="60" y="78" font-size="15" font-weight="650" fill="#2b3542" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Six words, or a QR code</text>
+<text x="60" y="96" font-size="12" fill="#6b7684" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">No link and no account</text>
+<g class="tile t0"><rect x="60" y="108" width="100" height="48" rx="10" fill="#ffffff" stroke="#cfd5dd" stroke-width="1.5"/><text x="72" y="137" font-size="10" fill="#6b7684" font-family="ui-monospace, Menlo, Consolas, monospace">1</text><text x="86" y="138" font-size="16" font-weight="600" fill="#2b3542" font-family="ui-monospace, Menlo, Consolas, monospace">dance</text></g><g class="tile t1"><rect x="172" y="108" width="100" height="48" rx="10" fill="#ffffff" stroke="#cfd5dd" stroke-width="1.5"/><text x="184" y="137" font-size="10" fill="#6b7684" font-family="ui-monospace, Menlo, Consolas, monospace">2</text><text x="198" y="138" font-size="16" font-weight="600" fill="#2b3542" font-family="ui-monospace, Menlo, Consolas, monospace">rose</text></g><g class="tile t2"><rect x="284" y="108" width="100" height="48" rx="10" fill="#ffffff" stroke="#cfd5dd" stroke-width="1.5"/><text x="296" y="137" font-size="10" fill="#6b7684" font-family="ui-monospace, Menlo, Consolas, monospace">3</text><text x="310" y="138" font-size="16" font-weight="600" fill="#2b3542" font-family="ui-monospace, Menlo, Consolas, monospace">velvet</text></g><g class="tile t3"><rect x="60" y="170" width="100" height="48" rx="10" fill="#ffffff" stroke="#cfd5dd" stroke-width="1.5"/><text x="72" y="199" font-size="10" fill="#6b7684" font-family="ui-monospace, Menlo, Consolas, monospace">4</text><text x="86" y="200" font-size="16" font-weight="600" fill="#2b3542" font-family="ui-monospace, Menlo, Consolas, monospace">moon</text></g><g class="tile t4"><rect x="172" y="170" width="100" height="48" rx="10" fill="#ffffff" stroke="#cfd5dd" stroke-width="1.5"/><text x="184" y="199" font-size="10" fill="#6b7684" font-family="ui-monospace, Menlo, Consolas, monospace">5</text><text x="198" y="200" font-size="16" font-weight="600" fill="#2b3542" font-family="ui-monospace, Menlo, Consolas, monospace">silver</text></g><g class="tile t5"><rect x="284" y="170" width="100" height="48" rx="10" fill="#ffffff" stroke="#cfd5dd" stroke-width="1.5"/><text x="296" y="199" font-size="10" fill="#6b7684" font-family="ui-monospace, Menlo, Consolas, monospace">6</text><text x="310" y="200" font-size="16" font-weight="600" fill="#2b3542" font-family="ui-monospace, Menlo, Consolas, monospace">swing</text></g>
+<g transform="translate(424 104)"><rect width="128" height="128" rx="14" fill="#fff" stroke="#cfd5dd"/><g transform="translate(12 12)"><rect x="0" y="0" width="28" height="28" rx="4" fill="none" stroke="#0b0f17" stroke-width="5"/><rect x="9" y="9" width="10" height="10" rx="2" fill="#0b0f17"/><rect x="76" y="0" width="28" height="28" rx="4" fill="none" stroke="#0b0f17" stroke-width="5"/><rect x="85" y="9" width="10" height="10" rx="2" fill="#0b0f17"/><rect x="0" y="76" width="28" height="28" rx="4" fill="none" stroke="#0b0f17" stroke-width="5"/><rect x="9" y="85" width="10" height="10" rx="2" fill="#0b0f17"/><path d="M32 0h8v8h-8zM56 0h8v8h-8zM64 0h8v8h-8zM48 8h8v8h-8zM32 16h8v8h-8zM48 16h8v8h-8zM56 16h8v8h-8zM64 16h8v8h-8zM40 24h8v8h-8zM48 24h8v8h-8zM0 32h8v8h-8zM16 32h8v8h-8zM32 32h8v8h-8zM40 32h8v8h-8zM56 32h8v8h-8zM64 32h8v8h-8zM80 32h8v8h-8zM96 32h8v8h-8zM16 40h8v8h-8zM24 40h8v8h-8zM40 40h8v8h-8zM80 40h8v8h-8zM88 40h8v8h-8zM0 48h8v8h-8zM8 48h8v8h-8zM16 48h8v8h-8zM40 48h8v8h-8zM48 48h8v8h-8zM56 48h8v8h-8zM64 48h8v8h-8zM72 48h8v8h-8zM80 48h8v8h-8zM24 56h8v8h-8zM32 56h8v8h-8zM48 56h8v8h-8zM88 56h8v8h-8zM96 56h8v8h-8zM0 64h8v8h-8zM40 64h8v8h-8zM56 64h8v8h-8zM64 64h8v8h-8zM32 72h8v8h-8zM40 72h8v8h-8zM64 72h8v8h-8zM72 72h8v8h-8zM80 72h8v8h-8zM88 72h8v8h-8zM96 72h8v8h-8zM48 80h8v8h-8zM56 80h8v8h-8zM72 80h8v8h-8zM80 80h8v8h-8zM32 88h8v8h-8zM40 88h8v8h-8zM48 88h8v8h-8zM64 88h8v8h-8zM96 88h8v8h-8zM56 96h8v8h-8zM64 96h8v8h-8zM80 96h8v8h-8zM88 96h8v8h-8z" fill="#0b0f17"/></g></g>
+<g transform="translate(60 268)"><rect width="492" height="78" rx="14" fill="#ffffff" stroke="#cfd5dd" stroke-width="1.5"/>
+<text x="18" y="30" font-size="12.5" font-weight="600" fill="#2b3542" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Both screens show the same six confirmation words</text>
+<text x="18" y="54" font-size="12" fill="#6b7684" font-family="ui-monospace, Menlo, Consolas, monospace">echo  light  step  turn  floor  music</text>
+<circle cx="452" cy="39" r="18" fill="none" stroke="#3f6d69" stroke-width="1.5"/><path class="ok" d="m443 39 6 6 12-12" fill="none" stroke="#3f6d69" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>
