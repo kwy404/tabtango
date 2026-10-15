@@ -1,0 +1,53 @@
+{
+  "name": "tabtango",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Browse a tab together with friends, peer to peer in the browser, with live cursors, voice and chat.",
+  "keywords": [
+    "webrtc",
+    "peer to peer",
+    "co browsing",
+    "screen sharing",
+    "live cursors",
+    "browser extension"
+  ],
+  "homepage": "https://kwy404.github.io/tabtango/",
+  "bugs": {
+    "url": "https://github.com/kwy404/tabtango/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kwy404/tabtango.git"
+  },
+  "license": "MIT",
+  "author": "Alexandre Kohler (https://github.com/kwy404)",
+  "type": "module",
+  "engines": {
+    "node": ">=18.18"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "rules": "node scripts/check-rules.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "core": "node scripts/sync-core.mjs",
+    "core:check": "node scripts/sync-core.mjs --check",
+    "art": "node scripts/art/build-art.mjs",
+    "art:png": "node scripts/art/render-png.mjs",
+    "site": "node scripts/site/build-site.mjs",
+    "site:check": "node scripts/site/build-site.mjs --check && node scripts/site/check-links.mjs",
+    "pack:extension": "node scripts/pack-extension.mjs",
+    "e2e": "node test/e2e.mjs",
+    "qa": "node test/qa-shots.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@scure/bip39": "^2.4.0",
+    "eslint": "^9.39.5",
+    "globals": "^17.13.0",
+    "jsqr": "^1.4.0",
+    "playwright-core": "1.62.1",
+    "vitest": "^3.2.7"
+  }
+}

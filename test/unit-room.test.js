@@ -1,0 +1,108 @@
+import { describe, expect, it } from 'vitest';
+import { BEFORE_ADMIT, CHAT_MAX, FROM_GUEST, GUEST_SEATS, MAX_PEOPLE, Roster, cleanChat, cleanName, message, parseMessage } from '../src/room.js';
+import { safeFollowUrl, samePage } from '../src/follow.js';
+
+describe('roster', () => {
+  it('holds up to 5 people, the host in seat 0', () => {
+    expect(MAX_PEOPLE).toBe(5);
+    expect(GUEST_SEATS).toBe(4);
+    const r = new Roster({ id: 'h', name: 'Ana' });
+    expect(r.bySlot(0).name).toBe('Ana');
+    for (const id of ['a', 'b', 'c', 'd']) expect(r.seat(id, id.toUpperCase())).not.toBeNull();
+    expect(r.seatsLeft()).toBe(0);
+    expect(r.seat('e', 'E')).toBeNull();
+    expect([...r.people.values()].map((p) => p.slot)).toEqual([0, 1, 2, 3, 4]);
+  });
+
+  it('reuses the lowest free seat and gives the same seat to a repeated id', () => {
+    const r = new Roster({ id: 'h', name: 'Ana' });
+    r.seat('a', 'A');
+    r.seat('b', 'B');
+    r.remove('a');
+    expect(r.seat('c', 'C').slot).toBe(1);
+    expect(r.seat('c', 'Other').slot).toBe(1);
+  });
+
+  it('lists only people who were let in, and never removes the host', () => {
+    const r = new Roster({ id: 'h', name: 'Ana' });
+    r.seat('a', 'Bia');
+    expect(r.publicList().map((p) => p.name)).toEqual(['Ana']);
+    expect(r.admitted()).toHaveLength(0);
+    r.admit('a');
+    expect(r.publicList()).toEqual([
+      { slot: 0, name: 'Ana', host: true, muted: true },
+      { slot: 1, name: 'Bia', host: false, muted: true },
+    ]);
+    expect(r.remove('h')).toBeNull();
+    expect(r.admit('h')).toBe(false);
+  });
+
+  it('cleans names and chat', () => {
+    expect(cleanName('  Bia\u0000\n  Souza  ')).toBe('Bia Souza');
+    expect(cleanName('', 'Guest')).toBe('Guest');
+    expect(cleanName('x'.repeat(80))).toHaveLength(24);
+    expect(cleanChat('one\r\n\n\n\ntwo\u0007')).toBe('one\n\ntwo');
+    expect(cleanChat('y'.repeat(900))).toHaveLength(CHAT_MAX);
+  });
+});
+
+describe('control messages', () => {
+  it('round trips the message types', () => {
+    expect(parseMessage(message('hello', { name: ' Caio ' }))).toEqual({ t: 'hello', name: 'Caio' });
+    expect(parseMessage(message('chat', { text: 'hi', id: 'm1', slot: 2, at: 5 }))).toEqual({ t: 'chat', text: 'hi', id: 'm1', slot: 2, at: 5 });
+    expect(parseMessage(message('stage', { live: true, audio: false, w: 1280, h: 720 }))).toEqual({ t: 'stage', live: true, audio: false, w: 1280, h: 720 });
+    expect(parseMessage(message('welcome', { slot: 3, room: 'r' }))).toEqual({ t: 'welcome', slot: 3, room: 'r' });
+  });
+
+  it('rejects junk, unknown types and inherited names', () => {
+    expect(parseMessage('not json')).toBeNull();
+    expect(parseMessage(message('nope'))).toBeNull();
+    expect(parseMessage(message('constructor'))).toBeNull();
+    expect(parseMessage(message('toString'))).toBeNull();
+    expect(parseMessage(message('chat', { text: '   ' }))).toBeNull();
+    expect(parseMessage(message('welcome', { slot: 9 }))).toBeNull();
+    expect(parseMessage('x'.repeat(9000))).toBeNull();
+    expect(parseMessage(42)).toBeNull();
+  });
+
+  it('checks the media map mids and seats', () => {
+    const m = parseMessage(message('media', { map: { tab: '0', tabAudio: '1', voice: '2', voices: { 3: 2, 'bad mid!': 1, 4: 99 } } }));
+    expect(m.map).toEqual({ tab: '0', tabAudio: '1', voice: '2', voices: { 3: 2 } });
+  });
+
+  it('checks the people list', () => {
+    const m = parseMessage(message('people', { people: [{ slot: 0, name: 'Ana', host: true }, { slot: 7, name: 'x' }, null] }));
+    expect(m.people).toEqual([{ slot: 0, name: 'Ana', host: true, muted: false }]);
+  });
+
+  it('limits what guests may send', () => {
+    expect(FROM_GUEST.has('chat')).toBe(true);
+    expect(FROM_GUEST.has('people')).toBe(false);
+    expect(FROM_GUEST.has('follow')).toBe(false);
+    expect(BEFORE_ADMIT.has('chat')).toBe(false);
+  });
+});
+
+describe('follow me addresses', () => {
+  it('passes ordinary web pages and removes user names and passwords', () => {
+    expect(safeFollowUrl('https://example.com/a?b=1#c')).toEqual({ href: 'https://example.com/a?b=1#c', host: 'example.com', path: '/a?b=1' });
+    expect(safeFollowUrl('https://ana:secret@example.com/').href).toBe('https://example.com/');
+    expect(safeFollowUrl('http://localhost:8080/').host).toBe('localhost:8080');
+  });
+
+  it('can drop the query string and fragment', () => {
+    expect(safeFollowUrl('https://example.com/p?token=abc#x', { dropQuery: true }).href).toBe('https://example.com/p');
+  });
+
+  it('refuses anything that is not a web page', () => {
+    for (const bad of ['javascript:alert(1)', 'data:text/html,hi', 'file:///etc/passwd', 'about:blank', 'ftp://example.com', 'not a url', '', null, `https://example.com/${'a'.repeat(3000)}`]) {
+      expect(safeFollowUrl(bad)).toBeNull();
+    }
+  });
+
+  it('compares pages without the fragment', () => {
+    expect(samePage('https://a.com/x#1', 'https://a.com/x#2')).toBe(true);
+    expect(samePage('https://a.com/x', 'https://a.com/y')).toBe(false);
+    expect(samePage('bad', 'https://a.com/')).toBe(false);
+  });
+});
