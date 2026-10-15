@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>tabtango</title>
+  <meta name="description" content="Share a browser tab with up to four friends, peer to peer. They watch live, talk, chat and point with their own cursors.">
+  <meta name="theme-color" content="#06080d">
+  <meta name="color-scheme" content="dark light">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..700&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.0/dist/monsoon.min.css">
+  <link rel="stylesheet" href="app.css">
+  <script>
+    // Dark unless the person picked light before (Voodoo.js keeps the choice in voodoo:theme).
+    (function () {
+      try {
+        var t = localStorage.getItem('voodoo:theme');
+        if (t && t.charAt(0) === '"') t = JSON.parse(t);
+        var r = document.documentElement;
+        r.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+        r.style.colorScheme = t === 'light' ? 'light' : 'dark';
+      } catch (e) {}
+    })();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/voodoojs@1.0.0/dist/voodoo.full.min.js" data-manual defer></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body class="tt">
+  <svg width="0" height="0" class="sprite" aria-hidden="true">
+    <defs>
+      <symbol id="i-tab" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 9h18M7 5v4"/></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M12 15V9.5M9.5 11.5 12 9l2.5 2.5"/></symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></symbol>
+      <symbol id="i-pointer" viewBox="0 0 24 24"><path d="M5 3.5 18.5 12l-6 1.4L9.5 20z"/></symbol>
+      <symbol id="i-laser" viewBox="0 0 24 24"><path d="M4 20c4-1 6-4 8-8s4-6.5 8-8"/><circle cx="20" cy="4" r="1.6"/></symbol>
+      <symbol id="i-hide" viewBox="0 0 24 24"><path d="M5 3.5 18.5 12l-6 1.4L9.5 20z"/><path d="M3 21 21 3"/></symbol>
+      <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol>
+      <symbol id="i-mic-off" viewBox="0 0 24 24"><path d="M15 9.5V6a3 3 0 0 0-5.7-1.3M9 9v2a3 3 0 0 0 4.6 2.5M5.5 11a6.5 6.5 0 0 0 10.4 5.2M18.5 11c0 .8-.1 1.5-.4 2.2M12 17.5V21M3 3l18 18"/></symbol>
+      <symbol id="i-invite" viewBox="0 0 24 24"><path d="M4 7.5A1.5 1.5 0 0 1 5.5 6h13A1.5 1.5 0 0 1 20 7.5v2a2.5 2.5 0 0 0 0 5v2a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 16.5v-2a2.5 2.5 0 0 0 0-5z"/><path d="M14.5 6v12" stroke-dasharray="1.5 2"/></symbol>
+      <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M15.5 14.2A4.6 4.6 0 0 1 21 19"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V16H6.5A2.5 2.5 0 0 1 4 13.5z"/></symbol>
+      <symbol id="i-follow" viewBox="0 0 24 24"><path d="M7 4c-1.8 0-3 1.6-3 3.6 0 2.3 1.4 4.4 3 4.4s2.2-1.6 2.2-3.6C9.2 6 8.6 4 7 4zM16.5 9c-1.6 0-2.4 1.8-2.4 3.6 0 1.9.8 3.6 2.4 3.6s3.1-2.1 3.1-4.4c0-1.6-1.3-2.8-3.1-2.8z"/><path d="M5.5 15.5 7 18M15 19.5l1.6 1.5"/></symbol>
+      <symbol id="i-leave" viewBox="0 0 24 24"><path d="M14 4h4.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H14M10 8l-4 4 4 4M6 12h10"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2M20 14v2M14 20h2M18 18h2v2"/></symbol>
+      <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M9 4.5h2.5a1.5 1.5 0 1 1 3 0H17A1.5 1.5 0 0 1 18.5 6v2.5a1.5 1.5 0 1 1 0 3V14a1.5 1.5 0 0 1-1.5 1.5h-2.5a1.5 1.5 0 1 0-3 0H9A1.5 1.5 0 0 1 7.5 14v-2.5a1.5 1.5 0 1 0 0-3V6A1.5 1.5 0 0 1 9 4.5z"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12 20 4l-4 16-4-6.5z"/><path d="M12 13.5 20 4"/></symbol>
+      <symbol id="i-open" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></symbol>
+      <symbol id="i-door" viewBox="0 0 24 24"><path d="M6 20V5.5A1.5 1.5 0 0 1 7.5 4h9A1.5 1.5 0 0 1 18 5.5V20M4 20h16"/><circle cx="14.5" cy="12.5" r=".9"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">{ t('app.skip') }</a>
+
+  <header class="bar">
+    <a class="brand" href="../" aria-label="tabtango home">
+      <img src="../assets/brand/mark.svg" width="30" height="30" alt="">
+      <span>tabtango</span>
+    </a>
+    <span class="bar-room" v-show="$store.tt.screen === 'room'">
+      <span class="status status-online status-sm"></span>
+      <span>{ $store.tt.role === 'host' ? t('room.host') : ($store.tt.roomName || 'tabtango') }</span>
+      <span class="bar-count" data-count>{ t('room.count', { n: $store.tt.count }) }</span>
+    </span>
+    <span class="bar-gap"></span>
+    <div class="segmented segmented-sm lang" role="radiogroup" :aria-label="t('app.lang')">
+      <label class="segmented-item"><input type="radio" name="lang" value="en" :checked="$store.tt.lang === 'en'" @change="act.setLang('en')"> EN</label>
+      <label class="segmented-item"><input type="radio" name="lang" value="pt" :checked="$store.tt.lang === 'pt'" @change="act.setLang('pt')"> PT</label>
+    </div>
+    <button class="btn btn-ghost btn-sm btn-square icon-btn theme-btn" type="button" v-theme-toggle :aria-label="t('app.theme')">
+      <svg class="ic ic-moon"><use href="#i-moon"/></svg><svg class="ic ic-sun"><use href="#i-sun"/></svg>
+    </button>
+    <button class="btn btn-ghost btn-sm btn-square icon-btn" type="button" @click="act.openSettings()" :aria-label="t('app.settings')" :title="t('app.settings')">
+      <svg class="ic"><use href="#i-gear"/></svg>
+    </button>
+  </header>
+
+  <div class="notices" role="status">
+    <p class="notice" v-show="!$store.tt.online">{ t('app.offline') }</p>
+    <p class="notice" v-show="$store.tt.online && $store.tt.stun.state === 'fail'">{ t('app.stunFail') }</p>
+  </div>
+
+  <main id="main" tabindex="-1">
+    <!-- Home: one choice, host or join -->
+    <section class="home" v-show="$store.tt.screen === 'home'" aria-labelledby="home-title">
+      <div class="home-head reveal">
+        <h1 id="home-title" class="display">{ t('home.title') }</h1>
+        <p class="lead">{ t('home.lead') }</p>
+        <div class="field name-field">
+          <label class="label" for="name">{ t('home.name') }</label>
+          <input id="name" class="input input-lg" maxlength="24" autocomplete="nickname" v-model="$store.tt.name" :placeholder="t('home.namePh')">
+        </div>
+      </div>
+
+      <div class="home-cards">
+        <article class="choice reveal">
+          <div class="choice-icon"><svg class="ic"><use href="#i-share"/></svg></div>
+          <h2>{ t('home.host') }</h2>
+          <p class="muted">{ t('home.hostHint') }</p>
+          <button id="start" class="btn btn-primary btn-lg btn-block" type="button" @click="act.startRoom()" :disabled="!$store.tt.canShare">
+            <svg class="ic"><use href="#i-share"/></svg> { t('home.host') }
+          </button>
+          <p class="hint warn" v-show="!$store.tt.canShare">{ t('stage.unsupported') }</p>
+        </article>
+
+        <article class="choice reveal">
+          <div class="choice-icon"><svg class="ic"><use href="#i-invite"/></svg></div>
+          <h2>{ t('home.join') }</h2>
+          <p class="muted">{ t('home.joinHint') }</p>
+          <form class="words-form" @submit.prevent="act.join()" autocomplete="off">
+            <div class="word-grid" :data-state="$store.tt.join.status">
+              <label class="word" :class="act.wordState(0)"><span>1</span><input id="word-0" :aria-label="t('home.word', { n: 1 })" autocapitalize="none" spellcheck="false" .value="$store.tt.join.words[0]" @input="act.wordInput(0, $event)" @keydown="act.wordKey(0, $event)"></label>
+              <label class="word" :class="act.wordState(1)"><span>2</span><input id="word-1" :aria-label="t('home.word', { n: 2 })" autocapitalize="none" spellcheck="false" .value="$store.tt.join.words[1]" @input="act.wordInput(1, $event)" @keydown="act.wordKey(1, $event)"></label>
+              <label class="word" :class="act.wordState(2)"><span>3</span><input id="word-2" :aria-label="t('home.word', { n: 3 })" autocapitalize="none" spellcheck="false" .value="$store.tt.join.words[2]" @input="act.wordInput(2, $event)" @keydown="act.wordKey(2, $event)"></label>
+              <label class="word" :class="act.wordState(3)"><span>4</span><input id="word-3" :aria-label="t('home.word', { n: 4 })" autocapitalize="none" spellcheck="false" .value="$store.tt.join.words[3]" @input="act.wordInput(3, $event)" @keydown="act.wordKey(3, $event)"></label>
+              <label class="word" :class="act.wordState(4)"><span>5</span><input id="word-4" :aria-label="t('home.word', { n: 5 })" autocapitalize="none" spellcheck="false" .value="$store.tt.join.words[4]" @input="act.wordInput(4, $event)" @keydown="act.wordKey(4, $event)"></label>
+              <label class="word" :class="act.wordState(5)"><span>6</span><input id="word-5" :aria-label="t('home.word', { n: 6 })" autocapitalize="none" spellcheck="false" .value="$store.tt.join.words[5]" @input="act.wordInput(5, $event)" @keydown="act.wordKey(5, $event)"></label>
+            </div>
+            <p class="hint warn" role="alert" v-show="$store.tt.join.status === 'error'">{ t($store.tt.join.error, $store.tt.join.errorVars) }</p>
+            <div class="row">
+              <button id="join" class="btn btn-outline btn-lg grow" type="submit">{ t('home.joinBtn') }</button>
+              <button class="btn btn-ghost btn-lg btn-square" type="button" v-show="$store.tt.canScan" @click="act.scan()" :aria-label="t('home.scan')" :title="t('home.scan')"><svg class="ic"><use href="#i-qr"/></svg></button>
+            </div>
+          </form>
+        </article>
+      </div>
+
+      <p class="ext-line reveal"><svg class="ic"><use href="#i-puzzle"/></svg><span>{ t('home.ext') } <a class="link" href="../#extension">{ t('home.extLink') }</a></span></p>
+      <p class="ext-line muted reveal"><svg class="ic"><use href="#i-shield"/></svg><span>{ t('home.honest') }</span></p>
+    </section>
+
+    <!-- Joining: looking, connecting, confirmation words -->
+    <section class="joining" v-show="$store.tt.screen === 'joining'" aria-live="polite">
+      <div class="join-card">
+        <img class="join-art" src="../assets/brand/parakeets-head.svg" width="120" height="96" alt="">
+        <div v-show="$store.tt.join.status === 'looking' || $store.tt.join.status === 'idle'">
+          <h2><span class="spinner spinner-sm"></span> { t('join.looking') }</h2>
+          <p class="muted" v-show="$store.tt.join.total">{ t('join.relays', { n: $store.tt.join.relays, total: $store.tt.join.total }) }</p>
+        </div>
+        <div v-show="$store.tt.join.status === 'connecting'">
+          <h2><span class="spinner spinner-sm"></span> { t('join.connecting') }</h2>
+        </div>
+        <div class="confirm" v-show="$store.tt.join.status === 'confirm'">
+          <h2>{ t('join.checkTitle') }</h2>
+          <ol class="confirm-words" :data-words="$store.tt.join.confirm.join(' ')">
+            <li v-for="(w, i) in $store.tt.join.confirm" :key="i"><span>{ i + 1 }</span>{ w }</li>
+          </ol>
+          <p class="muted">{ t('join.checkHint') }</p>
+          <p class="waiting"><span class="spinner spinner-xs"></span> { t('join.waiting') }</p>
+        </div>
+        <div v-show="$store.tt.join.status === 'error'">
+          <p class="alert alert-danger" role="alert">{ t($store.tt.join.error || 'room.lost') }</p>
+        </div>
+        <button class="btn btn-ghost" type="button" @click="act.cancelJoin()">{ $store.tt.join.status === 'error' ? t('room.home') : t('join.cancel') }</button>
+      </div>
+    </section>
+
+    <!-- The room -->
+    <section class="room" v-show="$store.tt.screen === 'room'" :data-role="$store.tt.role">
+      <div class="stage-col">
+        <div class="stage-bar" v-show="$store.tt.role === 'host'">
+          <button id="share" class="btn btn-primary btn-sm" type="button" @click="act.share('pick')" v-show="!$store.tt.stage.live"><svg class="ic"><use href="#i-share"/></svg> { t('stage.share') }</button>
+          <button class="btn btn-outline btn-sm" type="button" @click="act.share('pick')" v-show="$store.tt.stage.live"><svg class="ic"><use href="#i-tab"/></svg> { t('stage.change') }</button>
+          <button class="btn btn-ghost btn-sm" type="button" @click="act.stopShare()" v-show="$store.tt.stage.live"><svg class="ic"><use href="#i-stop"/></svg> { t('stage.stop') }</button>
+          <span class="badge badge-dot" :class="$store.tt.stage.audio ? 'badge-success' : 'badge-warning'" v-show="$store.tt.stage.live" :title="$store.tt.stage.audio ? '' : t('stage.noAudio')">{ $store.tt.stage.audio ? t('stage.audio') : t('stage.noAudio').split('.')[0] }</span>
+        </div>
+
+        <div class="stage-frame">
+          <div class="frame-chrome" aria-hidden="true"><i></i><i></i><i></i><span>{ $store.tt.ext.url || t('stage.layer') }</span></div>
+          <div id="stage" class="stage" v-ignore>
+            <video playsinline autoplay muted></video>
+            <canvas class="trails" aria-hidden="true"></canvas>
+            <div class="layer" data-tool="pointer" aria-label="Pointer layer"></div>
+          </div>
+          <div class="stage-empty" v-show="!$store.tt.stage.live">
+            <img src="../assets/brand/parakeets.svg" width="220" height="176" alt="">
+            <h2>{ t('stage.empty') }</h2>
+            <p class="muted">{ $store.tt.role === 'host' ? t('stage.emptyHost') : t('stage.emptyGuest') }</p>
+            <div class="row center" v-show="$store.tt.role === 'host'">
+              <button class="btn btn-primary btn-lg" type="button" @click="act.share('pick')"><svg class="ic"><use href="#i-share"/></svg> { t('stage.share') }</button>
+              <button id="invite-big" class="btn btn-outline btn-lg" type="button" @click="act.openInvite()"><svg class="ic"><use href="#i-invite"/></svg> { t('room.invite') }</button>
+            </div>
+            <p class="hint warn" v-show="$store.tt.stage.error">{ t($store.tt.stage.error || 'stage.denied') }</p>
+          </div>
+        </div>
+
+        <div class="stage-tools">
+          <div class="segmented" role="radiogroup" :aria-label="t('stage.layer')">
+            <label class="segmented-item" :title="t('stage.pointer')"><input type="radio" name="tool" value="pointer" :checked="$store.tt.tool === 'pointer'" @change="act.setTool('pointer')"><svg class="ic"><use href="#i-pointer"/></svg><span class="label-text">{ t('stage.pointer') }</span></label>
+            <label class="segmented-item" :title="t('stage.laser')"><input type="radio" name="tool" value="laser" :checked="$store.tt.tool === 'laser'" @change="act.setTool('laser')"><svg class="ic"><use href="#i-laser"/></svg><span class="label-text">{ t('stage.laser') }</span></label>
+            <label class="segmented-item" :title="t('stage.hide')"><input type="radio" name="tool" value="hidden" :checked="$store.tt.tool === 'hidden'" @change="act.setTool('hidden')"><svg class="ic"><use href="#i-hide"/></svg><span class="label-text">{ t('stage.hide') }</span></label>
+          </div>
+          <span class="bar-gap"></span>
+          <button id="mic" class="btn btn-sm" :class="$store.tt.mic.on ? 'btn-primary' : 'btn-outline'" type="button" @click="act.toggleMic()" :aria-pressed="$store.tt.mic.on ? 'true' : 'false'">
+            <svg class="ic"><use :href="$store.tt.mic.on ? '#i-mic' : '#i-mic-off'"/></svg> { $store.tt.mic.on ? t('room.micOn') : t('room.micOff') }
+          </button>
+          <button class="btn btn-ghost btn-sm btn-square" type="button" @click="act.fullscreen()" :aria-label="t('stage.full')" :title="t('stage.full')"><svg class="ic"><use href="#i-full"/></svg></button>
+        </div>
+        <p class="hint" v-show="$store.tt.role === 'host' && $store.tt.stage.live">{ t('stage.hostPointer') }</p>
+
+        <div class="ext-card" v-show="$store.tt.role === 'host'">
+          <svg class="ic"><use href="#i-puzzle"/></svg>
+          <div class="grow">
+            <p class="ext-title">{ t('ext.title') }</p>
+            <p class="muted" v-show="!$store.tt.ext.present">{ t('ext.none') } <a class="link" href="../#extension">{ t('ext.howto') }</a></p>
+            <p class="muted" v-show="$store.tt.ext.present && !$store.tt.ext.stage && !$store.tt.ext.lost">{ t('ext.ready') }</p>
+            <p class="muted" v-show="$store.tt.ext.lost && !$store.tt.ext.stage">{ t('ext.lost') }</p>
+            <p v-show="$store.tt.ext.stage">{ t('ext.on', { title: $store.tt.ext.title || $store.tt.ext.url }) }
+              <span class="ok-text" v-show="$store.tt.ext.matches === true">{ t('ext.match') }</span>
+              <span class="warn-text" v-show="$store.tt.ext.matches === false">{ t('ext.mismatch') }</span>
+            </p>
+          </div>
+          <button class="btn btn-ghost btn-sm" type="button" v-show="$store.tt.ext.stage" @click="act.stopOverlay()">{ t('ext.stop') }</button>
+        </div>
+      </div>
+
+      <aside class="side" aria-label="Room">
+        <button id="invite" class="btn btn-primary btn-lg btn-block invite-btn" type="button" v-show="$store.tt.role === 'host'" @click="act.openInvite()">
+          <svg class="ic"><use href="#i-invite"/></svg> { t('room.invite') }
+          <span class="badge badge-solid badge-warning" v-show="$store.tt.waiting.length">{ $store.tt.waiting.length }</span>
+        </button>
+
+        <div class="tabs-row" role="tablist">
+          <button role="tab" type="button" class="tab-btn" :aria-selected="$store.tt.panel === 'people' ? 'true' : 'false'" @click="act.setPanel('people')"><svg class="ic"><use href="#i-people"/></svg> { t('room.people') } <span class="count">{ $store.tt.count }</span></button>
+          <button role="tab" type="button" class="tab-btn" :aria-selected="$store.tt.panel === 'chat' ? 'true' : 'false'" @click="act.setPanel('chat')"><svg class="ic"><use href="#i-chat"/></svg> { t('room.chat') } <span class="count dot" v-show="$store.tt.unread">{ $store.tt.unread }</span></button>
+          <button role="tab" type="button" class="tab-btn" :aria-selected="$store.tt.panel === 'pages' ? 'true' : 'false'" @click="act.setPanel('pages')"><svg class="ic"><use href="#i-follow"/></svg> { t('room.pages') }</button>
+        </div>
+
+        <div class="panel" role="tabpanel" v-show="$store.tt.panel === 'people'">
+          <ul class="people" id="people">
+            <li v-for="p in $store.tt.people" :key="p.slot" :data-slot="p.slot" :style="{ '--c': p.color }">
+              <span class="seat"></span>
+              <span class="grow"><b>{ p.name }</b> <small class="muted" v-show="p.me">({ t('room.you') })</small> <small class="badge badge-xs" v-show="p.host">{ t('room.host') }</small></span>
+              <small class="muted">{ p.muted ? t('room.muted') : t('room.talking') }</small>
+              <button class="btn btn-ghost btn-xs" type="button" v-show="$store.tt.role === 'host' && !p.host" @click="act.removePerson(p.slot)">{ t('room.remove') }</button>
+            </li>
+          </ul>
+          <p class="muted small" v-show="$store.tt.role === 'host' && $store.tt.waiting.length">{ t('invite.atDoor') }: { $store.tt.waiting.map(w => w.name).join(', ') }</p>
+          <button class="btn btn-ghost btn-sm leave" type="button" @click="act.leave()"><svg class="ic"><use href="#i-leave"/></svg> { $store.tt.role === 'host' ? t('room.end') : t('room.leave') }</button>
+        </div>
+
+        <div class="panel chat-panel" role="tabpanel" v-show="$store.tt.panel === 'chat'">
+          <ol class="chat-list" id="chat-list" aria-live="polite">
+            <li class="muted small chat-empty" v-show="!$store.tt.chat.length">{ t('chat.empty') }</li>
+            <li v-for="m in $store.tt.chat" :key="m.id" class="msg" :class="{ me: m.me }" :style="{ '--c': m.color }">
+              <span class="msg-head"><b>{ m.name }</b> <time>{ fmtTime(m.at) }</time></span>
+              <span class="msg-text">{ m.text }</span>
+            </li>
+          </ol>
+          <form class="chat-form" @submit.prevent="act.sendChat()">
+            <textarea id="chat-input" class="textarea" rows="1" maxlength="500" v-model="$store.tt.draft" :placeholder="t('chat.placeholder')" :aria-label="t('chat.placeholder')" @keydown="act.chatKey($event)"></textarea>
+            <button class="btn btn-primary btn-square" type="submit" :aria-label="t('chat.send')"><svg class="ic"><use href="#i-send"/></svg></button>
+          </form>
+        </div>
+
+        <div class="panel" role="tabpanel" v-show="$store.tt.panel === 'pages'">
+          <h3 class="panel-title">{ t('pages.title') }</h3>
+          <p class="muted small">{ $store.tt.role === 'host' ? t('pages.leadHost') : t('pages.leadGuest') }</p>
+          <form class="page-form" v-show="$store.tt.role === 'host'" @submit.prevent="act.sendTypedPage()">
+            <input class="input input-sm" type="url" inputmode="url" v-model="$store.tt.pageDraft" :placeholder="t('pages.url')" :aria-label="t('pages.url')">
+            <button class="btn btn-outline btn-sm" type="submit">{ t('pages.send') }</button>
+          </form>
+          <label class="label small" v-show="$store.tt.role === 'host'"><input type="checkbox" class="checkbox checkbox-sm" :checked="$store.tt.dropQuery" @change="act.setDropQuery($event.target.checked)"> { t('pages.dropQuery') }</label>
+          <p class="hint warn" v-show="$store.tt.pageError">{ t($store.tt.pageError || 'pages.bad') }</p>
+          <ul class="pages">
+            <li v-for="pg in $store.tt.pages" :key="pg.id">
+              <span class="grow"><b>{ pg.host }</b><small class="muted">{ pg.path }</small><small class="muted" v-show="pg.title">{ pg.title }</small></span>
+              <button class="btn btn-primary btn-xs" type="button" v-show="$store.tt.role === 'host' && pg.state === 'pending'" @click="act.sendPage(pg.id)">{ t('pages.send') }</button>
+              <small class="badge badge-xs" v-show="pg.state === 'sent'">{ t('pages.sent') }</small>
+              <a class="btn btn-outline btn-xs" v-show="$store.tt.role === 'guest'" :href="pg.href" target="_blank" rel="noopener noreferrer"><svg class="ic"><use href="#i-open"/></svg> { t('pages.open') }</a>
+            </li>
+          </ul>
+          <p class="muted small" v-show="!$store.tt.pages.length">{ t('pages.none') }</p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Ended -->
+    <section class="ended" v-show="$store.tt.screen === 'ended'">
+      <div class="join-card">
+        <img class="join-art" src="../assets/brand/parakeets-head.svg" width="120" height="96" alt="">
+        <h2>{ t($store.tt.ended || 'room.ended') }</h2>
+        <button class="btn btn-primary" type="button" @click="act.home()">{ t('room.home') }</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Invite: six words and a QR code, nothing else -->
+  <dialog id="invite-dialog" class="modal" aria-labelledby="invite-title">
+    <div class="modal-box invite-box">
+      <div class="modal-header">
+        <h2 id="invite-title" class="modal-title">{ t('invite.title') }</h2>
+      </div>
+      <button type="button" class="modal-close" @click="act.closeInvite()" :aria-label="t('invite.done')"></button>
+      <p class="muted">{ t('invite.lead') }</p>
+      <p class="door-status" :data-status="$store.tt.invite.status">
+        <svg class="ic"><use href="#i-door"/></svg>
+        <span v-show="$store.tt.invite.status === 'opening' || $store.tt.invite.status === 'idle'"><span class="spinner spinner-xs"></span> { t('invite.opening') }</span>
+        <span v-show="$store.tt.invite.status === 'open'">{ t('invite.open', { left: $store.tt.invite.left || '10:00' }) }</span>
+        <span v-show="$store.tt.invite.status === 'closed'">{ t('invite.closed') }</span>
+        <span v-show="$store.tt.invite.status === 'full'">{ t('invite.full') }</span>
+        <span v-show="$store.tt.invite.status === 'error'">{ t('invite.error', { error: $store.tt.invite.error }) }</span>
+      </p>
+      <div class="invite-body" v-show="$store.tt.invite.words.length && ($store.tt.invite.status === 'open' || $store.tt.invite.status === 'full')">
+        <ol class="invite-words" :data-words="$store.tt.invite.words.join(' ')">
+          <li v-for="(w, i) in $store.tt.invite.words" :key="i"><span>{ i + 1 }</span>{ w }</li>
+        </ol>
+        <div class="qr-card" role="img" :aria-label="t('invite.qr')" v-html="$store.tt.invite.qr"></div>
+      </div>
+
+      <div class="door" v-show="$store.tt.waiting.length">
+        <h3>{ t('invite.atDoor') }</h3>
+        <div class="door-guest" v-for="g in $store.tt.waiting" :key="g.id" :data-guest="g.id" :style="{ '--c': g.color }">
+          <p><span class="seat"></span> <b>{ g.name }</b></p>
+          <p class="muted small">{ t('invite.compare', { name: g.name }) }</p>
+          <ol class="confirm-words small-words" :data-words="g.words.join(' ')">
+            <li v-for="(w, i) in g.words" :key="i"><span>{ i + 1 }</span>{ w }</li>
+          </ol>
+          <div class="row">
+            <button class="btn btn-primary btn-sm let-in" type="button" @click="act.admit(g.id)"><svg class="ic"><use href="#i-check"/></svg> { t('invite.letIn') }</button>
+            <button class="btn btn-ghost btn-sm" type="button" @click="act.turnAway(g.id)"><svg class="ic"><use href="#i-x"/></svg> { t('invite.turnAway') }</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-ghost btn-sm" type="button" v-show="$store.tt.invite.status === 'open'" @click="act.closeDoor()">{ t('invite.close') }</button>
+        <button class="btn btn-outline btn-sm" type="button" v-show="$store.tt.invite.status !== 'opening'" @click="act.newWords()">{ $store.tt.invite.status === 'open' ? t('invite.newWords') : t('invite.reopen') }</button>
+        <button class="btn btn-primary btn-sm" type="button" @click="act.closeInvite()">{ t('invite.done') }</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="settings-dialog" class="modal" aria-labelledby="settings-title">
+    <div class="modal-box settings-box">
+      <div class="modal-header"><h2 id="settings-title" class="modal-title">{ t('settings.title') }</h2></div>
+      <button type="button" class="modal-close" @click="act.closeSettings()" :aria-label="t('settings.close')"></button>
+
+      <div class="set-row">
+        <span class="label">{ t('settings.lang') }</span>
+        <div class="segmented segmented-sm" role="radiogroup" :aria-label="t('settings.lang')">
+          <label class="segmented-item"><input type="radio" name="lang2" :checked="$store.tt.lang === 'en'" @change="act.setLang('en')"> English</label>
+          <label class="segmented-item"><input type="radio" name="lang2" :checked="$store.tt.lang === 'pt'" @change="act.setLang('pt')"> Português</label>
+        </div>
+      </div>
+      <div class="set-row">
+        <span class="label">{ t('settings.theme') }</span>
+        <div class="segmented segmented-sm" role="group">
+          <button class="segmented-item" type="button" v-theme-toggle:dark>{ t('settings.dark') }</button>
+          <button class="segmented-item" type="button" v-theme-toggle:light>{ t('settings.light') }</button>
+        </div>
+      </div>
+
+      <section class="set-block">
+        <h3>{ t('settings.stun') }</h3>
+        <p class="muted small">{ t('settings.stunHint') }</p>
+        <p class="row">
+          <button class="btn btn-outline btn-sm" type="button" @click="act.checkStun()" :disabled="$store.tt.stun.state === 'checking'">{ t('settings.stunRun') }</button>
+          <span class="small" data-stun :data-state="$store.tt.stun.state">{ $store.tt.stun.state === 'checking' ? t('settings.stunChecking') : $store.tt.stun.state === 'ok' ? t('settings.stunOk', { n: $store.tt.stun.answered, total: $store.tt.stun.total }) : t('settings.stunFail') }</span>
+        </p>
+      </section>
+
+      <section class="set-block">
+        <h3>{ t('settings.turn') }</h3>
+        <p class="muted small">{ t('settings.turnHint') }</p>
+        <form class="grid gap-2" @submit.prevent="act.saveTurn()">
+          <input class="input input-sm" v-model="$store.tt.settings.turnUrls" placeholder="turn:turn.example.com:3478" :aria-label="t('settings.turnUrls')" autocomplete="off">
+          <div class="row">
+            <input class="input input-sm grow" v-model="$store.tt.settings.turnUser" :placeholder="t('settings.turnUser')" :aria-label="t('settings.turnUser')" autocomplete="off">
+            <input class="input input-sm grow" type="password" v-model="$store.tt.settings.turnPass" :placeholder="t('settings.turnPass')" :aria-label="t('settings.turnPass')" autocomplete="new-password">
+          </div>
+          <p class="hint warn" v-show="$store.tt.settings.turnError">{ $store.tt.settings.turnError }</p>
+          <div class="row">
+            <button class="btn btn-primary btn-sm" type="submit">{ t('settings.save') }</button>
+            <button class="btn btn-ghost btn-sm" type="button" v-show="$store.tt.settings.turn" @click="act.clearTurn()">{ t('settings.clear') }</button>
+          </div>
+        </form>
+      </section>
+
+      <details class="set-block">
+        <summary>{ t('settings.relays') }</summary>
+        <p class="muted small">{ t('settings.relaysHint') }</p>
+        <textarea class="textarea textarea-sm" rows="3" v-model="$store.tt.settings.brokersText" placeholder="wss://broker.example.com:8084/mqtt" :aria-label="t('settings.relays')"></textarea>
+        <button class="btn btn-outline btn-sm" type="button" @click="act.saveBrokers()">{ t('settings.save') }</button>
+      </details>
+      <p class="small ok-text" v-show="$store.tt.settings.note">{ t($store.tt.settings.note || 'settings.saved') }</p>
+    </div>
+  </dialog>
+
+  <dialog id="scan-dialog" class="modal" aria-labelledby="scan-title">
+    <div class="modal-box">
+      <div class="modal-header"><h2 id="scan-title" class="modal-title">{ t('scan.title') }</h2></div>
+      <form method="dialog"><button class="modal-close" :aria-label="t('settings.close')"></button></form>
+      <video class="scan-video" playsinline muted v-ignore></video>
+      <p class="scan-status muted" v-ignore></p>
+    </div>
+  </dialog>
+
+  <div class="toasts" aria-live="polite">
+    <p class="toast-item" v-for="x in $store.tt.toasts" :key="x.id">{ x.text }</p>
+  </div>
+  <div id="audio-sinks" hidden v-ignore></div>
+  <noscript><p class="noscript">tabtango runs in your browser and needs JavaScript.</p></noscript>
+</body>
+</html>

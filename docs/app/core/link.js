@@ -71,11 +71,13 @@ export class PeerLink {
       this.relaySlots = Array(RELAY_SLOTS).fill(null);
     }
 
+    // The channel can open a moment before setRemoteDescription resolves on this side, so
+    // 'open' waits for both: the fingerprints are needed by then.
+    this.ctlOpen = false;
+    this.remoteSet = false;
     this.ctl.onopen = () => {
-      if (this.open || this.closed) return;
-      this.open = true;
-      clearTimeout(this.openTimer);
-      this.fire('open');
+      this.ctlOpen = true;
+      this.maybeOpen();
     };
     this.ctl.onclose = () => this.end('closed');
     this.ctl.onmessage = (e) => this.fire('message', e.data);
@@ -90,6 +92,13 @@ export class PeerLink {
       } else if (s === 'connected') clearTimeout(this.lostTimer);
     };
     this.pc.ontrack = (e) => this.fire('track', { track: e.track, mid: e.transceiver?.mid ?? null, stream: e.streams[0] || null });
+  }
+
+  maybeOpen() {
+    if (this.open || this.closed || !this.ctlOpen || !this.remoteSet) return;
+    this.open = true;
+    clearTimeout(this.openTimer);
+    this.fire('open');
   }
 
   on(type, fn) {
@@ -134,6 +143,7 @@ export class PeerLink {
   answer(sdp) {
     this._answer ??= (async () => {
       await this.pc.setRemoteDescription({ type: 'offer', sdp });
+      this.remoteSet = true;
       const mid = voiceMid(sdp);
       const voice = this.pc.getTransceivers().find((t) => t.mid === mid);
       if (voice) {
@@ -158,6 +168,8 @@ export class PeerLink {
       this.answered = false;
       throw err;
     }
+    this.remoteSet = true;
+    this.maybeOpen();
     this.watchOpen();
     return true;
   }
