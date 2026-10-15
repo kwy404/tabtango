@@ -1,0 +1,222 @@
+// Builds the landing page in English (docs/index.html) and Portuguese (docs/pt/index.html), plus
+// docs/404.html, from scripts/site/copy.mjs. Every path is relative, so the site works under any
+// sub-path (it is served from /tabtango/). With --check it fails when a page is stale.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { ICONS } from '../art/icons.mjs';
+import { COPY } from './copy.mjs';
+
+const check = process.argv.includes('--check');
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const SITE = 'https://kwy404.github.io/tabtango/';
+const EXT_ZIP = 'download/tabtango-extension-0.1.0.zip';
+
+const sprite = `<svg width="0" height="0" class="sprite" aria-hidden="true"><defs>${ICONS.map(([name, line, accent]) => `<symbol id="i-${name}" viewBox="0 0 24 24">${line}<g class="ac">${accent}</g></symbol>`).join('')}</defs></svg>`;
+const icon = (name) => `<svg class="ic" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+
+function page(c, root) {
+  const other = c.lang === 'en' ? `${root}pt/` : root;
+  const app = `${root}app/`;
+  const ill = (name, alt) => `<img class="ill ill-dark" src="${root}assets/illustrations/${name}-dark.svg" width="640" height="400" alt="${esc(alt)}" loading="lazy"><img class="ill ill-light" src="${root}assets/illustrations/${name}.svg" width="640" height="400" alt="" loading="lazy">`;
+  return `<!doctype html>
+<html lang="${c.htmlLang}" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(c.title)}</title>
+<meta name="description" content="${esc(c.description)}">
+<meta name="theme-color" content="#05070b">
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" href="${SITE}${c.lang === 'en' ? '' : 'pt/'}">
+<link rel="alternate" hreflang="en" href="${SITE}">
+<link rel="alternate" hreflang="pt-BR" href="${SITE}pt/">
+<meta property="og:title" content="${esc(c.title)}">
+<meta property="og:description" content="${esc(c.description)}">
+<meta property="og:image" content="${SITE}assets/social-preview.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..700&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.0/dist/monsoon.min.css">
+<link rel="stylesheet" href="${root}site.css">
+<script>(function(){try{var t=localStorage.getItem('voodoo:theme');if(t&&t.charAt(0)==='"')t=JSON.parse(t);var r=document.documentElement;r.setAttribute('data-theme',t==='light'?'light':'dark');r.style.colorScheme=t==='light'?'light':'dark'}catch(e){}})();</script>
+<script src="https://cdn.jsdelivr.net/npm/voodoojs@1.0.0/dist/voodoo.full.min.js" data-manual defer></script>
+<script type="module" src="${root}site.js"></script>
+</head>
+<body class="site">
+${sprite}
+<a class="skip-link" href="#main">${esc(c.nav.skip)}</a>
+<div class="beams" aria-hidden="true"><i class="beam beam-a"></i><i class="beam beam-b"></i></div>
+
+<header class="nav" v-data="{ open: false }" @keydown.escape="open = false">
+  <a class="brand" href="${root}"><img src="${root}assets/brand/mark.svg" width="32" height="32" alt=""><span>tabtango</span></a>
+  <nav class="nav-links" :class="{ 'is-open': open }" aria-label="${esc(c.nav.menu)}">
+    <a href="#how" @click="open = false">${esc(c.nav.how)}</a>
+    <a href="#extension" @click="open = false">${esc(c.nav.ext)}</a>
+    <a href="#limits" @click="open = false">${esc(c.nav.limits)}</a>
+    <a href="#faq" @click="open = false">${esc(c.nav.faq)}</a>
+    <a href="${other}" hreflang="${c.nav.otherLang}" lang="${c.nav.otherLang}">${esc(c.nav.other)}</a>
+  </nav>
+  <span class="nav-gap"></span>
+  <button class="btn btn-ghost btn-sm btn-square theme-btn" type="button" v-theme-toggle aria-label="${esc(c.nav.theme)}" title="${esc(c.nav.theme)}">
+    <svg class="ic ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></svg>
+    <svg class="ic ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg>
+  </button>
+  <a class="btn btn-primary btn-sm nav-cta" href="${app}">${esc(c.nav.open)}</a>
+  <button class="btn btn-ghost btn-sm btn-square menu-btn" type="button" @click="open = !open" :aria-expanded="open ? 'true' : 'false'" aria-label="${esc(c.nav.menu)}">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+</header>
+
+<main id="main">
+<section class="tt-hero" aria-labelledby="hero-title">
+  <div class="hero-copy reveal">
+    <p class="kicker">${esc(c.hero.kicker)}</p>
+    <h1 id="hero-title" class="hero-title">${esc(c.hero.title[0])} <em>${esc(c.hero.title[1])}</em></h1>
+    <p class="hero-lead">${esc(c.hero.lead)}</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary btn-lg" href="${app}">${icon('share-tab')} ${esc(c.hero.start)}</a>
+      <a class="btn btn-outline btn-lg" href="${app}">${icon('six-words')} ${esc(c.hero.join)}</a>
+    </div>
+    <p class="hero-note">${esc(c.hero.note)}</p>
+  </div>
+  <div class="hero-stage reveal" v-data="{ paused: false }">
+    <div class="frame" role="img" aria-label="${esc(c.hero.art)}">
+      <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>${esc(c.hero.frameUrl)}</span></div>
+      <div class="frame-body">
+        <div class="wire" aria-hidden="true"><b></b><i></i><i></i><u></u><u></u><u></u></div>
+        <svg id="hero-trails" class="trails" viewBox="0 0 800 460" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div id="hero-cursors" class="hero-cursors" aria-hidden="true"></div>
+      </div>
+    </div>
+    <img class="dancers dancers-dark" src="${root}assets/brand/parakeets.svg" width="580" height="380" alt="">
+    <img class="dancers dancers-light" src="${root}assets/brand/parakeets-light.svg" width="580" height="380" alt="">
+    <button class="btn btn-ghost btn-xs motion-btn" type="button" @click="paused = !paused; $dispatch('tt-motion', { paused })" :aria-pressed="paused ? 'true' : 'false'">{ paused ? '${esc(c.hero.play)}' : '${esc(c.hero.pause)}' }</button>
+  </div>
+</section>
+
+<section id="how" class="tt-block" aria-labelledby="how-title">
+  <p class="kicker reveal">${esc(c.steps.kicker)}</p>
+  <h2 id="how-title" class="block-title reveal">${esc(c.steps.title)}</h2>
+  <ol class="tt-steps">
+    ${c.steps.items
+      .map(
+        ([title, text, art, alt], i) => `<li class="tt-step reveal">
+      <figure class="step-art">${ill(art, alt)}</figure>
+      <div class="step-copy"><span class="step-n">${i + 1}</span><h3>${esc(title)}</h3><p>${esc(text)}</p></div>
+    </li>`,
+      )
+      .join('\n    ')}
+  </ol>
+</section>
+
+<section id="extension" class="tt-block" aria-labelledby="ext-title">
+  <p class="kicker reveal">${esc(c.ext.kicker)}</p>
+  <h2 id="ext-title" class="block-title reveal">${esc(c.ext.title)}</h2>
+  <p class="block-lead reveal">${esc(c.ext.lead)}</p>
+  <div class="tt-compare reveal">
+    <div class="col">
+      <h3>${icon('pointer')} ${esc(c.ext.colApp)}</h3>
+      <ul>${c.ext.app.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+    </div>
+    <div class="col col-ext">
+      <h3>${icon('extension')} ${esc(c.ext.colExt)}</h3>
+      <ul>${c.ext.extItems.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+    </div>
+  </div>
+  <div class="ext-grid">
+    <figure class="ext-art reveal">${ill('extension', c.ext.colExt)}</figure>
+    <div class="install reveal">
+      <h3>${esc(c.ext.install)}</h3>
+      <ol class="install-steps">${c.ext.steps.map(([t, x]) => `<li><b>${esc(t)}</b><span>${esc(x)}</span></li>`).join('')}</ol>
+      <a class="btn btn-primary" href="${root}${EXT_ZIP}" download>${icon('install')} ${esc(c.ext.download)}</a>
+      <p class="muted small">${esc(c.ext.notStore)}</p>
+    </div>
+  </div>
+  <div class="perms reveal">
+    <h3>${esc(c.ext.permsTitle)}</h3>
+    <dl>${c.ext.perms.map(([k, v]) => `<div><dt><code>${esc(k)}</code></dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+  </div>
+  <div class="no-control reveal">${icon('no-control')}<div><h3>${esc(c.ext.noControl)}</h3><p>${esc(c.ext.noControlText)}</p></div></div>
+</section>
+
+<section class="tt-block follow reveal" aria-label="Follow me">
+  <figure>${ill('follow-me', c.ext.extItems[2])}</figure>
+</section>
+
+<section id="limits" class="tt-block" aria-labelledby="limits-title">
+  <p class="kicker reveal">${esc(c.limits.kicker)}</p>
+  <h2 id="limits-title" class="block-title reveal">${esc(c.limits.title)}</h2>
+  <div class="cards">
+    ${c.limits.items.map(([t, x]) => `<article class="mini reveal"><h3>${esc(t)}</h3><p>${esc(x)}</p></article>`).join('\n    ')}
+  </div>
+</section>
+
+<section class="tt-block" aria-labelledby="privacy-title">
+  <p class="kicker reveal">${esc(c.privacy.kicker)}</p>
+  <h2 id="privacy-title" class="block-title reveal">${esc(c.privacy.title)}</h2>
+  <div class="cards cards-3">
+    ${c.privacy.items.map(([t, x], i) => `<article class="mini reveal">${icon(['peer', 'shield', 'people'][i])}<h3>${esc(t)}</h3><p>${esc(x)}</p></article>`).join('\n    ')}
+  </div>
+</section>
+
+<section id="faq" class="tt-block" aria-labelledby="faq-title">
+  <h2 id="faq-title" class="block-title reveal">${esc(c.faq.title)}</h2>
+  <div class="faq">
+    ${c.faq.items.map(([q, a]) => `<details class="reveal"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n    ')}
+  </div>
+</section>
+
+<section class="cta reveal">
+  <img src="${root}assets/brand/parakeets-head.svg" width="236" height="168" alt="">
+  <h2>${esc(c.cta.title)}</h2>
+  <div class="hero-cta"><a class="btn btn-primary btn-lg" href="${app}">${esc(c.cta.start)}</a><a class="btn btn-outline btn-lg" href="${app}">${esc(c.cta.join)}</a></div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-grid">
+    <div>
+      <a class="brand" href="${root}"><img src="${root}assets/brand/mark.svg" width="28" height="28" alt=""><span>tabtango</span></a>
+      <p>${esc(c.footer.made)} Alexandre Kohler: <a href="https://github.com/kwy404" rel="me noopener">GitHub</a> and <a href="https://www.linkedin.com/in/alexandre-silva-173687256/" rel="me noopener">LinkedIn</a>.</p>
+      <p>${esc(c.footer.monsoon)} <a href="https://kwy404.github.io/monsoon/">Monsoon</a>. ${esc(c.footer.voodoo)} <a href="https://kwy404.github.io/Voodoo.js/">Voodoo.js</a>.</p>
+      <p class="muted">${esc(c.footer.license)}</p>
+    </div>
+    <nav aria-labelledby="more-title">
+      <h2 id="more-title" class="foot-title">${esc(c.footer.more)}</h2>
+      <ul class="more">${c.footer.projects.map(([slug, name, sub]) => `<li><a href="https://kwy404.github.io/${slug}/">${esc(name)}</a><small>${esc(sub)}</small></li>`).join('')}</ul>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
+`;
+}
+
+function notFound() {
+  return `<!doctype html>
+<html lang="en" data-theme="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Not found: tabtango</title>
+<link rel="icon" href="/tabtango/favicon.svg" type="image/svg+xml">
+<style>html{background:#05070b;color:#e6ebf1;font:16px/1.5 ui-sans-serif,system-ui,sans-serif}body{min-height:100vh;margin:0;display:grid;place-items:center;text-align:center;padding:24px}a{color:#86b5b0}img{width:200px;height:auto}</style></head>
+<body><main><img src="/tabtango/assets/brand/parakeets-head.svg" alt=""><h1>This page missed a step</h1><p><a href="/tabtango/">Back to the dance floor</a> or <a href="/tabtango/app/">open the app</a>.</p></main></body>
+</html>
+`;
+}
+
+const pages = { 'docs/index.html': page(COPY.en, ''), 'docs/pt/index.html': page(COPY.pt, '../'), 'docs/404.html': notFound(), 'docs/.nojekyll': '' };
+const stale = [];
+for (const [path, html] of Object.entries(pages)) {
+  if (check) {
+    if (!existsSync(path) || readFileSync(path, 'utf8') !== html) stale.push(path);
+    continue;
+  }
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, html);
+}
+if (stale.length) {
+  console.error(`site pages are stale, run npm run site:\n${stale.join('\n')}`);
+  process.exit(1);
+}
+console.log(check ? 'site: pages in sync' : `site: ${Object.keys(pages).length} files written`);

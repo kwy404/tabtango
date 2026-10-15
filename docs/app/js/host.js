@@ -3,7 +3,7 @@
 // voices between everyone (the host is the hub of a star).
 
 import { randomId } from '../core/bytes.js';
-import { KIND, colorForSlot, decodeCursor, encodeCursor, withSlot } from '../core/cursor.js';
+import { colorForSlot, decodeCursor, encodeCursor, withSlot } from '../core/cursor.js';
 import { safeFollowUrl } from '../core/follow.js';
 import { PeerLink, RELAY_SLOTS } from '../core/link.js';
 import { RoomDoor } from '../core/pairing.js';
@@ -274,12 +274,6 @@ export class HostRoom {
 
   broadcastCursor(bytes) {
     for (const g of this.admitted()) g.link.sendCursor(bytes);
-  }
-
-  /** The host's real mouse on the shared tab, reported by the extension overlay. */
-  extPointer(p) {
-    if (![KIND.MOVE, KIND.CLICK, KIND.LEAVE].includes(p.kind)) return;
-    this.broadcastCursor(encodeCursor({ slot: 0, seq: p.seq, x: p.x, y: p.y, kind: p.kind, laser: false, pressed: !!p.pressed }));
   }
 
   // ---------- media ----------

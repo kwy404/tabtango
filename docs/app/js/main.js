@@ -116,8 +116,6 @@ const ext = new ExtensionClient((msg) => {
     S.ext.url = msg.url || S.ext.url;
     S.ext.title = msg.title || S.ext.title;
     if (host.pageSeen(msg.url, msg.title, msg.auto)) S.panel = 'pages';
-  } else if (msg.type === 'pointer' && host) {
-    host.extPointer(msg);
   }
 });
 S.ext.present = ext.present;

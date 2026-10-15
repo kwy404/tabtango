@@ -21,7 +21,7 @@ function out(path, text) {
 const TITLE = 'Lino and Lua, two parakeets dancing tango: Lino leads with a rose in his beak and a wing around Lua, who reaches ahead';
 
 // ---------- mascot ----------
-function mascot(dark, viewBox = '30 150 580 380', w = 580, h = 380) {
+function mascot(dark, { beams = true } = {}, viewBox = '30 150 580 380', w = 580, h = 380) {
   const p = dark ? 'md' : 'ml';
   const t = tango(p, { light: !dark });
   const fl = floor(p, { reflect: t.svg, light: !dark, cx: 328 });
@@ -29,7 +29,7 @@ function mascot(dark, viewBox = '30 150 580 380', w = 580, h = 380) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" width="${w}" height="${h}" role="img">
 <title>${TITLE}</title>
 <defs>${t.defs}${fl.defs}${sp.defs}</defs>
-${sp.svg}${fl.svg}${t.svg}
+${beams ? sp.svg : ''}${fl.svg}${t.svg}
 </svg>
 `;
 }
@@ -220,8 +220,9 @@ const copy = (from, to) => {
   copyFileSync(from, to);
   written.push(to);
 };
-copy('assets/brand/mascot-dark.svg', 'docs/assets/brand/parakeets.svg');
-copy('assets/brand/mascot.svg', 'docs/assets/brand/parakeets-light.svg');
+// On the site the page draws its own spotlights, so these copies leave the beams out.
+out('docs/assets/brand/parakeets.svg', mascot(true, { beams: false }));
+out('docs/assets/brand/parakeets-light.svg', mascot(false, { beams: false }));
 copy('assets/brand/head-dark.svg', 'docs/assets/brand/parakeets-head.svg');
 copy('assets/brand/mark.svg', 'docs/assets/brand/mark.svg');
 copy('assets/brand/mark.svg', 'docs/favicon.svg');

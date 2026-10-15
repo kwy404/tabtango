@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>tabtango: browse a tab together</title>
+<meta name="description" content="Share one browser tab with up to four friends, peer to peer. They watch it live with its sound, talk, chat and point with their own colored cursors. No account and no server of ours.">
+<meta name="theme-color" content="#05070b">
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" href="https://kwy404.github.io/tabtango/">
+<link rel="alternate" hreflang="en" href="https://kwy404.github.io/tabtango/">
+<link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/tabtango/pt/">
+<meta property="og:title" content="tabtango: browse a tab together">
+<meta property="og:description" content="Share one browser tab with up to four friends, peer to peer. They watch it live with its sound, talk, chat and point with their own colored cursors. No account and no server of ours.">
+<meta property="og:image" content="https://kwy404.github.io/tabtango/assets/social-preview.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..700&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.0/dist/monsoon.min.css">
+<link rel="stylesheet" href="site.css">
+<script>(function(){try{var t=localStorage.getItem('voodoo:theme');if(t&&t.charAt(0)==='"')t=JSON.parse(t);var r=document.documentElement;r.setAttribute('data-theme',t==='light'?'light':'dark');r.style.colorScheme=t==='light'?'light':'dark'}catch(e){}})();</script>
+<script src="https://cdn.jsdelivr.net/npm/voodoojs@1.0.0/dist/voodoo.full.min.js" data-manual defer></script>
+<script type="module" src="site.js"></script>
+</head>
+<body class="site">
+<svg width="0" height="0" class="sprite" aria-hidden="true"><defs><symbol id="i-share-tab" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 9h18M7 5v4"/><g class="ac"><path d="M12 16.5v-5M9.8 13.4 12 11.2l2.2 2.2"/></g></symbol><symbol id="i-pointer" viewBox="0 0 24 24"><path d="M5 3.5 18.5 12l-6 1.4L9.5 20z"/><g class="ac"><circle cx="18.5" cy="18.5" r="1.4"/></g></symbol><symbol id="i-laser" viewBox="0 0 24 24"><path d="M4 20c4-1 6-4 8-8s4-6.5 8-8"/><g class="ac"><circle cx="20" cy="4" r="1.8"/></g></symbol><symbol id="i-ripple" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7" stroke-dasharray="2 2.6"/><g class="ac"><circle cx="12" cy="12" r="10.2"/></g></symbol><symbol id="i-six-words" viewBox="0 0 24 24"><rect x="3" y="6" width="5" height="4" rx="1"/><rect x="9.5" y="6" width="5" height="4" rx="1"/><rect x="16" y="6" width="5" height="4" rx="1"/><rect x="3" y="14" width="5" height="4" rx="1"/><rect x="9.5" y="14" width="5" height="4" rx="1"/><g class="ac"><rect x="16" y="14" width="5" height="4" rx="1"/></g></symbol><symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2M20 14v2M14 20h2"/><g class="ac"><path d="M18 18h2v2"/></g></symbol><symbol id="i-confirm" viewBox="0 0 24 24"><path d="M4 7h7M4 12h7M4 17h7M13 7h7M13 12h7M13 17h4"/><g class="ac"><path d="m17.5 17.5 1.5 1.5 3-3"/></g></symbol><symbol id="i-voice" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/><g class="ac"><path d="M20.5 7.5c.7 1 .7 2 0 3"/></g></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V16H6.5A2.5 2.5 0 0 1 4 13.5z"/><g class="ac"><path d="M8.5 10h.01M12 10h.01M15.5 10h.01"/></g></symbol><symbol id="i-follow" viewBox="0 0 24 24"><path d="M7 4c-1.8 0-3 1.6-3 3.6 0 2.3 1.4 4.4 3 4.4s2.2-1.6 2.2-3.6C9.2 6 8.6 4 7 4zM5.5 15.5 7 18"/><g class="ac"><path d="M16.5 9c-1.6 0-2.4 1.8-2.4 3.6 0 1.9.8 3.6 2.4 3.6s3.1-2.1 3.1-4.4c0-1.6-1.3-2.8-3.1-2.8zM15 19.5l1.6 1.5"/></g></symbol><symbol id="i-extension" viewBox="0 0 24 24"><path d="M9 4.5h2.5a1.5 1.5 0 1 1 3 0H17A1.5 1.5 0 0 1 18.5 6v2.5a1.5 1.5 0 1 1 0 3V14a1.5 1.5 0 0 1-1.5 1.5h-2.5a1.5 1.5 0 1 0-3 0H9A1.5 1.5 0 0 1 7.5 14v-2.5a1.5 1.5 0 1 0 0-3V6A1.5 1.5 0 0 1 9 4.5z"/><g class="ac"><path d="M5 20h14"/></g></symbol><symbol id="i-no-control" viewBox="0 0 24 24"><path d="M5 3.5 18.5 12l-6 1.4L9.5 20z"/><g class="ac"><path d="M3 21 21 3"/></g></symbol><symbol id="i-peer" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="2.5"/><circle cx="18.5" cy="12" r="2.5"/><g class="ac"><path d="M8.5 12h7" stroke-dasharray="1.6 2"/></g></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><g class="ac"><path d="m9 12 2 2 4-4"/></g></symbol><symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><g class="ac"><circle cx="16.5" cy="9.5" r="2.5"/><path d="M15.5 14.2A4.6 4.6 0 0 1 21 19"/></g></symbol><symbol id="i-offline" viewBox="0 0 24 24"><path d="M4 8.5a12 12 0 0 1 16 0M7 12a7.5 7.5 0 0 1 10 0"/><g class="ac"><circle cx="12" cy="16" r="1.4"/><path d="M3 3l18 18"/></g></symbol><symbol id="i-install" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M10.5 18h3"/><g class="ac"><path d="M12 7v6M9.8 10.8 12 13l2.2-2.2"/></g></symbol><symbol id="i-spotlight" viewBox="0 0 24 24"><path d="M9 3h6l4 17H5z"/><g class="ac"><path d="M8 20h8" /><circle cx="12" cy="3" r="1.2"/></g></symbol></defs></svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="beams" aria-hidden="true"><i class="beam beam-a"></i><i class="beam beam-b"></i></div>
+
+<header class="nav" v-data="{ open: false }" @keydown.escape="open = false">
+  <a class="brand" href=""><img src="assets/brand/mark.svg" width="32" height="32" alt=""><span>tabtango</span></a>
+  <nav class="nav-links" :class="{ 'is-open': open }" aria-label="Menu">
+    <a href="#how" @click="open = false">How it works</a>
+    <a href="#extension" @click="open = false">Extension</a>
+    <a href="#limits" @click="open = false">Honest limits</a>
+    <a href="#faq" @click="open = false">FAQ</a>
+    <a href="pt/" hreflang="pt-BR" lang="pt-BR">Português</a>
+  </nav>
+  <span class="nav-gap"></span>
+  <button class="btn btn-ghost btn-sm btn-square theme-btn" type="button" v-theme-toggle aria-label="Light or dark theme" title="Light or dark theme">
+    <svg class="ic ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></svg>
+    <svg class="ic ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg>
+  </button>
+  <a class="btn btn-primary btn-sm nav-cta" href="app/">Open the app</a>
+  <button class="btn btn-ghost btn-sm btn-square menu-btn" type="button" @click="open = !open" :aria-expanded="open ? 'true' : 'false'" aria-label="Menu">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+</header>
+
+<main id="main">
+<section class="tt-hero" aria-labelledby="hero-title">
+  <div class="hero-copy reveal">
+    <p class="kicker">Peer to peer co-browsing</p>
+    <h1 id="hero-title" class="hero-title">Browse one tab <em>together.</em></h1>
+    <p class="hero-lead">Share a browser tab. Up to four friends watch it live with its sound, talk with you and point at it with their own cursors. No account, no install, no server of ours.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary btn-lg" href="app/"><svg class="ic" aria-hidden="true"><use href="#i-share-tab"/></svg> Start a room</a>
+      <a class="btn btn-outline btn-lg" href="app/"><svg class="ic" aria-hidden="true"><use href="#i-six-words"/></svg> Join with six words</a>
+    </div>
+    <p class="hero-note">Free and open source. Works in desktop browsers; friends can join from a phone.</p>
+  </div>
+  <div class="hero-stage reveal" v-data="{ paused: false }">
+    <div class="frame" role="img" aria-label="Lino and Lua, two parakeets, dance tango in a spotlight while three colored cursors dance across a shared browser tab">
+      <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>the tab you share</span></div>
+      <div class="frame-body">
+        <div class="wire" aria-hidden="true"><b></b><i></i><i></i><u></u><u></u><u></u></div>
+        <svg id="hero-trails" class="trails" viewBox="0 0 800 460" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div id="hero-cursors" class="hero-cursors" aria-hidden="true"></div>
+      </div>
+    </div>
+    <img class="dancers dancers-dark" src="assets/brand/parakeets.svg" width="580" height="380" alt="">
+    <img class="dancers dancers-light" src="assets/brand/parakeets-light.svg" width="580" height="380" alt="">
+    <button class="btn btn-ghost btn-xs motion-btn" type="button" @click="paused = !paused; $dispatch('tt-motion', { paused })" :aria-pressed="paused ? 'true' : 'false'">{ paused ? 'Play the animation' : 'Pause the animation' }</button>
+  </div>
+</section>
+
+<section id="how" class="tt-block" aria-labelledby="how-title">
+  <p class="kicker reveal">Three steps</p>
+  <h2 id="how-title" class="block-title reveal">From one tab to five people in under a minute</h2>
+  <ol class="tt-steps">
+    <li class="tt-step reveal">
+      <figure class="step-art"><img class="ill ill-dark" src="assets/illustrations/share-tab-dark.svg" width="640" height="400" alt="Share one browser tab: friends see it live, with its sound" loading="lazy"><img class="ill ill-light" src="assets/illustrations/share-tab.svg" width="640" height="400" alt="" loading="lazy"></figure>
+      <div class="step-copy"><span class="step-n">1</span><h3>Share a tab</h3><p>Start a room and pick the tab to show. Its sound comes along. The tab keeps working as usual for you.</p></div>
+    </li>
+    <li class="tt-step reveal">
+      <figure class="step-art"><img class="ill ill-dark" src="assets/illustrations/six-words-dark.svg" width="640" height="400" alt="Invite with six words or a QR code, then compare six confirmation words" loading="lazy"><img class="ill ill-light" src="assets/illustrations/six-words.svg" width="640" height="400" alt="" loading="lazy"></figure>
+      <div class="step-copy"><span class="step-n">2</span><h3>Friends join with six words</h3><p>One big button shows six words and a QR code. Friends type the words or point a phone camera at the code. You both compare six confirmation words, then you let them in.</p></div>
+    </li>
+    <li class="tt-step reveal">
+      <figure class="step-art"><img class="ill ill-dark" src="assets/illustrations/pointer-layer-dark.svg" width="640" height="400" alt="Everyone sees everyone else’s colored cursor, click ripples and a laser pointer" loading="lazy"><img class="ill ill-light" src="assets/illustrations/pointer-layer.svg" width="640" height="400" alt="" loading="lazy"></figure>
+      <div class="step-copy"><span class="step-n">3</span><h3>Point, talk and follow</h3><p>Everyone sees everyone else’s colored cursor, click ripples and a laser pointer over the stream. Talk with your voice, chat, and send the page you are on so friends can open it themselves.</p></div>
+    </li>
+  </ol>
+</section>
+
+<section id="extension" class="tt-block" aria-labelledby="ext-title">
+  <p class="kicker reveal">Optional extension</p>
+  <h2 id="ext-title" class="block-title reveal">The app works on its own. The extension puts cursors on the real tab.</h2>
+  <p class="block-lead reveal">A web page cannot see or draw on another tab, so without the extension your friends’ cursors appear in the app, on top of the stream. With the small extension installed in your browser, they also appear right on the tab you share.</p>
+  <div class="tt-compare reveal">
+    <div class="col">
+      <h3><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg> The web app alone</h3>
+      <ul><li>Share a tab with its sound</li><li>Six words or QR invites, confirmation words</li><li>Pointer layer in the app: cursors, ripples, laser</li><li>Voice chat and text chat</li><li>Send a page address to guests by hand</li></ul>
+    </div>
+    <div class="col col-ext">
+      <h3><svg class="ic" aria-hidden="true"><use href="#i-extension"/></svg> With the extension</h3>
+      <ul><li>Everything the app does</li><li>Guests’ cursors and click ripples drawn over the real shared tab</li><li>Follow me: the address of the shared tab is offered to send as you browse</li><li>A check that the overlay sits on the tab you are actually sharing</li></ul>
+    </div>
+  </div>
+  <div class="ext-grid">
+    <figure class="ext-art reveal"><img class="ill ill-dark" src="assets/illustrations/extension-dark.svg" width="640" height="400" alt="With the extension" loading="lazy"><img class="ill ill-light" src="assets/illustrations/extension.svg" width="640" height="400" alt="" loading="lazy"></figure>
+    <div class="install reveal">
+      <h3>Install it in five steps</h3>
+      <ol class="install-steps"><li><b>Download</b><span>Get the extension zip and unzip it into a folder you keep.</span></li><li><b>Open extensions</b><span>Open your browser’s extensions page from its menu.</span></li><li><b>Developer mode</b><span>Turn on developer mode, the switch on that page.</span></li><li><b>Load unpacked</b><span>Choose Load unpacked and pick the unzipped tabtango-extension folder.</span></li><li><b>Use it</b><span>In a room, click the tabtango button on the tab you share, then Show guests’ cursors on this tab.</span></li></ol>
+      <a class="btn btn-primary" href="download/tabtango-extension-0.1.0.zip" download><svg class="ic" aria-hidden="true"><use href="#i-install"/></svg> Download the extension (zip, 0.1.0)</a>
+      <p class="muted small">It is not in any extension store: you load the folder yourself and can read every file first.</p>
+    </div>
+  </div>
+  <div class="perms reveal">
+    <h3>Every permission, and why</h3>
+    <dl><div><dt><code>activeTab</code></dt><dd>Lets the extension draw on a tab only after you click its button on that tab. It gets no access to your other tabs.</dd></div><div><dt><code>scripting</code></dt><dd>Puts the overlay script on that one tab, when you ask for it.</dd></div><div><dt><code>storage</code></dt><dd>Remembers which tab shows the overlay while the browser is open, so a restart of the extension keeps working. Nothing is kept after you close the browser.</dd></div><div><dt><code>Site access on the tabtango app only</code></dt><dd>A small bridge script runs on the tabtango app pages so the app can hand cursor positions to the extension. It runs nowhere else.</dd></div><div><dt><code>Optional: access to sites</code></dt><dd>Asked for only if you turn on Follow me across pages. It lets the overlay come back after the shared tab loads a new page. You can turn it off in the extension at any time.</dd></div></dl>
+  </div>
+  <div class="no-control reveal"><svg class="ic" aria-hidden="true"><use href="#i-no-control"/></svg><div><h3>No remote control, on purpose</h3><p>Guests can point, but nobody can click, type or scroll in your browser, with or without the extension. Letting other people drive your logged in browser would put your accounts at risk, so tabtango does not do it.</p></div></div>
+</section>
+
+<section class="tt-block follow reveal" aria-label="Follow me">
+  <figure><img class="ill ill-dark" src="assets/illustrations/follow-me-dark.svg" width="640" height="400" alt="Follow me: the address of the shared tab is offered to send as you browse" loading="lazy"><img class="ill ill-light" src="assets/illustrations/follow-me.svg" width="640" height="400" alt="" loading="lazy"></figure>
+</section>
+
+<section id="limits" class="tt-block" aria-labelledby="limits-title">
+  <p class="kicker reveal">Honest limits</p>
+  <h2 id="limits-title" class="block-title reveal">What a browser allows, said plainly</h2>
+  <div class="cards">
+    <article class="mini reveal"><h3>A web page cannot touch other tabs</h3><p>tabtango sees the shared tab only as video. It cannot read or change the page. That is the browser keeping you safe.</p></article>
+    <article class="mini reveal"><h3>Hosting needs a desktop browser</h3><p>Sharing a tab works in desktop browsers. Phones and tablets join as guests, and the guest view is made for them.</p></article>
+    <article class="mini reveal"><h3>Tab sound needs a tick</h3><p>When you pick the tab, keep the option to also share its audio switched on, or friends hear only your voice.</p></article>
+    <article class="mini reveal"><h3>Some networks need a TURN server</h3><p>Most connections go straight between browsers. A few strict networks block that; add your own TURN server in settings.</p></article>
+    <article class="mini reveal"><h3>The host carries the room</h3><p>Video goes from the host to each guest, so the host’s upload matters. Five people is the most a room holds.</p></article>
+    <article class="mini reveal"><h3>Meeting points are public relays</h3><p>To find each other, both sides pass one encrypted handshake through public MQTT relays. They see only a random topic and ciphertext, and are left as soon as you connect.</p></article>
+  </div>
+</section>
+
+<section class="tt-block" aria-labelledby="privacy-title">
+  <p class="kicker reveal">Private by design</p>
+  <h2 id="privacy-title" class="block-title reveal">Straight between browsers</h2>
+  <div class="cards cards-3">
+    <article class="mini reveal"><svg class="ic" aria-hidden="true"><use href="#i-peer"/></svg><h3>No server of ours</h3><p>The site is static files. Video, voice, chat and cursors go straight between browsers over WebRTC.</p></article>
+    <article class="mini reveal"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><h3>Encrypted end to end</h3><p>Every connection is encrypted with DTLS. The six confirmation words come from both ends’ certificates, so a stranger cannot slip in unnoticed.</p></article>
+    <article class="mini reveal"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg><h3>No account, no tracking</h3><p>Pick a name and go. No sign up, no analytics, no ads. Your name and settings stay in your browser.</p></article>
+  </div>
+</section>
+
+<section id="faq" class="tt-block" aria-labelledby="faq-title">
+  <h2 id="faq-title" class="block-title reveal">Questions</h2>
+  <div class="faq">
+    <details class="reveal"><summary>Is tabtango free?</summary><p>Yes. It is free and open source under the MIT license.</p></details>
+    <details class="reveal"><summary>How many people fit in a room?</summary><p>Five: you and four friends.</p></details>
+    <details class="reveal"><summary>Can my friends click on my tab?</summary><p>No. They can point, ripple and laser, and you see it, but they cannot click, type or scroll in your browser. That is on purpose.</p></details>
+    <details class="reveal"><summary>Do I need the extension?</summary><p>No. Without it, cursors show up in the app on top of the stream. The extension adds them to the real tab and offers the page you are on to send to guests.</p></details>
+    <details class="reveal"><summary>Why six words and not a link?</summary><p>Words are easy to read out loud or type on a phone, and they last ten minutes. A phone camera can also scan the QR code. Both sides then compare six confirmation words.</p></details>
+    <details class="reveal"><summary>Does it work offline?</summary><p>The app installs and opens offline, but a room needs the internet to connect.</p></details>
+  </div>
+</section>
+
+<section class="cta reveal">
+  <img src="assets/brand/parakeets-head.svg" width="236" height="168" alt="">
+  <h2>Pick a tab. Bring four friends.</h2>
+  <div class="hero-cta"><a class="btn btn-primary btn-lg" href="app/">Start a room</a><a class="btn btn-outline btn-lg" href="app/">Join a room</a></div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-grid">
+    <div>
+      <a class="brand" href=""><img src="assets/brand/mark.svg" width="28" height="28" alt=""><span>tabtango</span></a>
+      <p>Made by Alexandre Kohler: <a href="https://github.com/kwy404" rel="me noopener">GitHub</a> and <a href="https://www.linkedin.com/in/alexandre-silva-173687256/" rel="me noopener">LinkedIn</a>.</p>
+      <p>Built with <a href="https://kwy404.github.io/monsoon/">Monsoon</a>. Interactive parts built with <a href="https://kwy404.github.io/Voodoo.js/">Voodoo.js</a>.</p>
+      <p class="muted">MIT licensed. Free, no ads, no tracking.</p>
+    </div>
+    <nav aria-labelledby="more-title">
+      <h2 id="more-title" class="foot-title">More from kwy404</h2>
+      <ul class="more"><li><a href="https://kwy404.github.io/monsoon/">Monsoon</a><small>Utility first CSS with no build step</small></li><li><a href="https://kwy404.github.io/Voodoo.js/">Voodoo.js</a><small>Reactive attributes for plain HTML</small></li><li><a href="https://kwy404.github.io/kastor/">kastor</a><small>TypeScript ORM for many databases</small></li><li><a href="https://kwy404.github.io/fontsketch/">fontsketch</a><small>Turn your handwriting into a font</small></li><li><a href="https://kwy404.github.io/filefinch/">filefinch</a><small>Send files peer to peer</small></li><li><a href="https://kwy404.github.io/howlden/">howlden</a><small>Group chat, voice and video peer to peer</small></li><li><a href="https://kwy404.github.io/installkite/">installkite</a><small>Make any website installable</small></li><li><a href="https://kwy404.github.io/a11ymedic/">a11ymedic</a><small>Accessibility checks with exact fixes</small></li><li><a href="https://kwy404.github.io/cookieowl/">cookieowl</a><small>Cookie consent for LGPD and GDPR</small></li></ul>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

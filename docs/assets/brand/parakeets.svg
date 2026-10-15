@@ -54,7 +54,7 @@
       <linearGradient id="md-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
       <mask id="md-refmask"><rect x="0" y="470" width="656" height="200" fill="url(#md-fade)"/></mask>
       <clipPath id="md-floorclip"><ellipse cx="328" cy="474" rx="270" ry="46"/></clipPath><linearGradient id="md-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe8ee" stop-opacity="0.12"/><stop offset=".7" stop-color="#dfe8ee" stop-opacity="0.0375"/><stop offset="1" stop-color="#dfe8ee" stop-opacity="0"/></linearGradient></defs>
-<g style="mix-blend-mode:screen"><g transform="translate(76.8 -40)"><path d="M-26 0L26 0L170 620L-170 620Z" fill="url(#md-beam)" transform="rotate(-22)"></path></g><g transform="translate(563.2 -40)"><path d="M-26 0L26 0L170 620L-170 620Z" fill="url(#md-beam)" transform="rotate(22)"></path></g></g><ellipse cx="328" cy="474" rx="270" ry="46" fill="url(#md-pool)"/>
+<ellipse cx="328" cy="474" rx="270" ry="46" fill="url(#md-pool)"/>
       <path d="M216 470L-152 562M230 470L-92 562M244 470L-32 562M258 470L28 562M272 470L88 562M286 470L148 562M300 470L208 562M314 470L268 562M328 470L328 562M342 470L388 562M356 470L448 562M370 470L508 562M384 470L568 562M398 470L628 562M412 470L688 562M426 470L748 562M440 470L808 562" stroke="#c4cbd4" stroke-opacity="0.06" stroke-width="1" clip-path="url(#md-floorclip)"/>
       <g mask="url(#md-refmask)" opacity="0.5"><g transform="translate(0 940) scale(1 -1)"><g transform="translate(26 0)">
     <g transform="translate(258 466) scale(1.1)"><g transform="rotate(2 0 0)">
