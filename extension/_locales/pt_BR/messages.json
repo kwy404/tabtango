@@ -1,0 +1,59 @@
+{
+  "extName": {
+    "message": "tabtango"
+  },
+  "extDescription": {
+    "message": "Mostra os cursores e cliques dos convidados na aba que você compartilha no tabtango e envia a página em que você está para eles."
+  },
+  "actionTitle": {
+    "message": "tabtango: mostrar convidados aqui"
+  },
+  "statusIdle": {
+    "message": "Ainda não está mostrando cursores em nenhuma aba."
+  },
+  "statusNoApp": {
+    "message": "Abra o app do tabtango e crie uma sala primeiro."
+  },
+  "statusHere": {
+    "message": "Mostrando os cursores dos convidados nesta aba."
+  },
+  "statusElsewhere": {
+    "message": "Mostrando os cursores dos convidados em outra aba."
+  },
+  "useTab": {
+    "message": "Mostrar os cursores nesta aba"
+  },
+  "useTabHint": {
+    "message": "Use na aba que você está compartilhando. A camada só desenha: ela não clica nem digita."
+  },
+  "stopTab": {
+    "message": "Parar de mostrar cursores"
+  },
+  "sendPage": {
+    "message": "Enviar esta página aos convidados"
+  },
+  "sendPageHint": {
+    "message": "Os convidados recebem o endereço e podem abrir no próprio navegador. O tabtango pergunta antes de enviar."
+  },
+  "autoFollow": {
+    "message": "Siga-me entre páginas"
+  },
+  "autoFollowHint": {
+    "message": "Mantém a camada e envia os novos endereços depois que uma página carrega. O navegador pede acesso aos sites antes, e você pode desligar aqui quando quiser."
+  },
+  "notAPage": {
+    "message": "Esta aba não é uma página da web, então não há nada para mostrar ou enviar."
+  },
+  "noAccess": {
+    "message": "O navegador não permitiu desenhar nesta aba. Clique no botão do tabtango na própria aba e tente de novo."
+  },
+  "usingTab": {
+    "message": "Pronto. Os cursores dos convidados aparecem aqui quando eles se movem."
+  },
+  "pageSent": {
+    "message": "Enviado ao app. Confirme lá para compartilhar com os convidados."
+  },
+  "noControl": {
+    "message": "Convidados podem apontar, mas ninguém controla o seu navegador. É de propósito."
+  }
+}

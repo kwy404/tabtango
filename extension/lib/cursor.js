@@ -1,4 +1,5 @@
 // Copied from src/ by scripts/sync-core.mjs. Edit the file in src/ instead.
+(function (root) {
 // The cursor protocol. Pointers travel as tiny binary packets over an unordered, unreliable
 // data channel, so a late packet is dropped instead of holding the others back.
 //
@@ -14,16 +15,16 @@
 //   6..7  y, 0 to 65535
 //   8     low nibble: kind (1 move, 2 click, 3 leave); bit 4: laser; bit 5: pressed
 
-export const MAGIC = 0x54;
-export const PACKET_BYTES = 9;
-export const KIND = Object.freeze({ MOVE: 1, CLICK: 2, LEAVE: 3 });
-export const SEND_HZ = 30;
-export const SCALE = 65535;
+const MAGIC = 0x54;
+const PACKET_BYTES = 9;
+const KIND = Object.freeze({ MOVE: 1, CLICK: 2, LEAVE: 3 });
+const SEND_HZ = 30;
+const SCALE = 65535;
 
 const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 
 /** Where media of mediaW x mediaH sits inside a box with object-fit: contain. */
-export function fitContain(boxW, boxH, mediaW, mediaH) {
+function fitContain(boxW, boxH, mediaW, mediaH) {
   if (!(boxW > 0 && boxH > 0)) return { left: 0, top: 0, width: 0, height: 0 };
   if (!(mediaW > 0 && mediaH > 0)) return { left: 0, top: 0, width: boxW, height: boxH };
   const scale = Math.min(boxW / mediaW, boxH / mediaH);
@@ -37,7 +38,7 @@ export function fitContain(boxW, boxH, mediaW, mediaH) {
  * box is the element's bounding rect ({ left, top, width, height }), media the frame size.
  * inside is false when the point is on the letterbox bars or outside the element.
  */
-export function toNormalized(clientX, clientY, box, mediaW, mediaH) {
+function toNormalized(clientX, clientY, box, mediaW, mediaH) {
   const c = fitContain(box.width, box.height, mediaW, mediaH);
   if (!c.width || !c.height) return { x: 0, y: 0, inside: false };
   const rx = (clientX - box.left - c.left) / c.width;
@@ -47,16 +48,16 @@ export function toNormalized(clientX, clientY, box, mediaW, mediaH) {
 }
 
 /** Normalized frame coordinates to pixels inside a box of boxW x boxH. */
-export function fromNormalized(x, y, boxW, boxH, mediaW, mediaH) {
+function fromNormalized(x, y, boxW, boxH, mediaW, mediaH) {
   const c = fitContain(boxW, boxH, mediaW, mediaH);
   return { left: c.left + clamp01(x) * c.width, top: c.top + clamp01(y) * c.height };
 }
 
-export const quantize = (v) => Math.round(clamp01(Number(v) || 0) * SCALE);
-export const dequantize = (n) => n / SCALE;
+const quantize = (v) => Math.round(clamp01(Number(v) || 0) * SCALE);
+const dequantize = (n) => n / SCALE;
 
 /** One cursor packet as bytes. */
-export function encodeCursor({ slot = 0, seq = 0, x = 0, y = 0, kind = KIND.MOVE, laser = false, pressed = false }) {
+function encodeCursor({ slot = 0, seq = 0, x = 0, y = 0, kind = KIND.MOVE, laser = false, pressed = false }) {
   const out = new Uint8Array(PACKET_BYTES);
   const qx = quantize(x);
   const qy = quantize(y);
@@ -73,7 +74,7 @@ export function encodeCursor({ slot = 0, seq = 0, x = 0, y = 0, kind = KIND.MOVE
 }
 
 /** Reads a packet. Returns null for anything that is not a well formed cursor packet. */
-export function decodeCursor(data) {
+function decodeCursor(data) {
   const b = data instanceof Uint8Array ? data : data instanceof ArrayBuffer ? new Uint8Array(data) : ArrayBuffer.isView(data) ? new Uint8Array(data.buffer, data.byteOffset, data.byteLength) : null;
   if (!b || b.length !== PACKET_BYTES || b[0] !== MAGIC) return null;
   const kind = b[8] & 0x0f;
@@ -90,14 +91,14 @@ export function decodeCursor(data) {
 }
 
 /** Copy of a packet with another slot: the host stamps guest packets before passing them on. */
-export function withSlot(bytes, slot) {
+function withSlot(bytes, slot) {
   const out = new Uint8Array(bytes);
   out[1] = slot & 0xff;
   return out;
 }
 
 /** True when 16 bit sequence number a comes after b (serial number arithmetic, wraps). */
-export function seqNewer(a, b) {
+function seqNewer(a, b) {
   const d = (a - b) & 0xffff;
   return d !== 0 && d < 0x8000;
 }
@@ -108,7 +109,7 @@ export function seqNewer(a, b) {
  * Clicks and leaves go out at once, after any held move, so a click lands where the pointer is.
  * Positions that did not change are not sent again.
  */
-export class CursorThrottle {
+class CursorThrottle {
   constructor(send, { hz = SEND_HZ, now = () => performance.now(), setTimer = (fn, ms) => setTimeout(fn, ms), clearTimer = (t) => clearTimeout(t) } = {}) {
     this.send = send;
     this.interval = 1000 / hz;
@@ -193,7 +194,7 @@ export class CursorThrottle {
  * moment. Older or repeated packets are dropped by sequence number. A long pause between two
  * samples is a jump, not a slow glide. With no samples for staleAfter, the cursor hides.
  */
-export class CursorInterpolator {
+class CursorInterpolator {
   constructor({ delay = 90, jumpAfter = 400, staleAfter = 4000, keep = 24 } = {}) {
     this.delay = delay;
     this.jumpAfter = jumpAfter;
@@ -243,7 +244,7 @@ export class CursorInterpolator {
 const pick = (s) => ({ x: s.x, y: s.y, laser: s.laser, pressed: s.pressed });
 
 /** The fading tail of a laser pointer: recent points with an opacity from 1 down to 0. */
-export class LaserTrail {
+class LaserTrail {
   constructor({ life = 650, max = 48 } = {}) {
     this.life = life;
     this.max = max;
@@ -272,14 +273,14 @@ export class LaserTrail {
 }
 
 /** Muted, distinct cursor colors, one per seat. Seat 0 is the host. */
-export const SEAT_COLORS = Object.freeze(['#9fb8c8', '#7fb2a8', '#c7a0a8', '#b8ad8a', '#a59cc4']);
-export const colorForSlot = (slot) => SEAT_COLORS[((slot % SEAT_COLORS.length) + SEAT_COLORS.length) % SEAT_COLORS.length];
+const SEAT_COLORS = Object.freeze(['#9fb8c8', '#7fb2a8', '#c7a0a8', '#b8ad8a', '#a59cc4']);
+const colorForSlot = (slot) => SEAT_COLORS[((slot % SEAT_COLORS.length) + SEAT_COLORS.length) % SEAT_COLORS.length];
 
 /**
  * Where a name label goes next to a cursor so it stays on screen: to the right and below by
  * default, flipped left near the right edge and above near the bottom edge.
  */
-export function labelPlacement(left, top, boxW, boxH, labelW, labelH, gap = 14) {
+function labelPlacement(left, top, boxW, boxH, labelW, labelH, gap = 14) {
   const flipX = left + gap + labelW > boxW;
   const flipY = top + gap + labelH > boxH;
   return {
@@ -289,3 +290,6 @@ export function labelPlacement(left, top, boxW, boxH, labelW, labelH, gap = 14) 
     flipY,
   };
 }
+
+root.tabtangoCursor = { MAGIC, PACKET_BYTES, KIND, SEND_HZ, SCALE, fitContain, toNormalized, fromNormalized, quantize, dequantize, encodeCursor, decodeCursor, withSlot, seqNewer, CursorThrottle, CursorInterpolator, LaserTrail, SEAT_COLORS, colorForSlot, labelPlacement };
+})(globalThis);

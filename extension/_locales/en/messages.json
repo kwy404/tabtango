@@ -1,0 +1,59 @@
+{
+  "extName": {
+    "message": "tabtango"
+  },
+  "extDescription": {
+    "message": "Shows your guests' cursors and clicks on the tab you share in tabtango, and sends the page you are on to them."
+  },
+  "actionTitle": {
+    "message": "tabtango: show guests here"
+  },
+  "statusIdle": {
+    "message": "Not showing cursors on any tab yet."
+  },
+  "statusNoApp": {
+    "message": "Open the tabtango app and start a room first."
+  },
+  "statusHere": {
+    "message": "Showing guests' cursors on this tab."
+  },
+  "statusElsewhere": {
+    "message": "Showing guests' cursors on another tab."
+  },
+  "useTab": {
+    "message": "Show guests' cursors on this tab"
+  },
+  "useTabHint": {
+    "message": "Use it on the tab you are sharing. The overlay only draws: it cannot click or type."
+  },
+  "stopTab": {
+    "message": "Stop showing cursors"
+  },
+  "sendPage": {
+    "message": "Send this page to guests"
+  },
+  "sendPageHint": {
+    "message": "Guests get the address and can open it in their own browser. tabtango asks you before it goes out."
+  },
+  "autoFollow": {
+    "message": "Follow me across pages"
+  },
+  "autoFollowHint": {
+    "message": "Keeps the overlay and sends new addresses after a page loads. Your browser asks for access to sites first, and you can turn it off here at any time."
+  },
+  "notAPage": {
+    "message": "This tab is not a web page, so there is nothing to show or send."
+  },
+  "noAccess": {
+    "message": "The browser did not allow drawing on this tab. Click the tabtango button on the tab itself and try again."
+  },
+  "usingTab": {
+    "message": "Done. Guests cursors appear here as they move."
+  },
+  "pageSent": {
+    "message": "Sent to the app. Confirm it there to share it with guests."
+  },
+  "noControl": {
+    "message": "Guests can point, but nobody can control your browser. That is on purpose."
+  }
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>tabtango</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" type="module"></script>
+</head>
+<body>
+  <header>
+    <img src="icons/icon-48.png" width="28" height="28" alt="">
+    <div>
+      <h1>tabtango</h1>
+      <p id="status" class="muted" data-i18n="statusIdle"></p>
+    </div>
+  </header>
+
+  <section>
+    <button id="use" class="primary" data-i18n="useTab"></button>
+    <p class="muted small" data-i18n="useTabHint"></p>
+    <button id="stop" class="ghost" data-i18n="stopTab" hidden></button>
+  </section>
+
+  <section>
+    <button id="send" data-i18n="sendPage"></button>
+    <p class="muted small" data-i18n="sendPageHint"></p>
+    <label class="row"><input id="follow" type="checkbox"> <span data-i18n="autoFollow"></span></label>
+    <p class="muted small" data-i18n="autoFollowHint"></p>
+  </section>
+
+  <p id="note" class="note" role="status"></p>
+  <footer class="muted small" data-i18n="noControl"></footer>
+</body>
+</html>
