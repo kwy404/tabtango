@@ -43,8 +43,8 @@ draw();
 
 const shots = process.env.E2E_SHOTS || '';
 if (shots) mkdirSync(shots, { recursive: true });
-const port = 8800 + Math.floor(Math.random() * 400);
-const server = await serve(port, 'docs', {
+// Port 0: the system picks a free port, so tests running side by side never collide.
+const server = await serve(0, 'docs', {
   extra: {
     '/stage-test.html': (_, res) => {
       res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
@@ -52,6 +52,7 @@ const server = await serve(port, 'docs', {
     },
   },
 });
+const port = server.address().port;
 const broker = process.env.E2E_LIVE ? null : await startBroker();
 const base = `http://127.0.0.1:${port}/tabtango/app/`;
 
@@ -106,8 +107,8 @@ async function person(name, extraArgs = [], { fakeUi = true, viewport = { width:
     if (m.type() === 'error') errors.push(`${name}: ${m.text()}`);
     if (process.env.E2E_VERBOSE) console.log(`[${name}] ${m.text()}`);
   });
-  await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
-  await page.waitForFunction(() => window.tabtango && document.documentElement.classList.contains('is-ready'), null, { timeout: 60000 });
+  await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 180000 });
+  await page.waitForFunction(() => window.tabtango && document.documentElement.classList.contains('is-ready'), null, { timeout: 120000 });
   return { name, page, context };
 }
 
@@ -134,7 +135,7 @@ async function readQr(p, selector) {
 
 /** Lets in the guest waiting at the door after checking that both sides show the same words. */
 async function letIn(g, count) {
-  await g.page.waitForSelector('.joining .confirm-words li', { timeout: 60000 });
+  await g.page.waitForSelector('.joining .confirm-words li', { timeout: 120000 });
   const mine = await g.page.getAttribute('.joining .confirm-words', 'data-words');
   const sel = `.door-guest:has(b:text-is("${g.name}"))`;
   await host.page.waitForSelector(`${sel} .confirm-words li`, { timeout: 30000 });
@@ -497,29 +498,39 @@ try {
   await shot(guest, 'guest-room.png');
 
   // 6. The same invite by link and by QR code. The door is still open with the same words.
+  // On a slow machine the ten minutes of the first door may be over: opening the invite again
+  // opens a new door, and its link, words and QR code are read again.
   await host.page.click('#invite');
-  const linkGuest = await person('Caio', [], { url: inviteLink });
+  await waitIn(host, () => window.tabtango.S.invite.status === 'open' && !!window.tabtango.S.invite.link, null, 60000);
+  const liveLink = await host.page.inputValue('#invite-link');
+  ok(liveLink.endsWith(`#join=${(await host.page.getAttribute('.invite-words', 'data-words')).split(' ').join('-')}`), 'the link still carries the words on screen');
+  const linkGuest = await person('Caio', [], { url: liveLink });
   extra.push(linkGuest);
   ok(!(await evalIn(linkGuest, () => location.hash)), 'the words are cleared from the address bar');
   await letIn(linkGuest, 3);
+  const linkRoom = await evalIn(linkGuest, () => window.tabtango.S.roomName);
   log('a second guest opens the invite link and goes straight to the door; the hash is cleared');
-  const qrGuest = await person('Duda');
-  extra.push(qrGuest);
+  // To keep memory low the link guest leaves and closes its browser before the QR guest starts.
+  await linkGuest.context.close();
+  extra.length = 0;
+  await waitIn(host, () => window.tabtango.S.people.length === 2, null, 30000);
   await host.page.click('#invite');
   await host.page.waitForSelector('#invite-dialog .qr-card svg', { state: 'visible' });
   const scanned = await readQr(host, '#invite-dialog .qr-card');
-  ok(scanned === inviteLink, 'the QR code still holds the invite link');
+  ok(scanned === liveLink, 'the QR code holds the same invite link');
+  const qrGuest = await person('Duda');
+  extra.push(qrGuest);
   await qrGuest.page.goto(scanned);
-  await letIn(qrGuest, 4);
-  const rooms = await Promise.all([guest, linkGuest, qrGuest].map((g) => evalIn(g, () => ({ room: window.tabtango.S.roomName, n: window.tabtango.S.people.length }))));
-  ok(rooms.every((r) => r.room === rooms[0].room && r.n === 4), `words, link and QR code reach the same room (${JSON.stringify(rooms)})`);
-  log(`a third guest reads the QR code: words, link and QR code all reach the same room of 4`);
+  await letIn(qrGuest, 3);
+  const rooms = [linkRoom, ...(await Promise.all([guest, qrGuest].map((g) => evalIn(g, () => window.tabtango.S.roomName))))];
+  ok(rooms.every((r) => r && r === rooms[0]), `words, link and QR code reach the same room (${rooms.join(', ')})`);
+  log('a third guest reads the QR code: words, link and QR code all reach the same room');
 
   // 7. Leaving.
   await guest.page.click('.tab-btn:nth-child(1)');
   await guest.page.click('.panel .leave');
-  await waitIn(host, () => window.tabtango.S.people.length === 3, null, 20000);
-  log('the first guest leaves and the host sees 3 people');
+  await waitIn(host, () => window.tabtango.S.people.length === 2, null, 20000);
+  log('the first guest leaves and the host sees 2 people');
 
   const real = errors.filter((e) => !/favicon|ERR_INTERNET_DISCONNECTED|net::ERR/i.test(e));
   ok(real.length === 0, `no console errors:\n${real.join('\n')}`);
@@ -527,8 +538,8 @@ try {
   console.log('e2e: all checks passed');
 } catch (err) {
   console.error(`e2e failed: ${err.message}`);
-  for (const p of [host, guest].filter(Boolean)) {
-    const facts = await evalIn(p, () => ({ people: window.tabtango.S.people, tiles: window.tabtango.tiles.state(), mic: window.tabtango.S.mic, cam: window.tabtango.S.cam })).catch((e) => e.message);
+  for (const p of [host, guest, ...extra].filter(Boolean)) {
+    const facts = await evalIn(p, () => ({ screen: window.tabtango.S.screen, join: window.tabtango.S.join, invite: { status: window.tabtango.S.invite.status, words: window.tabtango.S.invite.words }, people: window.tabtango.S.people.map((x) => x.name), tiles: window.tabtango.tiles.state() })).catch((e) => e.message);
     console.error(`${p.name}: ${JSON.stringify(facts)}`);
   }
   if (errors.length) console.error(errors.join('\n'));

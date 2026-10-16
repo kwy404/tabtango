@@ -23,8 +23,8 @@ if (!executablePath) {
 const TITLE = 'tabtango test stage';
 const PAGE = `<!doctype html><html><head><meta charset="utf-8"><title>${TITLE}</title>
 <style>html,body{margin:0;height:100%;background:#2a4a6a}</style></head><body></body></html>`;
-const port = 9300 + Math.floor(Math.random() * 300);
-const server = await serve(port, 'docs', {
+// Port 0: the system picks a free port, so tests running side by side never collide.
+const server = await serve(0, 'docs', {
   extra: {
     '/stage-test.html': (_, res) => {
       res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
@@ -32,6 +32,7 @@ const server = await serve(port, 'docs', {
     },
   },
 });
+const port = server.address().port;
 const broker = await startBroker();
 const base = `http://127.0.0.1:${port}/tabtango/app/`;
 const dirs = [];

@@ -16,8 +16,9 @@ if (!executablePath) {
 }
 const out = process.env.QA_DIR || 'tmp/qa';
 mkdirSync(out, { recursive: true });
-const port = 8500 + Math.floor(Math.random() * 300);
-const server = await serve(port, 'docs');
+// Port 0: the system picks a free port, so tests running side by side never collide.
+const server = await serve(0, 'docs');
+const port = server.address().port;
 const dir = mkdtempSync(join(tmpdir(), 'tabtango-qa-'));
 const context = await pw.chromium.launchPersistentContext(dir, { executablePath, headless: true, args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] });
 
@@ -48,7 +49,8 @@ for (const [name, path] of pages) {
         localStorage.setItem('voodoo:theme', t);
         localStorage.setItem('tabtango:settings', JSON.stringify({ lang: location.pathname.includes('/pt/') ? 'pt' : 'en', name: 'Ana' }));
       }, theme);
-      await page.goto(`http://127.0.0.1:${port}/tabtango/${path}`);
+      await page.goto(`http://127.0.0.1:${port}/tabtango/${path}`, { waitUntil: 'domcontentloaded', timeout: 90000 });
+      await page.waitForLoadState('load', { timeout: 60000 }).catch(() => {});
       await page.waitForTimeout(1200);
       // Walk down the page so every reveal has run.
       await page.evaluate(async () => {
@@ -61,7 +63,30 @@ for (const [name, path] of pages) {
       await page.waitForTimeout(400);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       if (overflow > 1) problems.push(`${name} ${theme} ${w}px: scrolls sideways by ${overflow}px`);
+      if (name.startsWith('landing')) {
+        // The hero cursors and their name tags keep off the words and the buttons.
+        for (let k = 0; k < 6; k++) {
+          const hits = await page.evaluate(() => {
+            const keep = ['.floor .kicker', '.split-title .line-a', '.split-title .line-b', '.floor .hero-lead', '.floor .hero-cta', '.floor .hero-note', '.motion-btn'].map((q) => [q, document.querySelector(q)?.getBoundingClientRect()]);
+            const out = [];
+            for (const c of document.querySelectorAll('.hc:not([hidden])')) {
+              const r = c.querySelector('span').getBoundingClientRect();
+              const a = c.querySelector('svg').getBoundingClientRect();
+              const box = { left: Math.min(r.left, a.left), top: Math.min(r.top, a.top), right: Math.max(r.right, a.right), bottom: Math.max(r.bottom, a.bottom) };
+              for (const [q, k] of keep) if (k && box.left < k.right && box.right > k.left && box.top < k.bottom && box.bottom > k.top) out.push(`${c.textContent} over ${q}`);
+            }
+            return out;
+          });
+          if (hits.length) problems.push(`${name} ${theme} ${w}px: ${hits.join(', ')}`);
+          await page.waitForTimeout(350);
+        }
+      }
+      if (name === 'app' && w >= 1440) {
+        const fold = await page.evaluate(() => [...document.querySelectorAll('#word-5, #start, .ways')].map((el) => el.getBoundingClientRect().bottom <= innerHeight));
+        if (fold.includes(false)) problems.push(`app ${theme} ${w}px: the join boxes or the ways in are below the fold`);
+      }
       if (shoot) {
+        if (name.startsWith('landing')) await page.screenshot({ path: join(out, `${name}-${theme}-${w}-top.png`) });
         await page.screenshot({ path: join(out, `${name}-${theme}-${w}.png`), fullPage: name !== 'app' });
         shots++;
       }
