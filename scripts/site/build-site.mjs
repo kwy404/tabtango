@@ -52,7 +52,6 @@ function page(c, root) {
 <body class="site">
 ${sprite}
 <a class="skip-link" href="#main">${esc(c.nav.skip)}</a>
-<div class="beams" aria-hidden="true"><i class="beam beam-a"></i><i class="beam beam-b"></i></div>
 
 <header class="nav" v-data="{ open: false }" @keydown.escape="open = false">
   <a class="brand" href="${root}"><img src="${root}assets/brand/mark.svg" width="32" height="32" alt=""><span>tabtango</span></a>
@@ -76,45 +75,55 @@ ${sprite}
 </header>
 
 <main id="main">
-<section class="tt-hero" aria-labelledby="hero-title">
-  <div class="hero-copy reveal">
-    <p class="kicker">${esc(c.hero.kicker)}</p>
-    <h1 id="hero-title" class="hero-title">${esc(c.hero.title[0])} <em>${esc(c.hero.title[1])}</em></h1>
-    <p class="hero-lead">${esc(c.hero.lead)}</p>
-    <div class="hero-cta">
+<section class="floor" aria-labelledby="hero-title">
+  <div class="floor-tiles" aria-hidden="true"></div>
+  <div class="floor-spot" aria-hidden="true"></div>
+  <svg id="hero-trails" class="trails" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div id="hero-cursors" class="hero-cursors" aria-hidden="true"></div>
+  <div class="crossing" aria-hidden="true">
+    <img class="dancers dancers-dark" src="${root}assets/brand/parakeets.svg" width="580" height="380" alt="">
+    <img class="dancers dancers-light" src="${root}assets/brand/parakeets-light.svg" width="580" height="380" alt="">
+  </div>
+  <div class="floor-copy" v-data="{ paused: false }">
+    <p class="kicker reveal">${esc(c.hero.kicker)}</p>
+    <h1 id="hero-title" class="split-title">
+      <span class="line line-a">${esc(c.hero.title[0])}</span>
+      <span class="line line-b"><em>${esc(c.hero.title[1])}</em></span>
+    </h1>
+    <p class="hero-lead reveal">${esc(c.hero.lead)}</p>
+    <div class="hero-cta reveal">
       <a class="btn btn-primary btn-lg" href="${app}">${icon('share-tab')} ${esc(c.hero.start)}</a>
       <a class="btn btn-outline btn-lg" href="${app}">${icon('six-words')} ${esc(c.hero.join)}</a>
     </div>
-    <p class="hero-note">${esc(c.hero.note)}</p>
-  </div>
-  <div class="hero-stage reveal" v-data="{ paused: false }">
-    <div class="frame" role="img" aria-label="${esc(c.hero.art)}">
-      <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>${esc(c.hero.frameUrl)}</span></div>
-      <div class="frame-body">
-        <div class="wire" aria-hidden="true"><b></b><i></i><i></i><u></u><u></u><u></u></div>
-        <svg id="hero-trails" class="trails" viewBox="0 0 800 460" preserveAspectRatio="none" aria-hidden="true"></svg>
-        <div id="hero-cursors" class="hero-cursors" aria-hidden="true"></div>
-      </div>
-    </div>
-    <img class="dancers dancers-dark" src="${root}assets/brand/parakeets.svg" width="580" height="380" alt="">
-    <img class="dancers dancers-light" src="${root}assets/brand/parakeets-light.svg" width="580" height="380" alt="">
+    <p class="hero-note reveal">${esc(c.hero.note)}</p>
     <button class="btn btn-ghost btn-xs motion-btn" type="button" @click="paused = !paused; $dispatch('tt-motion', { paused })" :aria-pressed="paused ? 'true' : 'false'">{ paused ? '${esc(c.hero.play)}' : '${esc(c.hero.pause)}' }</button>
   </div>
+  <p class="sr-only">${esc(c.hero.art)}</p>
 </section>
 
-<section id="how" class="tt-block" aria-labelledby="how-title">
-  <p class="kicker reveal">${esc(c.steps.kicker)}</p>
-  <h2 id="how-title" class="block-title reveal">${esc(c.steps.title)}</h2>
-  <ol class="tt-steps">
-    ${c.steps.items
-      .map(
-        ([title, text, art, alt], i) => `<li class="tt-step reveal">
-      <figure class="step-art">${ill(art, alt)}</figure>
-      <div class="step-copy"><span class="step-n">${i + 1}</span><h3>${esc(title)}</h3><p>${esc(text)}</p></div>
-    </li>`,
-      )
-      .join('\n    ')}
-  </ol>
+<section id="how" class="tt-block steps-block" aria-labelledby="how-title">
+  <div class="block-head">
+    <p class="kicker reveal">${esc(c.steps.kicker)}</p>
+    <h2 id="how-title" class="block-title reveal">${esc(c.steps.title)}</h2>
+  </div>
+  <div class="diagonal">
+    <svg class="diag-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M8 0L92 100"/></svg>
+    <ol class="dance">
+      ${c.steps.items
+        .map(
+          ([title, text, art, alt], i) => `<li class="dance-step reveal" style="--i:${i}">
+        <div class="prints" aria-hidden="true">${[0, 1, 2].map((k) => `<span style="--k:${k}"><svg class="print" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-18 20 20)"><path d="M20 28V12M20 28l-9-11M20 28l9-11M20 28l0 7"/></g></svg></span>`).join('')}</div>
+        <article class="step-card reveal">
+          <span class="step-n" aria-hidden="true">${i + 1}</span>
+          <figure class="step-art">${ill(art, alt)}</figure>
+          <h3>${esc(title)}</h3>
+          <p>${esc(text)}</p>
+        </article>
+      </li>`,
+        )
+        .join('\n      ')}
+    </ol>
+  </div>
 </section>
 
 <section id="extension" class="tt-block" aria-labelledby="ext-title">

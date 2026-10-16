@@ -1,8 +1,8 @@
 // Landing page motion and Voodoo.js start. Voodoo.js runs the theme toggle, the mobile menu and
 // the pause button (v-theme-toggle, v-data, @click). This module adds:
-//   the hero dance: three colored cursors waltz across the browser frame on figure eight paths,
-//   leaving fading trails and the odd click ripple;
-//   scroll reveals.
+//   the hero dance: three colored cursors waltz around the headline on the ballroom floor, on
+//   figure eight paths, leaving fading trails and the odd click ripple;
+//   scroll reveals, which also set the footprints of the dance steps walking.
 // Nothing moves for people who prefer reduced motion, and the hero pauses off screen.
 
 const V = window.V;
@@ -32,12 +32,12 @@ else {
 // ---------- the hero dance ----------
 const svg = document.getElementById('hero-trails');
 const layer = document.getElementById('hero-cursors');
-const W = 800;
-const H = 460;
+const W = 1600;
+const H = 900;
 const dancers = [
-  { name: 'Ana', color: '#9fb8c8', ax: 250, ay: 120, fx: 1, fy: 2, phase: 0, cx: 400, cy: 220, speed: 0.00042 },
-  { name: 'Bia', color: '#7fb2a8', ax: 230, ay: 140, fx: 2, fy: 1, phase: 1.7, cx: 380, cy: 240, speed: 0.00036 },
-  { name: 'Caio', color: '#c7a0a8', ax: 270, ay: 110, fx: 1, fy: 2, phase: 3.6, cx: 420, cy: 230, speed: 0.0005 },
+  { name: 'Ana', color: '#9fb8c8', ax: 640, ay: 300, fx: 1, fy: 2, phase: 0, cx: 800, cy: 430, speed: 0.00011 },
+  { name: 'Bia', color: '#7fb2a8', ax: 600, ay: 330, fx: 2, fy: 1, phase: 1.7, cx: 780, cy: 450, speed: 0.000095 },
+  { name: 'Caio', color: '#c7a0a8', ax: 680, ay: 280, fx: 1, fy: 2, phase: 3.6, cx: 820, cy: 440, speed: 0.00013 },
 ];
 const NS = 'http://www.w3.org/2000/svg';
 
@@ -47,7 +47,7 @@ if (svg && layer) {
     d.path = document.createElementNS(NS, 'path');
     d.path.setAttribute('fill', 'none');
     d.path.setAttribute('stroke', d.color);
-    d.path.setAttribute('stroke-width', '2.5');
+    d.path.setAttribute('stroke-width', '2');
     d.path.setAttribute('stroke-linecap', 'round');
     d.path.setAttribute('stroke-linejoin', 'round');
     d.path.setAttribute('vector-effect', 'non-scaling-stroke');
@@ -83,7 +83,7 @@ if (svg && layer) {
     for (const d of dancers) {
       const p = at(d, clock);
       d.trail.push(p);
-      if (d.trail.length > 48) d.trail.shift();
+      if (d.trail.length > 60) d.trail.shift();
       d.path.setAttribute('d', d.trail.map((q, i) => `${i ? 'L' : 'M'}${q.x.toFixed(1)} ${q.y.toFixed(1)}`).join(''));
       d.path.setAttribute('stroke-opacity', '0.55');
       d.el.style.transform = `translate(${(p.x * sx).toFixed(1)}px, ${(p.y * sy).toFixed(1)}px)`;
@@ -107,7 +107,7 @@ if (svg && layer) {
     }
   };
   // A still frame with full trails for reduced motion and for the first paint.
-  for (let i = 0; i < 48; i++) {
+  for (let i = 0; i < 60; i++) {
     clock += 16;
     for (const d of dancers) d.trail.push(at(d, clock));
   }
