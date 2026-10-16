@@ -21,6 +21,9 @@ export class Stage {
     this.raf = 0;
     this.stats = { packets: 0, clicks: 0, ripples: 0, drawn: 0 };
     this.tool = 'pointer';
+    this.following = null; // a seat whose pointer the view follows, zoomed in
+    this.view = null;
+    this.driver = null;
     this.sendPacket = null;
     this.throttle = new CursorThrottle((p) => this.sendPacket?.(p));
     this.input();
@@ -38,9 +41,17 @@ export class Stage {
     if (stream) this.video.play().catch(() => {});
   }
 
-  /** people: [{ slot, name }] */
+  /** The stage size in its own pixels, not counting the follow zoom. */
+  box() {
+    return { width: this.layer.offsetWidth, height: this.layer.offsetHeight };
+  }
+
+  /** people: [{ slot, name, driver }] */
   setPeople(people) {
     this.names = new Map(people.map((p) => [p.slot, p.name]));
+    this.driver = people.find((p) => p.driver)?.slot ?? null;
+    for (const [slot, s] of this.seats) s.el.classList.toggle('is-driver', slot === this.driver);
+    if (this.following !== null && !this.names.has(this.following)) this.follow(null);
     for (const [slot, s] of this.seats) {
       if (!this.names.has(slot)) {
         s.el.remove();
@@ -58,6 +69,7 @@ export class Stage {
     el.className = 'cursor is-hidden';
     el.dataset.slot = String(slot);
     el.style.setProperty('--c', colorForSlot(slot));
+    el.classList.toggle('is-driver', slot === this.driver);
     el.innerHTML = `${ARROW}<span class="cursor-name"></span>`;
     const label = el.querySelector('.cursor-name');
     label.textContent = this.names.get(slot) || '';
@@ -88,7 +100,7 @@ export class Stage {
   }
 
   ripple(slot, x, y) {
-    const box = this.layer.getBoundingClientRect();
+    const box = this.box();
     const { w, h } = this.size();
     const at = fromNormalized(x, y, box.width, box.height, w, h);
     const el = document.createElement('span');
@@ -102,7 +114,7 @@ export class Stage {
 
   /** "Point at this": a pulsing marker with a short label that stays a few seconds. */
   flash(slot, x, y, label = '') {
-    const box = this.layer.getBoundingClientRect();
+    const box = this.box();
     const { w, h } = this.size();
     const at = fromNormalized(x, y, box.width, box.height, w, h);
     const el = document.createElement('div');
@@ -130,7 +142,7 @@ export class Stage {
   frame() {
     this.raf = 0;
     const now = performance.now();
-    const box = this.layer.getBoundingClientRect();
+    const box = this.box();
     const { w, h } = this.size();
     const dpr = devicePixelRatio || 1;
     const cw = Math.round(box.width * dpr);
@@ -179,7 +191,59 @@ export class Stage {
         ctx.globalAlpha = 1;
       }
     }
+    if (this.following !== null) {
+      this.followFrame(box, w, h);
+      active = true;
+    }
     if (active) this.schedule();
+  }
+
+  /** Follows a person's pointer: the view zooms in and glides to keep it in the middle. */
+  follow(slot) {
+    this.following = slot ?? null;
+    if (this.following === null) {
+      this.view = null;
+      this.root.classList.remove('is-following');
+      this.root.style.removeProperty('--follow');
+    } else this.root.classList.add('is-following');
+    this.schedule();
+  }
+
+  followFrame(box, w, h) {
+    const s = this.seats.get(this.following);
+    const zoom = 2;
+    let target = this.view ? { x: this.view.x, y: this.view.y } : { x: -box.width / 2, y: -box.height / 2 };
+    if (s?.visible) {
+      const at = fromNormalized(s.x, s.y, box.width, box.height, w, h);
+      target = { x: box.width / 2 - zoom * at.left, y: box.height / 2 - zoom * at.top };
+    }
+    target.x = Math.min(0, Math.max(box.width - zoom * box.width, target.x));
+    target.y = Math.min(0, Math.max(box.height - zoom * box.height, target.y));
+    const k = this.view && !reduced() ? 0.18 : 1;
+    this.view = this.view ? { x: this.view.x + (target.x - this.view.x) * k, y: this.view.y + (target.y - this.view.y) * k } : target;
+    this.root.style.setProperty('--follow', `translate(${this.view.x.toFixed(1)}px, ${this.view.y.toFixed(1)}px) scale(${zoom})`);
+  }
+
+  /** Normalized frame point under a window point, or null outside the picture. */
+  pointAt(clientX, clientY) {
+    const p = this.point({ clientX, clientY });
+    return p.inside ? p : null;
+  }
+
+  /** The seat whose pointer is closest to a window point, within 40 pixels. */
+  seatNear(clientX, clientY) {
+    const r = this.layer.getBoundingClientRect();
+    const scale = r.width / (this.layer.offsetWidth || 1);
+    const box = this.box();
+    const { w, h } = this.size();
+    let best = null;
+    for (const [slot, s] of this.seats) {
+      if (!s.visible || slot === this.mySlot) continue;
+      const at = fromNormalized(s.x, s.y, box.width, box.height, w, h);
+      const d = Math.hypot(r.left + at.left * scale - clientX, r.top + at.top * scale - clientY);
+      if (d < 40 && (!best || d < best.d)) best = { slot, d };
+    }
+    return best?.slot ?? null;
   }
 
   /** Where a pointer event lands on the frame. */
@@ -196,7 +260,7 @@ export class Stage {
     const opts = () => ({ laser: this.tool === 'laser', pressed: !!down });
 
     L.addEventListener('pointerdown', (e) => {
-      if (!ok()) return;
+      if (!ok() || e.button !== 0) return; // a right click opens the menu, it is not a click
       const p = this.point(e);
       if (!p.inside) return;
       down = { x: e.clientX, y: e.clientY, at: performance.now(), touch: e.pointerType !== 'mouse' };

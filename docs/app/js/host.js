@@ -51,6 +51,7 @@ export class HostRoom {
     S.invite.status = 'opening';
     S.invite.words = [];
     S.invite.qr = '';
+    S.invite.link = '';
     S.invite.error = '';
     const door = new RoomDoor((guest) => this.makeOffer(guest), { brokers: this.brokers, seats: () => this.roster.seatsLeft() });
     this.door = door;
@@ -67,7 +68,9 @@ export class HostRoom {
       if (this.door !== door) return;
       S.invite.words = words;
       S.invite.expires = door.expires;
-      const qr = encodeQR(wordsLink(this.appUrl, words), { ecl: 'M' });
+      // The words, the QR code and the link all carry the same six words.
+      S.invite.link = wordsLink(this.appUrl, words);
+      const qr = encodeQR(S.invite.link, { ecl: 'M' });
       S.invite.qr = qrSvg(qr, { margin: 2, dark: '#0b0f17', light: '#ffffff', title: 'tabtango' });
       S.invite.status = 'open';
     } catch (err) {
@@ -116,7 +119,7 @@ export class HostRoom {
       if (mid && mid === link.tx.voice.mid) {
         entry.voice = track;
         if (entry.admitted) {
-          this.sinks.play(`voice-${entry.id}`, track);
+          this.sinks.play(`voice-${entry.id}`, track, entry.person?.slot ?? null);
           this.updateRelays();
         }
       } else if (mid && mid === link.tx.camera.mid) {
@@ -161,7 +164,7 @@ export class HostRoom {
     await entry.link.setTab(this.tab?.video, this.tab?.audio);
     await entry.link.setVoice(this.mic);
     await entry.link.setCamera(this.cam);
-    if (entry.voice) this.sinks.play(`voice-${entry.id}`, entry.voice);
+    if (entry.voice) this.sinks.play(`voice-${entry.id}`, entry.voice, entry.person?.slot ?? null);
     await this.updateRelays();
     this.sendStage(entry);
     this.syncWaiting();
@@ -287,6 +290,14 @@ export class HostRoom {
       const on = g.admitted && g.person.cam && g.camTrack;
       this.tiles.set(g.person.slot, { track: on ? g.camTrack : null, name: g.person.name });
     }
+  }
+
+  /** Names the driver (a seat), or nobody with null or the same seat again. */
+  setDriver(slot) {
+    const next = this.roster.driver === slot ? null : slot;
+    this.roster.setDriver(next);
+    this.syncPeople();
+    return this.roster.driver;
   }
 
   syncPeople() {

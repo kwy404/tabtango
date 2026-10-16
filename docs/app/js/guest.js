@@ -171,9 +171,9 @@ export class GuestRoom {
     const video = this.tracks.get(tab);
     if (video) this.stage.setStream(new MediaStream([video]), { muted: true });
     if (this.tracks.get(tabAudio)) this.sinks.play('tab', this.tracks.get(tabAudio));
-    if (this.tracks.get(voice)) this.sinks.play('host-voice', this.tracks.get(voice));
+    if (this.tracks.get(voice)) this.sinks.play('host-voice', this.tracks.get(voice), 0);
     for (const [mid, track] of this.tracks) {
-      if (mid in voices) this.sinks.play(`relay-${mid}`, track);
+      if (mid in voices) this.sinks.play(`relay-${mid}`, track, voices[mid]);
     }
   }
 

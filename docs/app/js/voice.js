@@ -28,9 +28,9 @@ export class VoiceChain {
   }
 
   constraints() {
-    const { noiseMode } = this.getSettings();
+    const { noiseMode, micId = '' } = this.getSettings();
     const supported = navigator.mediaDevices?.getSupportedConstraints?.() || {};
-    return micConstraints({ noiseMode, supported });
+    return micConstraints({ noiseMode, supported, inputId: micId });
   }
 
   /**
@@ -39,7 +39,15 @@ export class VoiceChain {
    */
   async open() {
     const { noiseMode, sensitivity } = this.getSettings();
-    const raw = await navigator.mediaDevices.getUserMedia({ audio: this.constraints(), video: false });
+    let raw;
+    try {
+      raw = await navigator.mediaDevices.getUserMedia({ audio: this.constraints(), video: false });
+    } catch (err) {
+      // The picked microphone was unplugged: use the default one.
+      if (!this.getSettings().micId || (err?.name !== 'OverconstrainedError' && err?.name !== 'NotFoundError')) throw err;
+      const { deviceId: _picked, ...audio } = this.constraints();
+      raw = await navigator.mediaDevices.getUserMedia({ audio, video: false });
+    }
     for (const t of raw.getAudioTracks()) if ('contentHint' in t) t.contentHint = 'speech';
     const pipe = { raw, out: raw, track: raw.getAudioTracks()[0], chain: null, level: null, mode: noiseMode === 'strong' ? 'standard' : noiseMode };
     const ctx = this.ensureContext();

@@ -86,8 +86,11 @@ describe('landing and app pages', () => {
     expect(pt).toContain('Sem controle remoto, de propósito');
   });
 
-  it('never show an invite link in the app', () => {
-    expect(app).not.toMatch(/copy link|copiar link|#w=/i);
+  it('offer the invite three ways in the app: words, QR code and a link with Copy', () => {
+    expect(app).toContain('id="invite-link"');
+    expect(app).toContain('act.copyInvite()');
+    expect(app).toContain('class="qr-card"');
+    expect(app).toContain('class="invite-words"');
   });
 
   it('respect reduced motion', () => {

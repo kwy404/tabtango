@@ -126,13 +126,16 @@ export function confirmWords(fingerprintA, fingerprintB, nonce) {
   return wordsFromBytes(digest);
 }
 
-/** The link a phone camera opens to join with the words, nothing to type: app/#w=word-word-... */
+/**
+ * The invite link, also what the QR code holds: app/#join=word-word-... The words sit in the
+ * hash, which the browser never sends to any server.
+ */
 export function wordsLink(appUrl, words) {
-  return `${String(appUrl).split('#')[0]}#w=${words.map(normalizeWord).join('-')}`;
+  return `${String(appUrl).split('#')[0]}#join=${words.map(normalizeWord).join('-')}`;
 }
 
 /** The words in a pairing link, or null. */
 export function wordsFromLink(text) {
-  const m = /[#&?]w=([A-Za-z-]+)/.exec(String(text ?? ''));
+  const m = /[#&?](?:join|w)=([A-Za-z-]+)/.exec(String(text ?? ''));
   return m ? m[1].split('-').filter(Boolean) : null;
 }

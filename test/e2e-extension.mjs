@@ -68,8 +68,8 @@ async function open(name, args, fakeUi) {
   const page = context.pages()[0] || (await context.newPage());
   page.on('pageerror', (e) => errors.push(`${name}: ${e.message}`));
   page.on('console', (m) => m.type() === 'error' && errors.push(`${name}: ${m.text()}`));
-  await page.goto(base);
-  await page.waitForFunction(() => window.tabtango && document.documentElement.classList.contains('is-ready'));
+  await page.goto(base, { waitUntil: 'domcontentloaded', timeout: 90000 });
+  await page.waitForFunction(() => window.tabtango && document.documentElement.classList.contains('is-ready'), null, { timeout: 90000 });
   return { name, context, page };
 }
 
@@ -193,5 +193,9 @@ try {
   await guest?.context.close().catch(() => {});
   server.close();
   broker.close();
-  for (const d of dirs) rmSync(d, { recursive: true, force: true, maxRetries: 3 });
+  for (const d of dirs) {
+    try {
+      rmSync(d, { recursive: true, force: true, maxRetries: 5, retryDelay: 400 });
+    } catch {}
+  }
 }

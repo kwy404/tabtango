@@ -49,12 +49,21 @@ export const cleanChat = (s) =>
 /**
  * The host's list of people. Seat 0 is the host. A guest gets a seat when its connection opens
  * (state 'waiting'), is 'in' once the host lets it in after comparing the words, and frees the
- * seat when it leaves or is turned away.
+ * seat when it leaves or is turned away. The host may name one person the driver: their pointer
+ * leads and is highlighted on every screen. It never gives anyone control of the host's browser.
  */
 export class Roster {
   constructor(host) {
     this.people = new Map([[host.id, { id: host.id, name: cleanName(host.name, 'Host'), slot: 0, state: 'in', host: true, muted: true, cam: false }]]);
     this.hostId = host.id;
+    this.driver = null;
+  }
+
+  /** Names the driver by seat, or null for nobody. Only someone who is in can drive. */
+  setDriver(slot) {
+    const p = slot === null ? null : this.bySlot(slot);
+    this.driver = p && p.state === 'in' ? p.slot : null;
+    return this.driver;
   }
 
   get size() {
@@ -103,6 +112,7 @@ export class Roster {
     const p = this.people.get(id);
     if (!p || p.host) return null;
     this.people.delete(id);
+    if (this.driver === p.slot) this.driver = null;
     return p;
   }
 
@@ -125,7 +135,7 @@ export class Roster {
     return [...this.people.values()]
       .filter((p) => p.state === 'in')
       .sort((a, b) => a.slot - b.slot)
-      .map((p) => ({ slot: p.slot, name: p.name, host: p.host, muted: p.muted, cam: !!p.cam }));
+      .map((p) => ({ slot: p.slot, name: p.name, host: p.host, muted: p.muted, cam: !!p.cam, driver: p.slot === this.driver }));
   }
 }
 
@@ -175,7 +185,7 @@ const posInt = (n) => (Number.isInteger(n) && n > 0 && n < 100000 ? n : 0);
 
 function personIn(p) {
   if (!p || !Number.isInteger(p.slot) || p.slot < 0 || p.slot >= MAX_PEOPLE) return null;
-  return { slot: p.slot, name: cleanName(p.name), host: !!p.host, muted: !!p.muted, cam: !!p.cam };
+  return { slot: p.slot, name: cleanName(p.name), host: !!p.host, muted: !!p.muted, cam: !!p.cam, driver: !!p.driver };
 }
 
 const MID = /^[A-Za-z0-9_-]{1,16}$/;

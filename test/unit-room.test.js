@@ -30,11 +30,25 @@ describe('roster', () => {
     expect(r.admitted()).toHaveLength(0);
     r.admit('a');
     expect(r.publicList()).toEqual([
-      { slot: 0, name: 'Ana', host: true, muted: true, cam: false },
-      { slot: 1, name: 'Bia', host: false, muted: true, cam: false },
+      { slot: 0, name: 'Ana', host: true, muted: true, cam: false, driver: false },
+      { slot: 1, name: 'Bia', host: false, muted: true, cam: false, driver: false },
     ]);
     expect(r.remove('h')).toBeNull();
     expect(r.admit('h')).toBe(false);
+  });
+
+  it('names one driver who is in, and forgets them when they leave', () => {
+    const r = new Roster({ id: 'h', name: 'Ana' });
+    r.seat('a', 'Bia');
+    expect(r.setDriver(1)).toBeNull(); // still at the door
+    r.admit('a');
+    expect(r.setDriver(1)).toBe(1);
+    expect(r.publicList().filter((p) => p.driver).map((p) => p.name)).toEqual(['Bia']);
+    expect(r.setDriver(3)).toBeNull();
+    r.setDriver(1);
+    r.remove('a');
+    expect(r.driver).toBeNull();
+    expect(parseMessage(message('people', { people: [{ slot: 1, name: 'Bia', driver: 'yes' }] })).people[0].driver).toBe(true);
   });
 
   it('cleans names and chat', () => {
@@ -72,7 +86,7 @@ describe('control messages', () => {
 
   it('checks the people list', () => {
     const m = parseMessage(message('people', { people: [{ slot: 0, name: 'Ana', host: true }, { slot: 7, name: 'x' }, null] }));
-    expect(m.people).toEqual([{ slot: 0, name: 'Ana', host: true, muted: false, cam: false }]);
+    expect(m.people).toEqual([{ slot: 0, name: 'Ana', host: true, muted: false, cam: false, driver: false }]);
   });
 
   it('limits what guests may send', () => {

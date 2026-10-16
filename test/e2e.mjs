@@ -7,7 +7,10 @@
 //   4. The guest's pointer moves and clicks over the stage; the host receives the cursor packets
 //      and draws the guest's cursor at the same normalized spot, with a click ripple.
 //   5. The host's pointer reaches the guest, chat goes both ways, the guest's voice reaches the
-//      host, a page sent with "follow me" arrives, and leaving updates the room.
+//      host, mute, camera off and the device pickers work, and a page sent with "follow me" arrives.
+//   6. The same invite three ways: the first guest pastes the six words, a second guest opens the
+//      invite link, a third reads the QR code off the host's screen. All three reach the same room.
+//   7. Leaving updates the room.
 // Pairing runs through a local MQTT broker (test/local-broker.mjs). E2E_LIVE=1 uses the public ones.
 //
 // Usage: node test/e2e.mjs [path-to-browser]
@@ -15,6 +18,7 @@
 import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import jsQR from 'jsqr';
 import * as pw from 'playwright-core';
 import { serve } from '../scripts/serve.mjs';
 import { findBrowser } from './browser-path.mjs';
@@ -58,8 +62,9 @@ const ok = (cond, msg) => {
   if (!cond) throw new Error(`check failed: ${msg}`);
 };
 const dirs = [];
+const cdn = new Map(); // url -> Promise<{ status, headers, body }>
 
-async function person(name, extraArgs = [], { fakeUi = true, viewport = { width: 1280, height: 800 } } = {}) {
+async function person(name, extraArgs = [], { fakeUi = true, viewport = { width: 1280, height: 800 }, url = base } = {}) {
   const dir = mkdtempSync(join(tmpdir(), `tabtango-e2e-${name}-`));
   dirs.push(dir);
   const context = await pw.chromium.launchPersistentContext(dir, {
@@ -69,7 +74,8 @@ async function person(name, extraArgs = [], { fakeUi = true, viewport = { width:
     locale: 'en-US',
     permissions: ['microphone', 'camera'],
     // Without the fake picker, the tab picker is skipped by the title switch below and picks the test tab.
-    args: ['--use-fake-device-for-media-stream', ...(fakeUi ? ['--use-fake-ui-for-media-stream'] : []), '--autoplay-policy=no-user-gesture-required', ...extraArgs],
+    // Two fake cameras and the fake microphones, so the device pickers have something to pick.
+    args: ['--use-fake-device-for-media-stream=device-count=2', ...(fakeUi ? ['--use-fake-ui-for-media-stream'] : []), '--autoplay-policy=no-user-gesture-required', ...extraArgs],
   });
   await context.addInitScript(
     ([brokerUrl, n]) => {
@@ -77,20 +83,66 @@ async function person(name, extraArgs = [], { fakeUi = true, viewport = { width:
     },
     [broker?.url || '', name],
   );
+  // The libraries and fonts from the CDN are fetched once and shared by every profile, so four
+  // browsers on a busy machine do not wait on the network four times.
+  await context.route(/^https:\/\/(cdn\.jsdelivr\.net|fonts\.googleapis\.com|fonts\.gstatic\.com)\//, async (route) => {
+    const url = route.request().url();
+    if (!cdn.has(url)) {
+      cdn.set(
+        url,
+        route.fetch({ timeout: 60000 }).then(async (r) => ({ status: r.status(), headers: r.headers(), body: await r.body() })),
+      );
+    }
+    try {
+      await route.fulfill(await cdn.get(url));
+    } catch {
+      cdn.delete(url);
+      await route.continue().catch(() => {});
+    }
+  });
   const page = context.pages()[0] || (await context.newPage());
   page.on('pageerror', (e) => errors.push(`${name}: ${e.message}`));
   page.on('console', (m) => {
     if (m.type() === 'error') errors.push(`${name}: ${m.text()}`);
     if (process.env.E2E_VERBOSE) console.log(`[${name}] ${m.text()}`);
   });
-  await page.goto(base);
-  await page.waitForFunction(() => window.tabtango && document.documentElement.classList.contains('is-ready'));
+  await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await page.waitForFunction(() => window.tabtango && document.documentElement.classList.contains('is-ready'), null, { timeout: 60000 });
   return { name, page, context };
 }
 
 const evalIn = (p, fn, arg) => p.page.evaluate(fn, arg);
 const waitIn = (p, fn, arg, timeout = 30000) => p.page.waitForFunction(fn, arg, { timeout, polling: 200 });
 const shot = async (p, file) => shots && p.page.screenshot({ path: join(shots, file) });
+
+/** Reads the QR code on screen the way a phone camera would: from a screenshot of its pixels. */
+async function readQr(p, selector) {
+  const png = await p.page.locator(selector).screenshot();
+  const img = await p.page.evaluate(async (data) => {
+    const el = new Image();
+    el.src = `data:image/png;base64,${data}`;
+    await el.decode();
+    const c = document.createElement('canvas');
+    c.width = el.width;
+    c.height = el.height;
+    const x = c.getContext('2d');
+    x.drawImage(el, 0, 0);
+    return { w: c.width, h: c.height, px: [...x.getImageData(0, 0, c.width, c.height).data] };
+  }, png.toString('base64'));
+  return jsQR(Uint8ClampedArray.from(img.px), img.w, img.h)?.data ?? null;
+}
+
+/** Lets in the guest waiting at the door after checking that both sides show the same words. */
+async function letIn(g, count) {
+  await g.page.waitForSelector('.joining .confirm-words li', { timeout: 60000 });
+  const mine = await g.page.getAttribute('.joining .confirm-words', 'data-words');
+  const sel = `.door-guest:has(b:text-is("${g.name}"))`;
+  await host.page.waitForSelector(`${sel} .confirm-words li`, { timeout: 30000 });
+  ok((await host.page.getAttribute(`${sel} .confirm-words`, 'data-words')) === mine, `${g.name}: confirmation words match`);
+  await host.page.click(`${sel} .let-in`);
+  await waitIn(g, () => window.tabtango.S.screen === 'room' && window.tabtango.S.admitted);
+  await waitIn(host, (n) => window.tabtango.S.people.length === n, count);
+}
 
 /** Client point on a stage layer for normalized frame coordinates (the same math as the app). */
 function stagePoint(p, x, y) {
@@ -111,6 +163,7 @@ function stagePoint(p, x, y) {
 
 let host;
 let guest;
+const extra = [];
 try {
   host = await person('Ana', [`--auto-select-tab-capture-source-by-title=${STAGE_TITLE}`], { fakeUi: false });
   // The guest uses a phone sized window: the guest view is made for phones.
@@ -136,14 +189,23 @@ try {
   await host.page.waitForSelector('.invite-words li', { timeout: 30000 });
   const words = (await host.page.getAttribute('.invite-words', 'data-words')).split(' ');
   ok(words.length === 6, 'six invite words');
-  const visibleText = await host.page.locator('#invite-dialog').innerText();
-  ok(!/https?:|#w=/.test(visibleText), 'the invite shows no link');
   ok(await host.page.locator('#invite-dialog .qr-card svg').count(), 'the invite shows a QR code');
-  log(`invite shows six words and a QR code, no link: ${words.join(' ')}`);
+  const inviteLink = await host.page.inputValue('#invite-link');
+  ok(inviteLink === `${base}#join=${words.join('-')}`, `the invite link carries the six words in the hash (${inviteLink})`);
+  const qrText = await readQr(host, '#invite-dialog .qr-card');
+  ok(qrText === inviteLink, `the QR code holds the same link (${qrText})`);
+  await host.context.grantPermissions(['microphone', 'camera', 'clipboard-read', 'clipboard-write'], { origin: `http://127.0.0.1:${port}` });
+  await host.page.click('#copy-link');
+  await waitIn(host, () => window.tabtango.S.invite.copied);
+  ok((await evalIn(host, () => navigator.clipboard.readText())) === inviteLink, 'Copy puts the invite link on the clipboard');
+  log(`invite shows the six words, a QR code and a link with Copy, all the same: ${words.join(' ')}`);
   await shot(host, 'host-invite.png');
 
-  for (let i = 0; i < 6; i++) await guest.page.fill(`#word-${i}`, words[i]);
-  await guest.page.click('#join');
+  // A phone keyboard pastes through an input event: the whole phrase lands in the first box.
+  await guest.page.fill('#word-0', `Join me on tabtango: ${words.join(' ')}`);
+  const boxes = await evalIn(guest, () => [0, 1, 2, 3, 4, 5].map((i) => document.getElementById(`word-${i}`).value));
+  ok(boxes.join(' ') === words.join(' '), `a pasted phrase spreads one word per box (${boxes.join(' | ')})`);
+  log('the guest pastes the whole phrase into the first box: one word per box, and it joins');
   await guest.page.waitForSelector('.joining .confirm-words li', { timeout: 60000 });
   const guestConfirm = await guest.page.getAttribute('.joining .confirm-words', 'data-words');
   await host.page.waitForSelector('.door-guest .confirm-words li', { timeout: 30000 });
@@ -302,8 +364,41 @@ try {
   await host.page.click('#mic-test');
   await waitIn(host, () => window.tabtango.S.noise.testing && window.tabtango.voice.test?.pipe.chain && window.tabtango.voice.test.pipe.level, null, 15000);
   await host.page.click('#mic-test');
-  await host.page.click('#settings-dialog .modal-close');
   log('mic test: the host hears the processed microphone with a live meter');
+
+  // Device pickers, in the middle of the call: the host switches microphone and camera.
+  await host.page.click('#settings-dialog .modal-close');
+  await host.page.click('#mic');
+  await waitIn(host, () => window.tabtango.S.mic.on);
+  await host.page.click('button[aria-label="Settings"]');
+  await waitIn(host, () => window.tabtango.S.devices.mics.length > 1 && window.tabtango.S.devices.cams.length > 1, null, 10000);
+  const devs = await evalIn(host, () => ({ mics: window.tabtango.S.devices.mics, cams: window.tabtango.S.devices.cams, mic: window.tabtango.mic().raw.getAudioTracks()[0].getSettings().deviceId, cam: window.tabtango.host().cam.getSettings().deviceId }));
+  const newMic = devs.mics.find((d) => d.id !== devs.mic);
+  const newCam = devs.cams.find((d) => d.id !== devs.cam);
+  await host.page.selectOption('#pick-mic', newMic.id);
+  await waitIn(host, (id) => window.tabtango.mic()?.raw.getAudioTracks()[0].getSettings().deviceId === id && window.tabtango.mic().chain, newMic.id, 15000);
+  await host.page.selectOption('#pick-cam', newCam.id);
+  await waitIn(host, (id) => window.tabtango.host().cam?.getSettings().deviceId === id, newCam.id, 15000);
+  const hostAudio = () => evalIn(guest, async () => (await window.tabtango.guest().link.stats()).audioBytesIn);
+  let h1 = await hostAudio();
+  let h2 = h1;
+  for (let i = 0; i < 30 && !(h2 > h1); i++) {
+    await guest.page.waitForTimeout(500);
+    h2 = await hostAudio();
+  }
+  ok(h2 > h1, 'the new microphone reaches the guest');
+  await waitIn(guest, () => window.tabtango.tiles.state().some((x) => x.slot === 0 && x.width > 0), null, 15000);
+  ok(await evalIn(host, () => JSON.parse(localStorage.getItem('tabtango:settings')).micId === window.tabtango.S.devices.micId), 'the picked devices are remembered');
+  await host.page.click('#settings-dialog .modal-close');
+  log(`device pickers: the host switches to "${newMic.label}" and "${newCam.label}" mid call, through the same noise suppression`);
+
+  // Mute and camera off.
+  await guest.page.click('#mic');
+  await waitIn(guest, () => !window.tabtango.S.mic.on);
+  await waitIn(host, () => window.tabtango.S.people.some((p) => p.slot === 1 && p.muted));
+  await guest.page.click('#cam');
+  await waitIn(host, () => !window.tabtango.tiles.state().some((x) => x.slot === 1), null, 15000);
+  log("mute and camera off: the host sees the guest muted and the guest's camera tile goes away");
 
   // Follow me.
   await host.page.click('.tab-btn:nth-child(3)');
@@ -314,14 +409,117 @@ try {
   ok(href === 'https://example.com/docs?x=1', 'follow me address');
   log('follow me: the guest gets the page to open in their own browser');
 
+  // The context menu: right click, the keyboard and a long press.
+  const menuItems = (p) => evalIn(p, () => [...document.querySelectorAll('.ctx-menu')].map((m) => ({ role: m.getAttribute('role'), items: [...m.querySelectorAll('[role^="menuitem"]')].map((b) => b.textContent.trim()) })));
+  const menuOpen = (p) => evalIn(p, () => document.querySelectorAll('.ctx-menu').length);
+  await host.page.click('.tab-btn:nth-child(1)');
+  await host.page.click('#people li[data-slot="1"]', { button: 'right' });
+  const personItems = await menuItems(host);
+  ok(personItems[0]?.role === 'menu' && ['Volume', 'Mute locally', 'Follow', 'Make driver'].every((x) => personItems[0].items.includes(x)), `member menu (${JSON.stringify(personItems)})`);
+  await host.page.click('.ctx-menu [role="menuitemcheckbox"]:has-text("Make driver")');
+  await waitIn(guest, () => window.tabtango.S.people.some((p) => p.slot === 1 && p.driver));
+  await waitIn(host, () => document.querySelector('#stage .cursor[data-slot="1"]')?.classList.contains('is-driver'));
+  log('right click on a member: Make driver reaches everyone and highlights their pointer');
+
+  // Keyboard: Shift+F10 on the member, Right into the volume submenu, Down twice, Enter.
+  await host.page.focus('#people li[data-slot="1"]');
+  await host.page.keyboard.press('Shift+F10');
+  await waitIn(host, () => document.activeElement?.closest('.ctx-menu') && document.activeElement.textContent.includes('Volume'));
+  await host.page.keyboard.press('ArrowRight');
+  await waitIn(host, () => document.querySelectorAll('.ctx-menu').length === 2 && document.activeElement.getAttribute('role') === 'menuitemradio');
+  await host.page.keyboard.press('ArrowDown');
+  await host.page.keyboard.press('ArrowDown');
+  await host.page.keyboard.press('Enter');
+  await waitIn(host, () => window.tabtango.sinks.level(1).volume === 0.5 && !document.querySelector('.ctx-menu'));
+  const vol = await evalIn(host, () => [...document.querySelectorAll('#audio-sinks audio')].map((a) => a.volume));
+  ok(vol.includes(0.5), `the voice plays at 50% (${vol.join(', ')})`);
+  ok(await evalIn(host, () => document.activeElement?.matches('#people li[data-slot="1"]')), 'focus returns to the member');
+  await host.page.keyboard.press('ContextMenu');
+  await waitIn(host, () => !!document.querySelector('.ctx-menu'));
+  await host.page.keyboard.press('ArrowDown');
+  await host.page.keyboard.press('ArrowRight'); // not a submenu: nothing happens
+  await host.page.keyboard.press('Escape');
+  ok(!(await menuOpen(host)), 'Escape closes the menu');
+  await host.page.click('#people li[data-slot="1"]', { button: 'right' });
+  await host.page.click('.ctx-menu [role="menuitemcheckbox"]:has-text("Mute locally")');
+  await waitIn(host, () => window.tabtango.sinks.level(1).muted && [...document.querySelectorAll('#audio-sinks audio')].every((a) => a.muted || a.dataset.key === 'tab'));
+  log('keyboard: Shift+F10, a submenu with the arrows sets the volume to 50%, Escape closes, Mute locally mutes only here');
+
+  // The shared view: point here and follow, from the guest.
+  const ph = await stagePoint(guest, 0.4, 0.6);
+  await guest.page.mouse.click(ph.x, ph.y, { button: 'right' });
+  const stageItems = await menuItems(guest);
+  ok(['Point here', 'Stop following', 'Copy page link'].every((x) => stageItems[0].items.includes(x)) && stageItems[0].items.some((x) => x.startsWith('Follow')), `shared view menu (${JSON.stringify(stageItems)})`);
+  await guest.page.click('.ctx-menu [role="menuitem"]:has-text("Point here")');
+  await waitIn(host, () => window.tabtango.S.chat.some((m) => m.spot && Math.abs(m.spot.x - 0.4) < 0.01 && Math.abs(m.spot.y - 0.6) < 0.01));
+  await guest.page.mouse.click(ph.x, ph.y, { button: 'right' });
+  await guest.page.click('.ctx-menu [role="menuitem"]:has-text("Follow")');
+  // Right on Ana's pointer the item follows her at once; elsewhere it opens a list of people.
+  if ((await guest.page.locator('.ctx-menu').count()) > 1) await guest.page.click('.ctx-menu >> nth=1 >> [role="menuitemradio"]:has-text("Ana")');
+  await waitIn(guest, () => window.tabtango.S.following === 0 && document.querySelector('#stage').classList.contains('is-following'));
+  await guest.page.click('.follow-chip button');
+  await waitIn(guest, () => window.tabtango.S.following === null && !document.querySelector('#stage').classList.contains('is-following'));
+  log('right click on the shared view: Point here sends the spot, Follow zooms in on Ana, Stop following');
+
+  // Chat messages: a long press on a phone, copy and react; the menu stays inside the screen.
+  const lastMsg = await evalIn(guest, () => window.tabtango.S.chat.find((m) => m.text === 'welcome Bia').id);
+  await evalIn(guest, (id) => {
+    const el = document.querySelector(`.msg[data-id="${id}"]`);
+    el.scrollIntoView();
+    const r = el.getBoundingClientRect();
+    el.dispatchEvent(new PointerEvent('pointerdown', { pointerType: 'touch', clientX: r.right - 4, clientY: r.bottom - 4, bubbles: true }));
+  }, lastMsg);
+  await waitIn(guest, () => !!document.querySelector('.ctx-menu'), null, 5000);
+  await evalIn(guest, () => document.querySelector('.msg').dispatchEvent(new PointerEvent('pointerup', { pointerType: 'touch', bubbles: true })));
+  const msgItems = await menuItems(guest);
+  ok(['Copy', 'Reply', 'React'].every((x) => msgItems[0].items.includes(x)), `message menu (${JSON.stringify(msgItems)})`);
+  const inside = await evalIn(guest, () => {
+    const r = document.querySelector('.ctx-menu').getBoundingClientRect();
+    return r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight;
+  });
+  ok(inside, 'the menu stays inside a phone screen');
+  await guest.page.click('.ctx-menu [role="menuitem"]:has-text("React")');
+  const sub = await evalIn(guest, () => {
+    const r = document.querySelectorAll('.ctx-menu')[1].getBoundingClientRect();
+    return r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight;
+  });
+  ok(sub, 'the submenu flips to stay inside the screen');
+  await guest.page.click('.ctx-menu >> nth=1 >> [role="menuitemcheckbox"]:has-text("Love it")');
+  await waitIn(host, (id) => document.querySelector(`.msg[data-id="${id}"] .reaction[data-key="heart"]`)?.textContent.trim() === '1', lastMsg);
+  const hostMsg = await evalIn(host, () => window.tabtango.S.chat.find((m) => m.text === 'welcome Bia').id);
+  await host.page.click('.tab-btn:nth-child(2)');
+  await host.page.click(`.msg[data-id="${hostMsg}"] .msg-text`, { button: 'right' });
+  await host.page.click('.ctx-menu [role="menuitem"]:has-text("Copy")');
+  await waitIn(host, () => navigator.clipboard.readText().then((x) => x === 'welcome Bia'));
+  log('a long press on a message opens its menu inside the phone screen; React and Copy work');
+
   await shot(host, 'host-room.png');
   await shot(guest, 'guest-room.png');
 
-  // Leaving.
+  // 6. The same invite by link and by QR code. The door is still open with the same words.
+  await host.page.click('#invite');
+  const linkGuest = await person('Caio', [], { url: inviteLink });
+  extra.push(linkGuest);
+  ok(!(await evalIn(linkGuest, () => location.hash)), 'the words are cleared from the address bar');
+  await letIn(linkGuest, 3);
+  log('a second guest opens the invite link and goes straight to the door; the hash is cleared');
+  const qrGuest = await person('Duda');
+  extra.push(qrGuest);
+  await host.page.click('#invite');
+  await host.page.waitForSelector('#invite-dialog .qr-card svg', { state: 'visible' });
+  const scanned = await readQr(host, '#invite-dialog .qr-card');
+  ok(scanned === inviteLink, 'the QR code still holds the invite link');
+  await qrGuest.page.goto(scanned);
+  await letIn(qrGuest, 4);
+  const rooms = await Promise.all([guest, linkGuest, qrGuest].map((g) => evalIn(g, () => ({ room: window.tabtango.S.roomName, n: window.tabtango.S.people.length }))));
+  ok(rooms.every((r) => r.room === rooms[0].room && r.n === 4), `words, link and QR code reach the same room (${JSON.stringify(rooms)})`);
+  log(`a third guest reads the QR code: words, link and QR code all reach the same room of 4`);
+
+  // 7. Leaving.
   await guest.page.click('.tab-btn:nth-child(1)');
   await guest.page.click('.panel .leave');
-  await waitIn(host, () => window.tabtango.S.people.length === 1, null, 20000);
-  log('the guest leaves and the host sees 1 person');
+  await waitIn(host, () => window.tabtango.S.people.length === 3, null, 20000);
+  log('the first guest leaves and the host sees 3 people');
 
   const real = errors.filter((e) => !/favicon|ERR_INTERNET_DISCONNECTED|net::ERR/i.test(e));
   ok(real.length === 0, `no console errors:\n${real.join('\n')}`);
@@ -329,6 +527,10 @@ try {
   console.log('e2e: all checks passed');
 } catch (err) {
   console.error(`e2e failed: ${err.message}`);
+  for (const p of [host, guest].filter(Boolean)) {
+    const facts = await evalIn(p, () => ({ people: window.tabtango.S.people, tiles: window.tabtango.tiles.state(), mic: window.tabtango.S.mic, cam: window.tabtango.S.cam })).catch((e) => e.message);
+    console.error(`${p.name}: ${JSON.stringify(facts)}`);
+  }
   if (errors.length) console.error(errors.join('\n'));
   if (shots) {
     await host?.page.screenshot({ path: join(shots, 'fail-host.png') }).catch(() => {});
@@ -338,7 +540,12 @@ try {
 } finally {
   await host?.context.close().catch(() => {});
   await guest?.context.close().catch(() => {});
+  for (const p of extra) await p.context.close().catch(() => {});
   server.close();
   broker?.close();
-  for (const d of dirs) rmSync(d, { recursive: true, force: true, maxRetries: 3 });
+  for (const d of dirs) {
+    try {
+      rmSync(d, { recursive: true, force: true, maxRetries: 5, retryDelay: 400 });
+    } catch {}
+  }
 }

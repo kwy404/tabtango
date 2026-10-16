@@ -79,7 +79,7 @@ describe('encodeQR', () => {
   it('round trips invite sized links across many versions', () => {
     const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
     for (const length of [40, 120, 300, 520, 800, 1100, 1500]) {
-      let s = 'https://kwy404.github.io/tabtango/app/#w=';
+      let s = 'https://kwy404.github.io/tabtango/app/#join=';
       for (let i = 0; s.length < length; i++) s += alphabet[(i * 7 + length) % 64];
       const qr = encodeQR(s, { ecl: 'L' });
       expect(qr.size).toBe(qr.version * 4 + 17);

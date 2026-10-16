@@ -47,9 +47,13 @@
       <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V16H6.5A2.5 2.5 0 0 1 4 13.5z"/></symbol>
       <symbol id="i-follow" viewBox="0 0 24 24"><path d="M7 4c-1.8 0-3 1.6-3 3.6 0 2.3 1.4 4.4 3 4.4s2.2-1.6 2.2-3.6C9.2 6 8.6 4 7 4zM16.5 9c-1.6 0-2.4 1.8-2.4 3.6 0 1.9.8 3.6 2.4 3.6s3.1-2.1 3.1-4.4c0-1.6-1.3-2.8-3.1-2.8z"/><path d="M5.5 15.5 7 18M15 19.5l1.6 1.5"/></symbol>
       <symbol id="i-leave" viewBox="0 0 24 24"><path d="M14 4h4.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H14M10 8l-4 4 4 4M6 12h10"/></symbol>
-      <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
       <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></symbol>
       <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7L11.5 6.8"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5"/></symbol>
+      <symbol id="i-words" viewBox="0 0 24 24"><rect x="3.5" y="5" width="7" height="5" rx="1.5"/><rect x="13.5" y="5" width="7" height="5" rx="1.5"/><rect x="3.5" y="14" width="7" height="5" rx="1.5"/><rect x="13.5" y="14" width="7" height="5" rx="1.5"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6A1.5 1.5 0 0 0 14 4.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
       <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
       <symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2M20 14v2M14 20h2M18 18h2v2"/></symbol>
@@ -108,16 +112,19 @@
     <!-- Home: one choice, host or join -->
     <section class="home" v-show="$store.tt.screen === 'home'" aria-labelledby="home-title">
       <div class="home-head reveal">
+        <img class="home-art" src="../assets/brand/parakeets-head.svg" width="118" height="84" alt="">
         <h1 id="home-title" class="display">{ t('home.title') }</h1>
         <p class="lead">{ t('home.lead') }</p>
         <div class="field name-field">
           <label class="label" for="name">{ t('home.name') }</label>
           <input id="name" class="input input-lg" maxlength="24" autocomplete="nickname" v-model="$store.tt.name" :placeholder="t('home.namePh')">
         </div>
+        <p class="ext-line"><svg class="ic"><use href="#i-puzzle"/></svg><span>{ t('home.ext') } <a class="link" href="../#extension">{ t('home.extLink') }</a></span></p>
+        <p class="ext-line muted"><svg class="ic"><use href="#i-shield"/></svg><span>{ t('home.honest') }</span></p>
       </div>
 
       <div class="home-cards">
-        <article class="choice reveal">
+        <article class="choice choice-host reveal">
           <div class="choice-icon"><svg class="ic"><use href="#i-share"/></svg></div>
           <h2>{ t('home.host') }</h2>
           <p class="muted">{ t('home.hostHint') }</p>
@@ -131,26 +138,29 @@
           <div class="choice-icon"><svg class="ic"><use href="#i-invite"/></svg></div>
           <h2>{ t('home.join') }</h2>
           <p class="muted">{ t('home.joinHint') }</p>
+          <ol class="ways" :aria-label="t('home.waysTitle')">
+            <li><svg class="ic"><use href="#i-words"/></svg><span>{ t('home.wayWords') }</span></li>
+            <li><svg class="ic"><use href="#i-qr"/></svg><span>{ t('home.wayQr') }</span></li>
+            <li><svg class="ic"><use href="#i-link"/></svg><span>{ t('home.wayLink') }</span></li>
+          </ol>
           <form class="words-form" @submit.prevent="act.join()" autocomplete="off">
             <div class="word-grid" :data-state="$store.tt.join.status">
-              <label class="word" :class="act.wordState(0)"><span>1</span><input id="word-0" :aria-label="t('home.word', { n: 1 })" autocapitalize="none" spellcheck="false" .value="$store.tt.join.words[0]" @input="act.wordInput(0, $event)" @keydown="act.wordKey(0, $event)"></label>
-              <label class="word" :class="act.wordState(1)"><span>2</span><input id="word-1" :aria-label="t('home.word', { n: 2 })" autocapitalize="none" spellcheck="false" .value="$store.tt.join.words[1]" @input="act.wordInput(1, $event)" @keydown="act.wordKey(1, $event)"></label>
-              <label class="word" :class="act.wordState(2)"><span>3</span><input id="word-2" :aria-label="t('home.word', { n: 3 })" autocapitalize="none" spellcheck="false" .value="$store.tt.join.words[2]" @input="act.wordInput(2, $event)" @keydown="act.wordKey(2, $event)"></label>
-              <label class="word" :class="act.wordState(3)"><span>4</span><input id="word-3" :aria-label="t('home.word', { n: 4 })" autocapitalize="none" spellcheck="false" .value="$store.tt.join.words[3]" @input="act.wordInput(3, $event)" @keydown="act.wordKey(3, $event)"></label>
-              <label class="word" :class="act.wordState(4)"><span>5</span><input id="word-4" :aria-label="t('home.word', { n: 5 })" autocapitalize="none" spellcheck="false" .value="$store.tt.join.words[4]" @input="act.wordInput(4, $event)" @keydown="act.wordKey(4, $event)"></label>
-              <label class="word" :class="act.wordState(5)"><span>6</span><input id="word-5" :aria-label="t('home.word', { n: 6 })" autocapitalize="none" spellcheck="false" .value="$store.tt.join.words[5]" @input="act.wordInput(5, $event)" @keydown="act.wordKey(5, $event)"></label>
+              <label class="word" :class="act.wordState(0)"><span>1</span><input id="word-0" :aria-label="t('home.word', { n: 1 })" autocapitalize="none" spellcheck="false" .value="$store.tt.join.words[0]" @input="act.wordInput(0, $event)" @paste="act.wordPaste(0, $event)" @keydown="act.wordKey(0, $event)"></label>
+              <label class="word" :class="act.wordState(1)"><span>2</span><input id="word-1" :aria-label="t('home.word', { n: 2 })" autocapitalize="none" spellcheck="false" .value="$store.tt.join.words[1]" @input="act.wordInput(1, $event)" @paste="act.wordPaste(1, $event)" @keydown="act.wordKey(1, $event)"></label>
+              <label class="word" :class="act.wordState(2)"><span>3</span><input id="word-2" :aria-label="t('home.word', { n: 3 })" autocapitalize="none" spellcheck="false" .value="$store.tt.join.words[2]" @input="act.wordInput(2, $event)" @paste="act.wordPaste(2, $event)" @keydown="act.wordKey(2, $event)"></label>
+              <label class="word" :class="act.wordState(3)"><span>4</span><input id="word-3" :aria-label="t('home.word', { n: 4 })" autocapitalize="none" spellcheck="false" .value="$store.tt.join.words[3]" @input="act.wordInput(3, $event)" @paste="act.wordPaste(3, $event)" @keydown="act.wordKey(3, $event)"></label>
+              <label class="word" :class="act.wordState(4)"><span>5</span><input id="word-4" :aria-label="t('home.word', { n: 5 })" autocapitalize="none" spellcheck="false" .value="$store.tt.join.words[4]" @input="act.wordInput(4, $event)" @paste="act.wordPaste(4, $event)" @keydown="act.wordKey(4, $event)"></label>
+              <label class="word" :class="act.wordState(5)"><span>6</span><input id="word-5" :aria-label="t('home.word', { n: 6 })" autocapitalize="none" spellcheck="false" .value="$store.tt.join.words[5]" @input="act.wordInput(5, $event)" @paste="act.wordPaste(5, $event)" @keydown="act.wordKey(5, $event)"></label>
             </div>
             <p class="hint warn" role="alert" v-show="$store.tt.join.status === 'error'">{ t($store.tt.join.error, $store.tt.join.errorVars) }</p>
             <div class="row">
               <button id="join" class="btn btn-outline btn-lg grow" type="submit">{ t('home.joinBtn') }</button>
-              <button class="btn btn-ghost btn-lg btn-square" type="button" v-show="$store.tt.canScan" @click="act.scan()" :aria-label="t('home.scan')" :title="t('home.scan')"><svg class="ic"><use href="#i-qr"/></svg></button>
+              <button class="btn btn-ghost btn-lg" type="button" v-show="$store.tt.canScan" @click="act.scan()" :title="t('home.scan')"><svg class="ic"><use href="#i-qr"/></svg> { t('home.scanShort') }</button>
             </div>
           </form>
         </article>
       </div>
 
-      <p class="ext-line reveal"><svg class="ic"><use href="#i-puzzle"/></svg><span>{ t('home.ext') } <a class="link" href="../#extension">{ t('home.extLink') }</a></span></p>
-      <p class="ext-line muted reveal"><svg class="ic"><use href="#i-shield"/></svg><span>{ t('home.honest') }</span></p>
     </section>
 
     <!-- Joining: looking, connecting, confirmation words -->
@@ -195,7 +205,7 @@
           <div id="stage" class="stage" v-ignore>
             <video playsinline autoplay muted></video>
             <canvas class="trails" aria-hidden="true"></canvas>
-            <div class="layer" data-tool="pointer" aria-label="Pointer layer"></div>
+            <div class="layer" data-tool="pointer" aria-label="Pointer layer. Shift+F10 opens the menu." tabindex="0"></div>
           </div>
           <div class="stage-empty" v-show="!$store.tt.stage.live">
             <img src="../assets/brand/parakeets.svg" width="220" height="176" alt="">
@@ -217,6 +227,10 @@
             <label class="segmented-item" :title="t('stage.laser')"><input type="radio" name="tool" value="laser" :checked="$store.tt.tool === 'laser'" @change="act.setTool('laser')"><svg class="ic"><use href="#i-laser"/></svg><span class="label-text">{ t('stage.laser') }</span></label>
             <label class="segmented-item" :title="t('stage.hide')"><input type="radio" name="tool" value="hidden" :checked="$store.tt.tool === 'hidden'" @change="act.setTool('hidden')"><svg class="ic"><use href="#i-hide"/></svg><span class="label-text">{ t('stage.hide') }</span></label>
           </div>
+          <span class="follow-chip" v-show="$store.tt.following !== null" role="status">
+            <svg class="ic"><use href="#i-follow"/></svg> { t('menu.following', { name: ($store.tt.people.find(p => p.slot === $store.tt.following) || {}).name || '' }) }
+            <button class="btn btn-ghost btn-xs" type="button" @click="act.follow(null)">{ t('menu.stopFollow') }</button>
+          </span>
           <span class="bar-gap"></span>
           <button id="mic" class="btn btn-sm" :class="$store.tt.mic.on ? 'btn-primary' : 'btn-outline'" type="button" @click="act.toggleMic()" :aria-pressed="$store.tt.mic.on ? 'true' : 'false'">
             <svg class="ic"><use :href="$store.tt.mic.on ? '#i-mic' : '#i-mic-off'"/></svg> { $store.tt.mic.on ? t('room.micOn') : t('room.micOff') }
@@ -259,9 +273,10 @@
 
         <div class="panel" role="tabpanel" v-show="$store.tt.panel === 'people'">
           <ul class="people" id="people">
-            <li v-for="p in $store.tt.people" :key="p.slot" :data-slot="p.slot" :style="{ '--c': p.color }">
+            <li v-for="p in $store.tt.people" :key="p.slot" :data-slot="p.slot" :style="{ '--c': p.color }" tabindex="0" :aria-label="p.name + (p.driver ? ', ' + t('room.driver') : '')">
               <span class="seat"></span>
-              <span class="grow"><b>{ p.name }</b> <small class="muted" v-show="p.me">({ t('room.you') })</small> <small class="badge badge-xs" v-show="p.host">{ t('room.host') }</small></span>
+              <span class="grow"><b>{ p.name }</b> <small class="muted" v-show="p.me">({ t('room.you') })</small> <small class="badge badge-xs" v-show="p.host">{ t('room.host') }</small> <small class="badge badge-xs driver-badge" v-show="p.driver">{ t('room.driver') }</small></span>
+              <small class="muted local-mute" v-show="$store.tt.levels[p.slot] && $store.tt.levels[p.slot].muted">{ t('menu.mutedLocal') }</small>
               <small class="muted">{ p.muted ? t('room.muted') : t('room.talking') }</small>
               <button class="btn btn-ghost btn-xs" type="button" v-show="$store.tt.role === 'host' && !p.host" @click="act.removePerson(p.slot)">{ t('room.remove') }</button>
             </li>
@@ -273,7 +288,7 @@
         <div class="panel chat-panel" role="tabpanel" v-show="$store.tt.panel === 'chat'">
           <ol class="chat-list" id="chat-list" aria-live="polite">
             <li class="muted small chat-empty" v-show="!$store.tt.chat.length">{ t('chat.empty') }</li>
-            <li v-for="m in $store.tt.chat" :key="m.id" class="msg" :class="{ me: m.me, spot: m.spot }" :style="{ '--c': m.color }" :data-id="m.id">
+            <li v-for="m in $store.tt.chat" :key="m.id" class="msg" :class="{ me: m.me, spot: m.spot }" :style="{ '--c': m.color }" :data-id="m.id" tabindex="0">
               <button class="msg-reply" type="button" v-show="m.reply" @click="act.showSpot(m.reply)"><svg class="ic"><use href="#i-reply"/></svg><b>{ m.replyName }</b> { m.replyText }</button>
               <span class="msg-head"><b>{ m.name }</b> <time>{ fmtTime(m.at) }</time></span>
               <span class="msg-text">{ m.text }</span>
@@ -335,7 +350,7 @@
     </section>
   </main>
 
-  <!-- Invite: six words and a QR code, nothing else -->
+  <!-- Invite: three ways in, all with the same six words -->
   <dialog id="invite-dialog" class="modal" aria-labelledby="invite-title">
     <div class="modal-box invite-box">
       <div class="modal-header">
@@ -356,6 +371,14 @@
           <li v-for="(w, i) in $store.tt.invite.words" :key="i"><span>{ i + 1 }</span>{ w }</li>
         </ol>
         <div class="qr-card" role="img" :aria-label="t('invite.qr')" v-html="$store.tt.invite.qr"></div>
+        <div class="invite-link">
+          <label class="label small" for="invite-link">{ t('invite.link') }</label>
+          <div class="row">
+            <input id="invite-link" class="input input-sm grow" readonly .value="$store.tt.invite.link" @focus="$event.target.select()" spellcheck="false">
+            <button id="copy-link" class="btn btn-outline btn-sm" type="button" @click="act.copyInvite()"><svg class="ic"><use :href="$store.tt.invite.copied ? '#i-check' : '#i-copy'"/></svg> { $store.tt.invite.copied ? t('invite.copiedShort') : t('invite.copy') }</button>
+          </div>
+          <p class="muted small">{ t('invite.linkHint') }</p>
+        </div>
       </div>
 
       <div class="door" v-show="$store.tt.waiting.length">
@@ -400,6 +423,27 @@
           <button class="segmented-item" type="button" v-theme-toggle:light>{ t('settings.light') }</button>
         </div>
       </div>
+
+      <section class="set-block" id="device-settings">
+        <h3>{ t('settings.devices') }</h3>
+        <p class="muted small">{ t('settings.devicesHint') }</p>
+        <label class="label small" for="pick-mic">{ t('settings.mic') }</label>
+        <select id="pick-mic" class="select select-sm" @change="act.setMicDevice($event.target.value)">
+          <option value="" :selected="!$store.tt.devices.micId">{ t('settings.default') }</option>
+          <option v-for="d in $store.tt.devices.mics" :key="d.id" :value="d.id" :selected="d.id === $store.tt.devices.micId">{ d.label }</option>
+        </select>
+        <label class="label small" for="pick-cam">{ t('settings.camera') }</label>
+        <select id="pick-cam" class="select select-sm" @change="act.setCamDevice($event.target.value)">
+          <option value="" :selected="!$store.tt.devices.camId">{ t('settings.default') }</option>
+          <option v-for="d in $store.tt.devices.cams" :key="d.id" :value="d.id" :selected="d.id === $store.tt.devices.camId">{ d.label }</option>
+        </select>
+        <label class="label small" for="pick-speaker" v-show="$store.tt.devices.canPickSpeaker">{ t('settings.speaker') }</label>
+        <select id="pick-speaker" class="select select-sm" v-show="$store.tt.devices.canPickSpeaker" @change="act.setSpeakerDevice($event.target.value)">
+          <option value="" :selected="!$store.tt.devices.speakerId">{ t('settings.default') }</option>
+          <option v-for="d in $store.tt.devices.speakers" :key="d.id" :value="d.id" :selected="d.id === $store.tt.devices.speakerId">{ d.label }</option>
+        </select>
+        <p class="muted small" v-show="!$store.tt.devices.canPickSpeaker">{ t('settings.noSpeaker') }</p>
+      </section>
 
       <section class="set-block" id="noise-settings">
         <h3>{ t('settings.noise') }</h3>
