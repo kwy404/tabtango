@@ -84,7 +84,7 @@ ${sprite}
     <img class="dancers dancers-dark" src="${root}assets/brand/parakeets.svg" width="580" height="380" alt="">
     <img class="dancers dancers-light" src="${root}assets/brand/parakeets-light.svg" width="580" height="380" alt="">
   </div>
-  <div class="floor-copy" v-data="{ paused: false }">
+  <div class="floor-copy">
     <p class="kicker reveal">${esc(c.hero.kicker)}</p>
     <h1 id="hero-title" class="split-title">
       <span class="line line-a">${esc(c.hero.title[0])}</span>
@@ -96,7 +96,9 @@ ${sprite}
       <a class="btn btn-outline btn-lg" href="${app}">${icon('six-words')} ${esc(c.hero.join)}</a>
     </div>
     <p class="hero-note reveal">${esc(c.hero.note)}</p>
-    <button class="btn btn-ghost btn-xs motion-btn" type="button" @click="paused = !paused; $dispatch('tt-motion', { paused })" :aria-pressed="paused ? 'true' : 'false'">{ paused ? '${esc(c.hero.play)}' : '${esc(c.hero.pause)}' }</button>
+  </div>
+  <div class="motion-ctl" v-data="{ paused: false }">
+    <button class="btn btn-ghost btn-xs motion-btn" type="button" @click="paused = !paused; $dispatch('tt-motion', { paused })" :aria-pressed="paused ? 'true' : 'false'"><span class="motion-ic" :data-paused="paused ? 'true' : 'false'" aria-hidden="true"></span>{ paused ? '${esc(c.hero.play)}' : '${esc(c.hero.pause)}' }</button>
   </div>
   <p class="sr-only">${esc(c.hero.art)}</p>
 </section>

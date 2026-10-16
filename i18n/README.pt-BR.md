@@ -21,7 +21,7 @@ Compartilhe uma aba do navegador com até quatro amigos. Eles assistem ao vivo c
 <table>
   <tr>
     <td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/illustrations/share-tab-dark.svg"><img src="../assets/illustrations/share-tab.svg" alt="Uma aba compartilhada sob dois holofotes, transmitida para três amigos"></picture><br><b>1. Compartilhe uma aba</b><br>Crie uma sala e escolha a aba. O som vai junto.</td>
-    <td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/illustrations/six-words-dark.svg"><img src="../assets/illustrations/six-words.svg" alt="Seis palavras, um QR code e seis palavras de confirmação"></picture><br><b>2. Os amigos entram com seis palavras</b><br>Um botão mostra seis palavras e um QR code. As duas telas mostram seis palavras de confirmação e você deixa entrar.</td>
+    <td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/illustrations/six-words-dark.svg"><img src="../assets/illustrations/six-words.svg" alt="Seis palavras, um QR code e seis palavras de confirmação"></picture><br><b>2. Os amigos entram de três jeitos</b><br>Seis palavras, um QR code ou um link de convite, todos com as mesmas palavras. As duas telas mostram seis palavras de confirmação e você deixa entrar.</td>
     <td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/illustrations/pointer-layer-dark.svg"><img src="../assets/illustrations/pointer-layer.svg" alt="Cursores coloridos, ondas de clique e um laser sobre a transmissão"></picture><br><b>3. Apontem, conversem e sigam</b><br>Cursores, ondas de clique e laser, voz, câmeras e chat.</td>
   </tr>
 </table>
@@ -30,9 +30,11 @@ Compartilhe uma aba do navegador com até quatro amigos. Eles assistem ao vivo c
 
 - **Aba com som**, ou uma janela ou a tela inteira, até 1080p a 30 quadros por segundo.
 - **Camada de ponteiros:** o cursor de cada um na cor do seu lugar, suavizado na chegada, com ondas de clique e laser.
-- **Seis palavras ou QR code:** o convite não tem link. Seis palavras de confirmação das duas pontas pegam quem não deveria estar ali.
+- **Seis palavras, QR code ou link:** o link leva as palavras depois do `#`, parte que o navegador nunca envia a nenhum servidor, e abrir o link leva direto à porta. Seis palavras de confirmação das duas pontas pegam quem não deveria estar ali.
 - **Voz com supressão de ruído Forte**, ligada por padrão num AudioWorklet, com teste de microfone.
 - **Chat com respostas, reações e "aponte aqui":** uma mensagem pode levar um ponto da aba que pisca em todas as telas.
+- **Câmeras, mudo, câmera desligada e escolha de microfone, câmera e alto-falante** (onde o navegador deixa), que valem no meio da chamada.
+- **Menu do botão direito**, toque longo ou Shift+F10: apontar aqui, seguir o ponteiro de alguém com zoom, copiar o link da página, volume e silenciar só para você, tornar alguém condutor, copiar, responder e reagir. O condutor guia com o ponteiro em destaque; ninguém controla o navegador do anfitrião.
 - **Câmeras** em blocos ao lado do palco, **Siga-me** para enviar a página em que você está, **PWA** em português e inglês.
 
 ## A extensão opcional

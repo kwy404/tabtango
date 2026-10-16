@@ -198,6 +198,33 @@ function banner(dark) {
 `;
 }
 
+// ---------- the dancing mascot for the README ----------
+// The approved mascot, unchanged, swaying on a spotlit floor. CSS inside the SVG, so it moves
+// where images are shown as files, and stands still for people who ask for reduced motion.
+function dancing(dark) {
+  const base = mascot(dark, { beams: false });
+  const open = base.indexOf('</defs>') + '</defs>'.length;
+  const close = base.lastIndexOf('</svg>');
+  const spot = dark ? '#c4d6e2' : '#7f9fb5';
+  const css = `.dance { transform-origin: 320px 500px; animation: sway 3.2s ease-in-out infinite; }
+.spot { transform-origin: 320px 505px; animation: glow 3.2s ease-in-out infinite; }
+.note { animation: rise 3.2s ease-out infinite; opacity: 0; }
+.note.b { animation-delay: 1.6s; }
+@keyframes sway { 0%, 100% { transform: rotate(-2.2deg) translateX(-6px); } 50% { transform: rotate(2.2deg) translateX(6px); } }
+@keyframes glow { 0%, 100% { transform: scaleX(.94); opacity: .75; } 50% { transform: scaleX(1.06); opacity: 1; } }
+@keyframes rise { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: .9; } 100% { transform: translateY(-70px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .dance, .spot, .note { animation: none; } .note { opacity: 0; } }`;
+  const notes = `<g class="note" fill="none" stroke="${spot}" stroke-width="3" stroke-linecap="round"><path d="M150 330v-34l22-6v34"/><circle cx="144" cy="332" r="6" fill="${spot}" stroke="none"/><circle cx="166" cy="326" r="6" fill="${spot}" stroke="none"/></g>
+<g class="note b" fill="none" stroke="${spot}" stroke-width="3" stroke-linecap="round"><path d="M500 300v-30"/><circle cx="494" cy="302" r="6" fill="${spot}" stroke="none"/><path d="M500 270q10 4 12 14"/></g>`;
+  return `${base.slice(0, open).replace('<defs>', `<style>${css}</style>
+<defs>`)}
+<ellipse class="spot" cx="320" cy="505" rx="210" ry="22" fill="${spot}" fill-opacity="${dark ? 0.14 : 0.18}"/>
+${notes}
+<g class="dance">${base.slice(open, close)}</g>
+</svg>
+`;
+}
+
 // ---------- write everything ----------
 const both = (path, dark, light) => {
   out(path.replace('{}', ''), light);
@@ -208,6 +235,7 @@ both('assets/brand/head{}.svg', head(true), head(false));
 out('assets/brand/mark.svg', mark());
 out('assets/brand/character-sheet.svg', characterSheet());
 both('assets/banner{}.svg', banner(true), banner(false));
+both('assets/brand/dance{}.svg', dancing(true), dancing(false));
 const ill = { 'share-tab': shareTab, 'six-words': sixWords, 'pointer-layer': pointerLayer, extension, 'follow-me': followMe, 'install-unzip': installUnzip, 'install-devmode': installDevMode, 'install-load': installLoad };
 for (const [name, fn] of Object.entries(ill)) both(`assets/illustrations/${name}{}.svg`, fn(THEMES.dark), fn(THEMES.light));
 for (const icon of ICONS) {

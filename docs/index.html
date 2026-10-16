@@ -59,7 +59,7 @@
     <img class="dancers dancers-dark" src="assets/brand/parakeets.svg" width="580" height="380" alt="">
     <img class="dancers dancers-light" src="assets/brand/parakeets-light.svg" width="580" height="380" alt="">
   </div>
-  <div class="floor-copy" v-data="{ paused: false }">
+  <div class="floor-copy">
     <p class="kicker reveal">Peer to peer co-browsing</p>
     <h1 id="hero-title" class="split-title">
       <span class="line line-a">Browse one tab</span>
@@ -71,7 +71,9 @@
       <a class="btn btn-outline btn-lg" href="app/"><svg class="ic" aria-hidden="true"><use href="#i-six-words"/></svg> Join with six words</a>
     </div>
     <p class="hero-note reveal">Free and open source. Works in desktop browsers; friends can join from a phone.</p>
-    <button class="btn btn-ghost btn-xs motion-btn" type="button" @click="paused = !paused; $dispatch('tt-motion', { paused })" :aria-pressed="paused ? 'true' : 'false'">{ paused ? 'Play the animation' : 'Pause the animation' }</button>
+  </div>
+  <div class="motion-ctl" v-data="{ paused: false }">
+    <button class="btn btn-ghost btn-xs motion-btn" type="button" @click="paused = !paused; $dispatch('tt-motion', { paused })" :aria-pressed="paused ? 'true' : 'false'"><span class="motion-ic" :data-paused="paused ? 'true' : 'false'" aria-hidden="true"></span>{ paused ? 'Play the animation' : 'Pause the animation' }</button>
   </div>
   <p class="sr-only">Lino and Lua, two parakeets, dance tango in a spotlight while three colored cursors dance across a shared browser tab</p>
 </section>
@@ -97,9 +99,9 @@
         <div class="prints" aria-hidden="true"><span style="--k:0"><svg class="print" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-18 20 20)"><path d="M20 28V12M20 28l-9-11M20 28l9-11M20 28l0 7"/></g></svg></span><span style="--k:1"><svg class="print" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-18 20 20)"><path d="M20 28V12M20 28l-9-11M20 28l9-11M20 28l0 7"/></g></svg></span><span style="--k:2"><svg class="print" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-18 20 20)"><path d="M20 28V12M20 28l-9-11M20 28l9-11M20 28l0 7"/></g></svg></span></div>
         <article class="step-card reveal">
           <span class="step-n" aria-hidden="true">2</span>
-          <figure class="step-art"><img class="ill ill-dark" src="assets/illustrations/six-words-dark.svg" width="640" height="400" alt="Invite with six words or a QR code, then compare six confirmation words" loading="lazy"><img class="ill ill-light" src="assets/illustrations/six-words.svg" width="640" height="400" alt="" loading="lazy"></figure>
-          <h3>Friends join with six words</h3>
-          <p>One big button shows six words and a QR code. Friends type the words or point a phone camera at the code. You both compare six confirmation words, then you let them in.</p>
+          <figure class="step-art"><img class="ill ill-dark" src="assets/illustrations/six-words-dark.svg" width="640" height="400" alt="Invite with six words, a QR code or a link, then compare six confirmation words" loading="lazy"><img class="ill ill-light" src="assets/illustrations/six-words.svg" width="640" height="400" alt="" loading="lazy"></figure>
+          <h3>Friends join three ways</h3>
+          <p>One button shows six words, a QR code and an invite link, all carrying the same words. Friends type the words, scan the code or open the link. You both compare six confirmation words, then you let them in.</p>
         </article>
       </li>
       <li class="dance-step reveal" style="--i:2">
@@ -108,7 +110,7 @@
           <span class="step-n" aria-hidden="true">3</span>
           <figure class="step-art"><img class="ill ill-dark" src="assets/illustrations/pointer-layer-dark.svg" width="640" height="400" alt="Everyone sees everyone else’s colored cursor, click ripples and a laser pointer" loading="lazy"><img class="ill ill-light" src="assets/illustrations/pointer-layer.svg" width="640" height="400" alt="" loading="lazy"></figure>
           <h3>Point, talk and follow</h3>
-          <p>Everyone sees everyone else’s colored cursor, click ripples and a laser pointer over the stream. Talk with your voice, chat, and send the page you are on so friends can open it themselves.</p>
+          <p>Everyone sees everyone else’s colored cursor, click ripples and a laser pointer over the stream. Talk through strong noise suppression, turn on cameras, chat, share a window or screen instead, and send the page you are on so friends can open it themselves.</p>
         </article>
       </li>
     </ol>
@@ -122,7 +124,7 @@
   <div class="tt-compare reveal">
     <div class="col">
       <h3><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg> The web app alone</h3>
-      <ul><li>Share a tab with its sound</li><li>Six words or QR invites, confirmation words</li><li>Pointer layer in the app: cursors, ripples, laser</li><li>Voice chat and text chat</li><li>Send a page address to guests by hand</li></ul>
+      <ul><li>Share a tab with its sound, or a window or screen</li><li>Invites by six words, QR code or link, confirmation words</li><li>Pointer layer in the app: cursors, ripples, laser</li><li>Voice with noise suppression, cameras and text chat</li><li>Send a page address to guests by hand</li></ul>
     </div>
     <div class="col col-ext">
       <h3><svg class="ic" aria-hidden="true"><use href="#i-extension"/></svg> With the extension</h3>
@@ -203,7 +205,8 @@
     <details class="reveal"><summary>How many people fit in a room?</summary><p>Five: you and four friends.</p></details>
     <details class="reveal"><summary>Can my friends click on my tab?</summary><p>No. They can point, ripple and laser, and you see it, but they cannot click, type or scroll in your browser. That is on purpose.</p></details>
     <details class="reveal"><summary>Do I need the extension?</summary><p>No. Without it, cursors show up in the app on top of the stream. The extension adds them to the real tab and offers the page you are on to send to guests.</p></details>
-    <details class="reveal"><summary>Why six words and not a link?</summary><p>Words are easy to read out loud or type on a phone, and they last ten minutes. A phone camera can also scan the QR code. Both sides then compare six confirmation words.</p></details>
+    <details class="reveal"><summary>How do friends join?</summary><p>Three ways, all with the same six words: type them, scan the QR code with a phone camera, or open the invite link. The link keeps the words after the #, a part browsers never send to any server. The words last ten minutes, and both sides compare six confirmation words before you let anyone in.</p></details>
+    <details class="reveal"><summary>Can we talk and see each other?</summary><p>Yes. Voice runs through a strong noise suppressor that works inside your browser, with a mic test. Cameras show as small tiles, and you can pick your microphone, camera and, where the browser allows it, your speaker.</p></details>
     <details class="reveal"><summary>Does it work offline?</summary><p>The app installs and opens offline, but a room needs the internet to connect.</p></details>
   </div>
 </section>

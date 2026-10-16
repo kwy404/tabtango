@@ -59,7 +59,7 @@
     <img class="dancers dancers-dark" src="../assets/brand/parakeets.svg" width="580" height="380" alt="">
     <img class="dancers dancers-light" src="../assets/brand/parakeets-light.svg" width="580" height="380" alt="">
   </div>
-  <div class="floor-copy" v-data="{ paused: false }">
+  <div class="floor-copy">
     <p class="kicker reveal">Navegação a dois, a três, a cinco</p>
     <h1 id="hero-title" class="split-title">
       <span class="line line-a">Naveguem numa aba,</span>
@@ -71,7 +71,9 @@
       <a class="btn btn-outline btn-lg" href="../app/"><svg class="ic" aria-hidden="true"><use href="#i-six-words"/></svg> Entrar com seis palavras</a>
     </div>
     <p class="hero-note reveal">Grátis e de código aberto. Funciona em navegadores de computador; os amigos podem entrar pelo celular.</p>
-    <button class="btn btn-ghost btn-xs motion-btn" type="button" @click="paused = !paused; $dispatch('tt-motion', { paused })" :aria-pressed="paused ? 'true' : 'false'">{ paused ? 'Tocar a animação' : 'Pausar a animação' }</button>
+  </div>
+  <div class="motion-ctl" v-data="{ paused: false }">
+    <button class="btn btn-ghost btn-xs motion-btn" type="button" @click="paused = !paused; $dispatch('tt-motion', { paused })" :aria-pressed="paused ? 'true' : 'false'"><span class="motion-ic" :data-paused="paused ? 'true' : 'false'" aria-hidden="true"></span>{ paused ? 'Tocar a animação' : 'Pausar a animação' }</button>
   </div>
   <p class="sr-only">Lino e Lua, dois periquitos, dançam tango sob um holofote enquanto três cursores coloridos dançam numa aba compartilhada</p>
 </section>
@@ -97,9 +99,9 @@
         <div class="prints" aria-hidden="true"><span style="--k:0"><svg class="print" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-18 20 20)"><path d="M20 28V12M20 28l-9-11M20 28l9-11M20 28l0 7"/></g></svg></span><span style="--k:1"><svg class="print" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-18 20 20)"><path d="M20 28V12M20 28l-9-11M20 28l9-11M20 28l0 7"/></g></svg></span><span style="--k:2"><svg class="print" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-18 20 20)"><path d="M20 28V12M20 28l-9-11M20 28l9-11M20 28l0 7"/></g></svg></span></div>
         <article class="step-card reveal">
           <span class="step-n" aria-hidden="true">2</span>
-          <figure class="step-art"><img class="ill ill-dark" src="../assets/illustrations/six-words-dark.svg" width="640" height="400" alt="Convite com seis palavras ou QR code, depois seis palavras de confirmação" loading="lazy"><img class="ill ill-light" src="../assets/illustrations/six-words.svg" width="640" height="400" alt="" loading="lazy"></figure>
-          <h3>Os amigos entram com seis palavras</h3>
-          <p>Um botão grande mostra seis palavras e um QR code. Os amigos digitam as palavras ou apontam a câmera do celular. Vocês comparam seis palavras de confirmação e você deixa entrar.</p>
+          <figure class="step-art"><img class="ill ill-dark" src="../assets/illustrations/six-words-dark.svg" width="640" height="400" alt="Convite com seis palavras, QR code ou link, depois seis palavras de confirmação" loading="lazy"><img class="ill ill-light" src="../assets/illustrations/six-words.svg" width="640" height="400" alt="" loading="lazy"></figure>
+          <h3>Os amigos entram de três jeitos</h3>
+          <p>Um botão mostra seis palavras, um QR code e um link de convite, todos com as mesmas palavras. Os amigos digitam as palavras, leem o código ou abrem o link. Vocês comparam seis palavras de confirmação e você deixa entrar.</p>
         </article>
       </li>
       <li class="dance-step reveal" style="--i:2">
@@ -108,7 +110,7 @@
           <span class="step-n" aria-hidden="true">3</span>
           <figure class="step-art"><img class="ill ill-dark" src="../assets/illustrations/pointer-layer-dark.svg" width="640" height="400" alt="Todos veem o cursor colorido de todos, ondas de clique e um laser" loading="lazy"><img class="ill ill-light" src="../assets/illustrations/pointer-layer.svg" width="640" height="400" alt="" loading="lazy"></figure>
           <h3>Apontem, conversem e sigam</h3>
-          <p>Todos veem o cursor colorido de todos, ondas de clique e um laser sobre a transmissão. Fale por voz, converse no chat e envie a página em que você está para os amigos abrirem.</p>
+          <p>Todos veem o cursor colorido de todos, ondas de clique e um laser sobre a transmissão. Fale com supressão de ruído forte, ligue a câmera, converse no chat, compartilhe uma janela ou a tela e envie a página em que você está para os amigos abrirem.</p>
         </article>
       </li>
     </ol>
@@ -122,7 +124,7 @@
   <div class="tt-compare reveal">
     <div class="col">
       <h3><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg> Só o app</h3>
-      <ul><li>Compartilhar uma aba com o som</li><li>Convite com seis palavras ou QR, palavras de confirmação</li><li>Camada de ponteiros no app: cursores, ondas, laser</li><li>Chat de voz e de texto</li><li>Enviar o endereço de uma página à mão</li></ul>
+      <ul><li>Compartilhar uma aba com o som, ou uma janela ou a tela</li><li>Convite com seis palavras, QR code ou link, palavras de confirmação</li><li>Camada de ponteiros no app: cursores, ondas, laser</li><li>Voz com supressão de ruído, câmeras e chat de texto</li><li>Enviar o endereço de uma página à mão</li></ul>
     </div>
     <div class="col col-ext">
       <h3><svg class="ic" aria-hidden="true"><use href="#i-extension"/></svg> Com a extensão</h3>
@@ -203,7 +205,8 @@
     <details class="reveal"><summary>Quantas pessoas cabem numa sala?</summary><p>Cinco: você e quatro amigos.</p></details>
     <details class="reveal"><summary>Meus amigos podem clicar na minha aba?</summary><p>Não. Eles apontam, fazem ondas e usam o laser, e você vê tudo, mas não clicam, digitam nem rolam no seu navegador. É de propósito.</p></details>
     <details class="reveal"><summary>Preciso da extensão?</summary><p>Não. Sem ela, os cursores aparecem no app sobre a transmissão. A extensão coloca os cursores na aba de verdade e oferece a página em que você está para enviar.</p></details>
-    <details class="reveal"><summary>Por que seis palavras e não um link?</summary><p>Palavras são fáceis de ler em voz alta ou digitar no celular, e valem dez minutos. A câmera do celular também lê o QR code. Depois os dois lados comparam seis palavras de confirmação.</p></details>
+    <details class="reveal"><summary>Como os amigos entram?</summary><p>De três jeitos, todos com as mesmas seis palavras: digitando, lendo o QR code com a câmera do celular ou abrindo o link de convite. O link guarda as palavras depois do #, uma parte que o navegador nunca envia a nenhum servidor. As palavras valem dez minutos, e os dois lados comparam seis palavras de confirmação antes de você deixar alguém entrar.</p></details>
+    <details class="reveal"><summary>Dá para conversar e se ver?</summary><p>Sim. A voz passa por uma supressão de ruído forte que roda no seu navegador, com teste de microfone. As câmeras aparecem em quadrinhos, e você escolhe o microfone, a câmera e, onde o navegador deixa, o alto-falante.</p></details>
     <details class="reveal"><summary>Funciona offline?</summary><p>O app instala e abre offline, mas a sala precisa de internet para conectar.</p></details>
   </div>
 </section>

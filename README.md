@@ -21,7 +21,7 @@ Share one browser tab with up to four friends. They watch it live with its sound
 <table>
   <tr>
     <td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/illustrations/share-tab-dark.svg"><img src="assets/illustrations/share-tab.svg" alt="A shared tab under two spotlights, streaming to three friends"></picture><br><b>1. Share a tab</b><br>Start a room and pick the tab to show. Its sound comes along.</td>
-    <td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/illustrations/six-words-dark.svg"><img src="assets/illustrations/six-words.svg" alt="Six words, a QR code and six confirmation words"></picture><br><b>2. Friends join with six words</b><br>One button shows six words and a QR code. Both screens then show six confirmation words, and you let your friend in.</td>
+    <td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/illustrations/six-words-dark.svg"><img src="assets/illustrations/six-words.svg" alt="Six words, a QR code and six confirmation words"></picture><br><b>2. Friends join three ways</b><br>Six words, a QR code or an invite link, all carrying the same words. Both screens then show six confirmation words, and you let your friend in.</td>
     <td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/illustrations/pointer-layer-dark.svg"><img src="assets/illustrations/pointer-layer.svg" alt="Colored cursors, click ripples and a laser trail over the stream"></picture><br><b>3. Point, talk and follow</b><br>Cursors, click ripples and a laser over the stream, voice, cameras and chat.</td>
   </tr>
 </table>
@@ -32,10 +32,11 @@ Share one browser tab with up to four friends. They watch it live with its sound
 | --- | --- |
 | <img src="assets/icons/light/share-tab.svg" width="28" alt=""> **Tab sharing with sound** | A browser tab (or a window or screen) at up to 1080p and 30 frames per second. |
 | <img src="assets/icons/light/pointer.svg" width="28" alt=""> **The pointer layer** | Everyone's cursor in their seat color, smoothed on arrival, with click ripples and a laser. |
-| <img src="assets/icons/light/six-words.svg" width="28" alt=""> **Six words or a QR code** | Invites have no link. Six confirmation words from both ends catch anyone who should not be there. |
+| <img src="assets/icons/light/six-words.svg" width="28" alt=""> **Six words, a QR code or a link** | The link carries the words after the `#`, which browsers never send to any server, and opening it goes straight to the door. Six confirmation words from both ends catch anyone who should not be there. |
 | <img src="assets/icons/light/voice.svg" width="28" alt=""> **Voice with Strong noise suppression** | Our own suppressor runs in an AudioWorklet by default: hum, hiss, fans and keyboard clicks stay out. A mic test lets you hear yourself. |
 | <img src="assets/icons/light/chat.svg" width="28" alt=""> **Chat, replies, reactions, "point at this"** | A message can carry a spot on the shared tab that flashes on every screen. |
-| <img src="assets/icons/light/people.svg" width="28" alt=""> **Camera tiles** | Up to five small cameras next to the stage. |
+| <img src="assets/icons/light/people.svg" width="28" alt=""> **Cameras and device pickers** | Up to five small cameras next to the stage. Mute, camera off, and a picker for microphone, camera and speaker (where the browser allows it) that works mid call. |
+| <img src="assets/icons/light/spotlight.svg" width="28" alt=""> **A right click menu** | Right click, long press or Shift+F10: point here, follow someone's pointer with a zoomed view, copy the page link, set a person's volume or mute them for you, make someone the driver, copy, reply and react. |
 | <img src="assets/icons/light/follow.svg" width="28" alt=""> **Follow me** | Send the page you are on; guests open it in their own browser. |
 | <img src="assets/icons/light/install.svg" width="28" alt=""> **Installable, two languages** | A PWA in English and Portuguese, with a guest view made for phones. |
 
@@ -70,9 +71,11 @@ It is installed by hand because it is not in any extension store. It works in de
 
 ## Honest limits
 
+- The driver leads with a highlighted pointer. Nobody, driver included, can click, type or scroll in the host's browser.
 - tabtango sees the shared tab only as video. It cannot read or change the page.
 - Hosting needs a desktop browser that can share a tab. Phones and tablets join as guests.
 - Tab sound needs the "also share audio" option on when you pick the tab.
+- Picking a speaker needs a browser that lets a page choose one; elsewhere sound plays on the system speaker.
 - The host sends video to each guest, so the host's upload matters. A room holds five people.
 - To find each other, both sides pass one encrypted handshake through public MQTT relays. They see a random topic and ciphertext only, and are left as soon as you connect.
 - Most connections are direct. Strict networks may need your own TURN server (Settings).
@@ -82,6 +85,7 @@ It is installed by hand because it is not in any extension store. It works in de
 - **Pairing:** six BIP39 words (66 bits). PBKDF2 and HKDF turn them into a relay topic and an AES-GCM key. The host makes one WebRTC offer per guest; the confirmation words come from both DTLS fingerprints.
 - **Topology:** a star. Each guest has one connection to the host, which passes on chat, cursors, voices and cameras. All media slots are in the first offer, so nothing is renegotiated.
 - **Cursors:** 9 byte packets on an unordered, no retransmit data channel. Coordinates are normalized to the video frame (letterboxing included), sent at most 30 times a second with the last position never lost, and drawn about 90 ms in the past between the two samples around that moment.
+- **Art:** the banner, the dancing parakeets and the illustrations above are SVG files that animate with CSS inside the SVG, and stand still when your system asks for reduced motion.
 - **ICE:** STUN at `stun.cloudflare.com:3478`, then two more public STUN servers, checked at start; an optional TURN server of your own.
 
 ## Develop
@@ -98,8 +102,8 @@ npm run lint && npm run rules
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/mascot-dark.svg">
-    <img src="assets/brand/mascot.svg" width="360" alt="Lino leads with a rose in his beak and a wing around Lua, who reaches ahead">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/dance-dark.svg">
+    <img src="assets/brand/dance.svg" width="360" alt="Lino and Lua sway in a spotlight: Lino leads with a rose in his beak and a wing around Lua">
   </picture>
 </p>
 
