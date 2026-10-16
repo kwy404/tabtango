@@ -5,11 +5,16 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { ICONS } from '../art/icons.mjs';
 import { COPY } from './copy.mjs';
+import { VERSION, ZIP_NAME, ZIP_PATH, sha256 } from '../pack-extension.mjs';
 
 const check = process.argv.includes('--check');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const SITE = 'https://kwy404.github.io/tabtango/';
-const EXT_ZIP = 'download/tabtango-extension-0.1.0.zip';
+// The download section shows the real file: built by scripts/pack-extension.mjs first.
+const ZIP = readFileSync(ZIP_PATH);
+const EXT_ZIP = `extension/${ZIP_NAME}`;
+const ZIP_SHA = sha256(ZIP);
+const ZIP_KB = `${(ZIP.length / 1024).toFixed(1)} kB`;
 
 const sprite = `<svg width="0" height="0" class="sprite" aria-hidden="true"><defs>${ICONS.map(([name, line, accent]) => `<symbol id="i-${name}" viewBox="0 0 24 24">${line}<g class="ac">${accent}</g></symbol>`).join('')}</defs></svg>`;
 const icon = (name) => `<svg class="ic" aria-hidden="true"><use href="#i-${name}"/></svg>`;
@@ -54,6 +59,7 @@ ${sprite}
   <nav class="nav-links" :class="{ 'is-open': open }" aria-label="${esc(c.nav.menu)}">
     <a href="#how" @click="open = false">${esc(c.nav.how)}</a>
     <a href="#extension" @click="open = false">${esc(c.nav.ext)}</a>
+    <a href="#download" @click="open = false">${esc(c.ext.dlKicker)}</a>
     <a href="#limits" @click="open = false">${esc(c.nav.limits)}</a>
     <a href="#faq" @click="open = false">${esc(c.nav.faq)}</a>
     <a href="${other}" hreflang="${c.nav.otherLang}" lang="${c.nav.otherLang}">${esc(c.nav.other)}</a>
@@ -125,15 +131,37 @@ ${sprite}
       <ul>${c.ext.extItems.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     </div>
   </div>
-  <div class="ext-grid">
-    <figure class="ext-art reveal">${ill('extension', c.ext.colExt)}</figure>
-    <div class="install reveal">
-      <h3>${esc(c.ext.install)}</h3>
-      <ol class="install-steps">${c.ext.steps.map(([t, x]) => `<li><b>${esc(t)}</b><span>${esc(x)}</span></li>`).join('')}</ol>
-      <a class="btn btn-primary" href="${root}${EXT_ZIP}" download>${icon('install')} ${esc(c.ext.download)}</a>
-      <p class="muted small">${esc(c.ext.notStore)}</p>
+  <figure class="ext-art reveal">${ill('extension', c.ext.colExt)}</figure>
+</section>
+
+<section id="download" class="tt-block" aria-labelledby="dl-title">
+  <div class="dl reveal">
+    <div class="dl-main">
+      <p class="kicker">${esc(c.ext.dlKicker)}</p>
+      <h2 id="dl-title" class="block-title">${esc(c.ext.dlTitle)}</h2>
+      <p class="block-lead">${esc(c.ext.dlLead)}</p>
+      <a class="btn btn-primary btn-lg dl-btn" href="${root}${EXT_ZIP}" download>${icon('download')} ${esc(c.ext.download)}</a>
+      <dl class="dl-facts">
+        <div><dt>${esc(c.ext.version)}</dt><dd>${VERSION}</dd></div>
+        <div><dt>${esc(c.ext.size)}</dt><dd>${ZIP_KB}</dd></div>
+        <div><dt>${c.lang === 'pt' ? 'Arquivo' : 'File'}</dt><dd><code>${ZIP_NAME}</code></dd></div>
+      </dl>
+      <p class="dl-sum"><span>${esc(c.ext.checksum)}</span> <code data-sha256>${ZIP_SHA}</code></p>
+      <p class="muted small">${esc(c.ext.checksumHint)}</p>
+    </div>
+    <div class="dl-side">
+      <h3>${icon('pointer')} ${esc(c.ext.canTitle)}</h3>
+      <ul class="can">${c.ext.can.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+      <h3>${icon('no-control')} ${esc(c.ext.cannotTitle)}</h3>
+      <ul class="cannot">${c.ext.cannot.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+      <p class="muted small">${esc(c.ext.compat)}</p>
     </div>
   </div>
+  <h3 class="guide-title reveal">${esc(c.ext.install)}</h3>
+  <ol class="guide">
+    ${c.ext.steps.map(([t, x, art, ic], i) => `<li class="reveal"><figure>${ill(art, t)}</figure><div class="guide-copy"><span class="guide-n">${icon(ic)}<b>${i + 1}</b></span><h4>${esc(t)}</h4><p>${esc(x)}</p></div></li>`).join('\n    ')}
+  </ol>
+  <p class="muted small reveal">${esc(c.ext.drawn)}</p>
   <div class="perms reveal">
     <h3>${esc(c.ext.permsTitle)}</h3>
     <dl>${c.ext.perms.map(([k, v]) => `<div><dt><code>${esc(k)}</code></dt><dd>${esc(v)}</dd></div>`).join('')}</dl>

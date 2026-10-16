@@ -213,7 +213,7 @@
           <svg class="ic"><use href="#i-puzzle"/></svg>
           <div class="grow">
             <p class="ext-title">{ t('ext.title') }</p>
-            <p class="muted" v-show="!$store.tt.ext.present">{ t('ext.none') } <a class="link" href="../#extension">{ t('ext.howto') }</a></p>
+            <p class="muted" v-show="!$store.tt.ext.present">{ t('ext.none') } <a class="link" href="../#download">{ t('ext.howto') }</a></p>
             <p class="muted" v-show="$store.tt.ext.present && !$store.tt.ext.stage && !$store.tt.ext.lost">{ t('ext.ready') }</p>
             <p class="muted" v-show="$store.tt.ext.lost && !$store.tt.ext.stage">{ t('ext.lost') }</p>
             <p v-show="$store.tt.ext.stage">{ t('ext.on', { title: $store.tt.ext.title || $store.tt.ext.url }) }

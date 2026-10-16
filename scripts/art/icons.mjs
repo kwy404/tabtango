@@ -19,6 +19,10 @@ export const ICONS = [
   ['people', '<circle cx="9" cy="8.5" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/>', '<circle cx="16.5" cy="9.5" r="2.5"/><path d="M15.5 14.2A4.6 4.6 0 0 1 21 19"/>'],
   ['offline', '<path d="M4 8.5a12 12 0 0 1 16 0M7 12a7.5 7.5 0 0 1 10 0"/>', '<circle cx="12" cy="16" r="1.4"/><path d="M3 3l18 18"/>'],
   ['install', '<rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M10.5 18h3"/>', '<path d="M12 7v6M9.8 10.8 12 13l2.2-2.2"/>'],
+  ['unzip', '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/>', '<path d="M10.5 6v1.5M10.5 9v1.5M10.5 12v1.5"/><rect x="9" y="15" width="3" height="3.5" rx=".8"/>'],
+  ['dev-mode', '<rect x="3" y="8" width="18" height="8" rx="4"/>', '<circle cx="17" cy="12" r="2.4"/>'],
+  ['load-folder', '<path d="M3 8a2 2 0 0 1 2-2h4.5l2 2H19a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>', '<path d="M12 16.5v-5M9.8 13.4 12 11.2l2.2 2.2"/>'],
+  ['download', '<path d="M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15"/>', '<path d="M12 4v11M8 11l4 4 4-4"/>'],
   ['spotlight', '<path d="M9 3h6l4 17H5z"/>', '<path d="M8 20h8" /><circle cx="12" cy="3" r="1.2"/>'],
 ];
 

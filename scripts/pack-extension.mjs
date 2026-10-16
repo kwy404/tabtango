@@ -1,13 +1,17 @@
 // Packs extension/ into a zip that people unzip and load as an unpacked extension.
-// Written to docs/download/ so the site offers it. With --check it fails when the zip is stale.
-// The zip is reproducible: fixed timestamps, sorted entries.
-import { deflateRawSync, inflateRawSync } from 'node:zlib';
+// Written to docs/extension/ so the site offers it. With --check it fails when the zip is stale.
+// The zip is reproducible byte for byte: stored (not compressed, so no zlib version can change
+// it), fixed timestamps, sorted entries. The site shows its size and SHA-256.
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const manifest = JSON.parse(readFileSync('extension/manifest.json', 'utf8'));
-export const ZIP_PATH = `docs/download/tabtango-extension-${manifest.version}.zip`;
+export const VERSION = manifest.version;
+export const ZIP_NAME = `tabtango-extension-${manifest.version}.zip`;
+export const ZIP_PATH = `docs/extension/${ZIP_NAME}`;
+export const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');
 const ROOT_DIR = 'tabtango-extension';
 
 const CRC = new Uint32Array(256).map((_, n) => {
@@ -39,13 +43,13 @@ export function zip(entries) {
   let offset = 0;
   for (const { name, data } of entries) {
     const nameBytes = Buffer.from(name, 'utf8');
-    const packed = deflateRawSync(data, { level: 9 });
+    const packed = data;
     const crc = crc32(data);
     const local = Buffer.alloc(30);
     local.writeUInt32LE(0x04034b50, 0);
     local.writeUInt16LE(20, 4);
     local.writeUInt16LE(0x0800, 6); // utf-8 names
-    local.writeUInt16LE(8, 8); // deflate
+    local.writeUInt16LE(0, 8); // stored
     local.writeUInt16LE(time, 10);
     local.writeUInt16LE(date, 12);
     local.writeUInt32LE(crc, 14);
@@ -58,7 +62,7 @@ export function zip(entries) {
     central.writeUInt16LE(20, 4);
     central.writeUInt16LE(20, 6);
     central.writeUInt16LE(0x0800, 8);
-    central.writeUInt16LE(8, 10);
+    central.writeUInt16LE(0, 10);
     central.writeUInt16LE(time, 12);
     central.writeUInt16LE(date, 14);
     central.writeUInt32LE(crc, 16);
@@ -96,7 +100,7 @@ export function unzip(buf) {
     const lName = buf.readUInt16LE(local + 26);
     const lExtra = buf.readUInt16LE(local + 28);
     const start = local + 30 + lName + lExtra;
-    const data = inflateRawSync(buf.subarray(start, start + size));
+    const data = Buffer.from(buf.subarray(start, start + size));
     out.push({ name, data, crc });
     p += 46 + nameLen + extra + comment;
   }
@@ -117,8 +121,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     }
     console.log(`extension zip: ${ZIP_PATH} is current`);
   } else {
-    mkdirSync('docs/download', { recursive: true });
+    mkdirSync('docs/extension', { recursive: true });
     writeFileSync(ZIP_PATH, bytes);
-    console.log(`extension zip: ${ZIP_PATH} (${(bytes.length / 1024).toFixed(1)} kB)`);
+    console.log(`extension zip: ${ZIP_PATH} (${(bytes.length / 1024).toFixed(1)} kB, sha256 ${sha256(bytes)})`);
   }
 }

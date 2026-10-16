@@ -7,6 +7,7 @@ import { bird, rose } from './bird.mjs';
 import { ICONS, iconSvg } from './icons.mjs';
 import { THEMES, browser, cursor, extension, followMe, pointerLayer, shareTab, sixWords } from './illustrations.mjs';
 import { LINO, LUA, SHARED } from './palette.mjs';
+import { installDevMode, installLoad, installUnzip } from './install-steps.mjs';
 import { floor, spotlights, tango } from './scenes.mjs';
 import { SEAT_COLORS } from '../../src/cursor.js';
 
@@ -207,7 +208,7 @@ both('assets/brand/head{}.svg', head(true), head(false));
 out('assets/brand/mark.svg', mark());
 out('assets/brand/character-sheet.svg', characterSheet());
 both('assets/banner{}.svg', banner(true), banner(false));
-const ill = { 'share-tab': shareTab, 'six-words': sixWords, 'pointer-layer': pointerLayer, extension, 'follow-me': followMe };
+const ill = { 'share-tab': shareTab, 'six-words': sixWords, 'pointer-layer': pointerLayer, extension, 'follow-me': followMe, 'install-unzip': installUnzip, 'install-devmode': installDevMode, 'install-load': installLoad };
 for (const [name, fn] of Object.entries(ill)) both(`assets/illustrations/${name}{}.svg`, fn(THEMES.dark), fn(THEMES.light));
 for (const icon of ICONS) {
   out(`assets/icons/light/${icon[0]}.svg`, iconSvg(icon, { stroke: '#2b3542', accentColor: '#3f6d69' }));

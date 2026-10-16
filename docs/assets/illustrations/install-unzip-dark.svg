@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img">
+<title>Step 1: unzip the download into a folder you keep</title>
+<style>
+.arrow { stroke-dasharray: 4 6; animation: flow 1.2s linear infinite; } @keyframes flow { to { stroke-dashoffset: -20; } }
+.files text { animation: rise .5s cubic-bezier(.2,.8,.2,1) both; } .files text:nth-child(2) { animation-delay: .1s; } .files text:nth-child(3) { animation-delay: .2s; } .files text:nth-child(4) { animation-delay: .3s; } .files text:nth-child(5) { animation-delay: .4s; }
+@keyframes rise { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<defs>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#2a3343" stroke-opacity=".35" stroke-width=".6"/></pattern>
+  <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe8ee" stop-opacity=".22"/><stop offset="1" stop-color="#dfe8ee" stop-opacity="0"/></linearGradient>
+</defs>
+<rect x=".5" y=".5" width="479" height="299" rx="18" fill="#0a0d14" stroke="#2a3343"/>
+<rect x="1" y="1" width="478" height="298" rx="18" fill="url(#grid)"/>
+<g transform="translate(40 92)"><rect width="150" height="118" rx="12" fill="#0e131c" stroke="#2a3343" stroke-width="1.5"/>
+  <path d="M68 0v62" stroke="#2a3343" stroke-width="6" stroke-dasharray="4 4"/><rect x="60" y="62" width="16" height="20" rx="4" fill="#1a2130" stroke="#2a3343"/>
+  <text x="75" y="102" text-anchor="middle" font-size="10.5" fill="#7f8a99" font-family="ui-monospace, Menlo, Consolas, monospace">tabtango-extension</text><text x="75" y="114" text-anchor="middle" font-size="10.5" fill="#7f8a99" font-family="ui-monospace, Menlo, Consolas, monospace">-0.1.0.zip</text></g>
+<path class="arrow" d="M200 151H262" stroke="#86b5b0" stroke-width="2" stroke-linecap="round"/><path d="M256 145l8 6-8 6" fill="none" stroke="#86b5b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(276 66)"><rect width="168" height="168" rx="12" fill="#0e131c" stroke="#2a3343" stroke-width="1.5"/><g transform="translate(14 10) scale(0.9)" fill="none" stroke="#86b5b0" stroke-width="1.6" stroke-linejoin="round"><path d="M2 8a3 3 0 0 1 3-3h7l3 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#1a2130"/></g><text x="46" y="31" font-size="11.5" font-weight="650" fill="#c4cbd4" font-family="ui-monospace, Menlo, Consolas, monospace">tabtango-extension</text>
+  <g class="files"><text x="22" y="62" font-size="11.5" fill="#7f8a99" font-family="ui-monospace, Menlo, Consolas, monospace">manifest.json</text><text x="22" y="82" font-size="11.5" fill="#7f8a99" font-family="ui-monospace, Menlo, Consolas, monospace">background.js</text><text x="22" y="102" font-size="11.5" fill="#7f8a99" font-family="ui-monospace, Menlo, Consolas, monospace">overlay.js</text><text x="22" y="122" font-size="11.5" fill="#7f8a99" font-family="ui-monospace, Menlo, Consolas, monospace">popup.html</text><text x="22" y="142" font-size="11.5" fill="#7f8a99" font-family="ui-monospace, Menlo, Consolas, monospace">icons/</text></g></g>
+</svg>
