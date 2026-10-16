@@ -7,6 +7,8 @@
 //   tabAudio   audio, host to guest: the sound of the shared tab
 //   voice      audio, both ways: the host's microphone out, this guest's microphone in
 //   relay 1-3  audio, host to guest: the other guests' microphones, passed on by the host
+//   camera     video, both ways: the host's camera out, this guest's camera in
+//   cam 1-3    video, host to guest: the other guests' cameras, passed on by the host
 // plus two data channels agreed in advance: "ctl" (reliable, ordered JSON) and "cur"
 // (unordered, no retransmits, binary cursor packets).
 //
@@ -44,10 +46,13 @@ export function sdpSections(sdp) {
   return out;
 }
 
-/** The mid of the two way audio section in an offer: the voice slot. */
-export function voiceMid(offerSdp) {
-  return sdpSections(offerSdp).find((s) => s.kind === 'audio' && s.direction === 'sendrecv')?.mid ?? null;
+/** The mid of the two way section of a kind in an offer: 'audio' is the voice, 'video' the camera. */
+export function twoWayMid(offerSdp, kind) {
+  return sdpSections(offerSdp).find((s) => s.kind === kind && s.direction === 'sendrecv')?.mid ?? null;
 }
+
+export const voiceMid = (offerSdp) => twoWayMid(offerSdp, 'audio');
+export const cameraMid = (offerSdp) => twoWayMid(offerSdp, 'video');
 
 export class PeerLink {
   constructor({ role, iceServers = [], gatherTimeout = 6000, RTCPeerConnection: PC = globalThis.RTCPeerConnection } = {}) {
@@ -67,8 +72,11 @@ export class PeerLink {
         tabAudio: this.pc.addTransceiver('audio', { direction: 'sendonly' }),
         voice: this.pc.addTransceiver('audio', { direction: 'sendrecv' }),
         relays: Array.from({ length: RELAY_SLOTS }, () => this.pc.addTransceiver('audio', { direction: 'sendonly' })),
+        camera: this.pc.addTransceiver('video', { direction: 'sendrecv' }),
+        camRelays: Array.from({ length: RELAY_SLOTS }, () => this.pc.addTransceiver('video', { direction: 'sendonly' })),
       };
       this.relaySlots = Array(RELAY_SLOTS).fill(null);
+      this.camSlots = Array(RELAY_SLOTS).fill(null);
     }
 
     // The channel can open a moment before setRemoteDescription resolves on this side, so
@@ -144,12 +152,11 @@ export class PeerLink {
     this._answer ??= (async () => {
       await this.pc.setRemoteDescription({ type: 'offer', sdp });
       this.remoteSet = true;
-      const mid = voiceMid(sdp);
-      const voice = this.pc.getTransceivers().find((t) => t.mid === mid);
-      if (voice) {
-        voice.direction = 'sendrecv';
-        this.tx = { voice };
-      }
+      const byMid = (mid) => this.pc.getTransceivers().find((t) => t.mid === mid) || null;
+      const voice = byMid(voiceMid(sdp));
+      const camera = byMid(cameraMid(sdp));
+      for (const t of [voice, camera]) if (t) t.direction = 'sendrecv';
+      this.tx = { voice, camera };
       await this.pc.setLocalDescription(await this.pc.createAnswer());
       await this.gather();
       this.watchOpen();
@@ -191,7 +198,11 @@ export class PeerLink {
     this.tx.relays.forEach((t, i) => {
       if (t.mid && this.relaySlots[i] !== null) voices[t.mid] = this.relaySlots[i];
     });
-    return { tab: this.tx.tab.mid, tabAudio: this.tx.tabAudio.mid, voice: this.tx.voice.mid, voices };
+    const cams = {};
+    this.tx.camRelays.forEach((t, i) => {
+      if (t.mid && this.camSlots[i] !== null) cams[t.mid] = this.camSlots[i];
+    });
+    return { tab: this.tx.tab.mid, tabAudio: this.tx.tabAudio.mid, voice: this.tx.voice.mid, voices, cam: this.tx.camera.mid, cams };
   }
 
   /** Host: the shared tab's video and audio tracks, or null to stop sending. */
@@ -213,6 +224,17 @@ export class PeerLink {
     if (this.tx?.voice) await this.tx.voice.sender.replaceTrack(track || null);
   }
 
+  /** Both sides: this side's camera, or null. */
+  async setCamera(track) {
+    if (this.tx?.camera) await this.tx.camera.sender.replaceTrack(track || null);
+  }
+
+  /** Host: puts another guest's camera (from seat slot) on camera relay i, or clears it. */
+  async setCamRelay(i, track, slot) {
+    this.camSlots[i] = track ? slot : null;
+    await this.tx.camRelays[i].sender.replaceTrack(track || null);
+  }
+
   /** Host: puts another guest's voice (from seat slot) on relay i, or clears it. */
   async setRelay(i, track, slot) {
     this.relaySlots[i] = track ? slot : null;
@@ -229,7 +251,7 @@ export class PeerLink {
 
   /** Connection facts: route, round trip and video counters on this end. */
   async stats() {
-    const out = { route: 'unknown', rtt: null, framesDecoded: 0, framesReceived: 0, videoBytesIn: 0, framesSent: 0, videoBytesOut: 0, audioBytesIn: 0, audioBytesOut: 0, frameWidth: 0, frameHeight: 0 };
+    const out = { byMid: {}, route: 'unknown', rtt: null, framesDecoded: 0, framesReceived: 0, videoBytesIn: 0, framesSent: 0, videoBytesOut: 0, audioBytesIn: 0, audioBytesOut: 0, frameWidth: 0, frameHeight: 0 };
     if (this.closed) return out;
     const report = await this.pc.getStats();
     let pairId = null;
@@ -244,6 +266,7 @@ export class PeerLink {
         if (s.currentRoundTripTime != null) out.rtt = Math.round(s.currentRoundTripTime * 1000);
       }
       if (s.type === 'inbound-rtp' && s.kind === 'video') {
+        out.byMid[s.mid] = { framesDecoded: s.framesDecoded || 0, bytes: s.bytesReceived || 0 };
         out.framesDecoded += s.framesDecoded || 0;
         out.framesReceived += s.framesReceived || 0;
         out.videoBytesIn += s.bytesReceived || 0;

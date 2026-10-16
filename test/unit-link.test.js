@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { STUN_SERVERS, buildIceServers, candidateTypes, checkStun, diagnose, parseTurn, probeStun } from '../src/ice.js';
-import { sdpFingerprint, sdpSections, voiceMid } from '../src/link.js';
+import { cameraMid, sdpFingerprint, sdpSections, voiceMid } from '../src/link.js';
 
 const OFFER = [
   'v=0',
@@ -16,8 +16,11 @@ const OFFER = [
   'a=sendrecv',
   'a=candidate:1 1 udp 2122260223 192.168.0.2 5000 typ host',
   'a=candidate:2 1 udp 1686052607 203.0.113.9 5000 typ srflx raddr 0.0.0.0 rport 0',
-  'm=application 9 UDP/DTLS/SCTP webrtc-datachannel',
+  'm=video 9 UDP/TLS/RTP/SAVPF 96',
   'a=mid:6',
+  'a=sendrecv',
+  'm=application 9 UDP/DTLS/SCTP webrtc-datachannel',
+  'a=mid:10',
 ].join('\r\n');
 
 describe('ICE servers', () => {
@@ -92,9 +95,11 @@ describe('SDP helpers', () => {
       { kind: 'video', mid: '0', direction: 'sendonly' },
       { kind: 'audio', mid: '1', direction: 'sendonly' },
       { kind: 'audio', mid: '2', direction: 'sendrecv' },
-      { kind: 'application', mid: '6', direction: 'sendrecv' },
+      { kind: 'video', mid: '6', direction: 'sendrecv' },
+      { kind: 'application', mid: '10', direction: 'sendrecv' },
     ]);
     expect(voiceMid(OFFER)).toBe('2');
+    expect(cameraMid(OFFER)).toBe('6');
     expect(voiceMid('v=0')).toBeNull();
   });
 });

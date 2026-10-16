@@ -100,6 +100,23 @@ export class Stage {
     setTimeout(() => el.remove(), reduced() ? 300 : 800);
   }
 
+  /** "Point at this": a pulsing marker with a short label that stays a few seconds. */
+  flash(slot, x, y, label = '') {
+    const box = this.layer.getBoundingClientRect();
+    const { w, h } = this.size();
+    const at = fromNormalized(x, y, box.width, box.height, w, h);
+    const el = document.createElement('div');
+    el.className = 'flash';
+    el.dataset.slot = String(slot);
+    el.style.cssText = `left:${at.left}px;top:${at.top}px;--c:${colorForSlot(slot)}`;
+    el.innerHTML = '<i></i><i></i><span></span>';
+    el.querySelector('span').textContent = label;
+    if (at.left > box.width - 160) el.classList.add('flip');
+    this.layer.appendChild(el);
+    this.stats.flashes = (this.stats.flashes || 0) + 1;
+    setTimeout(() => el.remove(), 3200);
+  }
+
   clear() {
     for (const s of this.seats.values()) s.el.remove();
     this.seats.clear();
@@ -210,7 +227,13 @@ export class Stage {
       if (!ok()) return;
       const p = this.point(e);
       const still = Math.hypot(e.clientX - d.x, e.clientY - d.y) < 10 && performance.now() - d.at < 500;
-      if (still && p.inside) {
+      if (still && p.inside && this.onPoint) {
+        // Point mode: the click becomes a "point at this" message instead of a ripple.
+        const done = this.onPoint;
+        this.onPoint = null;
+        this.layer.classList.remove('is-pointing');
+        done(p.x, p.y);
+      } else if (still && p.inside) {
         this.throttle.click(p.x, p.y, { laser: this.tool === 'laser' });
         this.ripple(this.mySlot ?? 0, p.x, p.y);
       } else this.throttle.move(p.x, p.y, opts());
@@ -230,6 +253,13 @@ export class Stage {
     L.addEventListener('pointerleave', (e) => {
       if (e.pointerType === 'mouse' && !down) this.throttle.leave();
     });
+  }
+
+  /** The next click on the stage calls fn(x, y). Calling it again cancels. */
+  pointOnce(fn) {
+    this.onPoint = this.onPoint ? null : fn;
+    this.layer.classList.toggle('is-pointing', !!this.onPoint);
+    return !!this.onPoint;
   }
 
   setTool(tool) {

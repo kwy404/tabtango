@@ -9,9 +9,12 @@ import { PeerLink } from '../core/link.js';
 import { DoorKnocker } from '../core/pairing.js';
 import { message, parseMessage } from '../core/room.js';
 import { confirmWords } from '../core/words.js';
+import { addChat, reactChat } from './chat.js';
 
 export class GuestRoom {
-  constructor({ S, stage, sinks, ice, brokers, toast, onEnd }) {
+  constructor({ S, stage, sinks, tiles, ice, brokers, toast, onEnd }) {
+    this.tiles = tiles;
+    this.cam = null;
     this.S = S;
     this.stage = stage;
     this.sinks = sinks;
@@ -107,6 +110,7 @@ export class GuestRoom {
         S.people = m.people.map((p) => ({ ...p, me: p.slot === this.slot, color: colorForSlot(p.slot), route: '' }));
         S.count = m.people.length;
         this.stage.setPeople(m.people);
+        this.refreshTiles();
         break;
       case 'media':
         this.map = m.map;
@@ -120,12 +124,13 @@ export class GuestRoom {
         if (!m.live) this.stage.clear();
         break;
       case 'chat': {
-        const p = S.people.find((x) => x.slot === m.slot);
-        S.chat.push({ id: m.id || randomId(6), slot: m.slot ?? 0, text: m.text, at: m.at || Date.now(), name: p?.name || '', me: false, color: colorForSlot(m.slot ?? 0) });
-        if (S.chat.length > 300) S.chat.splice(0, S.chat.length - 300);
-        if (S.panel !== 'chat') S.unread++;
+        const item = addChat(S, { id: m.id || randomId(6), slot: m.slot ?? 0, text: m.text, at: m.at, reply: m.reply, spot: m.spot }, this.slot);
+        if (item?.spot) this.stage.flash(item.slot, item.spot.x, item.spot.y, `${item.name}: ${item.text}`.slice(0, 80));
         break;
       }
+      case 'react':
+        if (Number.isInteger(m.slot)) reactChat(S, m.id, m.key, m.slot, m.on, this.slot);
+        break;
       case 'follow': {
         const safe = safeFollowUrl(m.url);
         if (!safe) break;
@@ -143,9 +148,25 @@ export class GuestRoom {
     }
   }
 
+  /** Camera tiles: your own, the host's and the other guests' that are on. */
+  refreshTiles() {
+    if (!this.map) return;
+    const on = (slot) => this.S.people.find((p) => p.slot === slot)?.cam;
+    const name = (slot) => this.S.people.find((p) => p.slot === slot)?.name || '';
+    if (this.slot !== null) this.tiles.set(this.slot, { track: this.cam, name: this.S.name, mirror: true });
+    this.tiles.set(0, { track: on(0) ? this.tracks.get(this.map.cam) : null, name: name(0) });
+    const shown = new Set([0, this.slot]);
+    for (const [mid, slot] of Object.entries(this.map.cams || {})) {
+      shown.add(slot);
+      this.tiles.set(slot, { track: on(slot) ? this.tracks.get(mid) : null, name: name(slot) });
+    }
+    for (const p of this.S.people) if (!shown.has(p.slot)) this.tiles.remove(p.slot);
+  }
+
   /** Puts each received track where it belongs, as soon as both the track and the map are known. */
   attach() {
     if (!this.map || !this.S.admitted) return;
+    this.refreshTiles();
     const { tab, tabAudio, voice, voices } = this.map;
     const video = this.tracks.get(tab);
     if (video) this.stage.setStream(new MediaStream([video]), { muted: true });
@@ -156,13 +177,26 @@ export class GuestRoom {
     }
   }
 
-  sendChat(text) {
+  sendChat(text, { reply, spot } = {}) {
     const id = randomId(6);
-    const parsed = parseMessage(message('chat', { text, id }));
+    const parsed = parseMessage(message('chat', { text, id, reply, spot }));
     if (!parsed || !this.link?.open) return false;
-    this.link.send(message('chat', { text: parsed.text, id }));
-    this.S.chat.push({ id, slot: this.slot, text: parsed.text, at: Date.now(), name: this.S.name, me: true, color: colorForSlot(this.slot ?? 1) });
+    this.link.send(message('chat', { text: parsed.text, id, reply: parsed.reply, spot: parsed.spot }));
+    const item = addChat(this.S, { id, slot: this.slot, text: parsed.text, reply: parsed.reply, spot: parsed.spot }, this.slot);
+    if (item?.spot) this.stage.flash(this.slot, item.spot.x, item.spot.y, `${this.S.name}: ${item.text}`.slice(0, 80));
     return true;
+  }
+
+  sendReact(id, key, on) {
+    if (!this.link?.open || !reactChat(this.S, id, key, this.slot, on, this.slot)) return;
+    this.link.send(message('react', { id, key, on }));
+  }
+
+  async setCamera(track) {
+    this.cam = track;
+    await this.link?.setCamera(track);
+    this.link?.send(message('cam', { on: !!track }));
+    this.refreshTiles();
   }
 
   async setMic(track) {
@@ -199,6 +233,8 @@ export class GuestRoom {
     const link = this.link;
     setTimeout(() => link?.close(), 150);
     this.mic?.stop();
+    this.cam?.stop();
+    this.tiles.clear();
     this.sinks.stopAll();
     this.stage.clear();
     this.stage.setStream(null);

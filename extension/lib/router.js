@@ -51,6 +51,10 @@ export function checkAppMessage(m) {
           .slice(0, MAX_SLOT)
           .map((p) => ({ slot: p.slot, name: text(p.name, 24) || 'Guest', color: COLOR.test(p.color) ? p.color : '#9fb8c8' })),
       };
+    case 'flash':
+      // "Point at this": a marker with a short label at a spot on the shared tab.
+      if (!(Number.isInteger(m.slot) && m.slot >= 0 && m.slot <= MAX_SLOT) || !unit(m.x) || !unit(m.y)) return null;
+      return { type: 'flash', slot: m.slot, x: m.x, y: m.y, text: text(m.text, 80), fw: size(m.fw), fh: size(m.fh) };
     case 'handle':
       return typeof m.handle === 'string' && /^[A-Za-z0-9_-]{8,64}$/.test(m.handle) ? { type: 'handle', handle: m.handle } : null;
     default:
@@ -159,7 +163,7 @@ export function createRouter(deps) {
         await toStage(m);
         return null;
       }
-      await toStage(m); // cursor, people, clear
+      await toStage(m); // cursor, people, flash, clear
       return null;
     },
 

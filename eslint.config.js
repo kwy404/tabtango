@@ -17,6 +17,10 @@ export default [
     },
   },
   {
+    files: ['docs/app/js/denoise-worklet.js'],
+    languageOptions: { globals: { AudioWorkletProcessor: 'readonly', registerProcessor: 'readonly', sampleRate: 'readonly' } },
+  },
+  {
     files: ['extension/**/*.js'],
     languageOptions: { globals: { ...globals.webextensions } },
   },

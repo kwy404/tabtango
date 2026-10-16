@@ -9,8 +9,11 @@ import { ExtensionClient } from './ext.js';
 import { GuestRoom } from './guest.js';
 import { HostRoom } from './host.js';
 import { LANGS, pickLanguage, translate } from './i18n.js';
-import { AudioSinks, canShareTab, getMic } from './media.js';
+import { hasReacted } from './chat.js';
+import { AudioSinks, canShareTab } from './media.js';
 import { Stage } from './stage.js';
+import { Tiles } from './tiles.js';
+import { NOISE_MODES, VoiceChain } from './voice.js';
 
 const V = window.V;
 const KEY = 'tabtango:settings';
@@ -26,7 +29,7 @@ function loadSettings() {
 const saved = loadSettings();
 function saveSettings() {
   try {
-    localStorage.setItem(KEY, JSON.stringify({ lang: S.lang, name: S.name, turn: S.settings.turn, brokers: S.settings.brokers, dropQuery: S.dropQuery }));
+    localStorage.setItem(KEY, JSON.stringify({ lang: S.lang, name: S.name, turn: S.settings.turn, brokers: S.settings.brokers, dropQuery: S.dropQuery, noiseMode: S.noise.mode, sensitivity: S.noise.sensitivity }));
   } catch {}
 }
 
@@ -58,6 +61,11 @@ const S = V.store('tt', {
   stage: { live: false, audio: false, w: 0, h: 0, error: '', surface: '' },
   tool: 'pointer',
   mic: { on: false, error: '' },
+  cam: { on: false, error: '' },
+  noise: { mode: NOISE_MODES.includes(saved.noiseMode) ? saved.noiseMode : 'strong', sensitivity: Number.isFinite(saved.sensitivity) ? saved.sensitivity : 50, active: '', testing: false, level: 0, gate: false },
+  replyTo: null,
+  pointing: false,
+  picker: '',
   net: { rtt: null },
   ext: { present: false, stage: false, title: '', url: '', lost: false, matches: null },
   pages: [],
@@ -93,6 +101,10 @@ function toast(key, vars) {
 
 const stage = new Stage($('#stage'));
 const sinks = new AudioSinks($('#audio-sinks'));
+const tiles = new Tiles($('#tiles'));
+const voice = new VoiceChain(() => ({ noiseMode: S.noise.mode, sensitivity: S.noise.sensitivity / 100 }));
+voice.onLevel = (lv) => (S.noise.gate = !!lv?.open);
+let micPipe = null;
 let host = null;
 let guest = null;
 
@@ -137,6 +149,13 @@ function resetRoom() {
   S.panel = 'people';
   S.stage = { live: false, audio: false, w: 0, h: 0, error: '', surface: '' };
   S.mic = { on: false, error: '' };
+  S.cam = { on: false, error: '' };
+  S.noise.active = '';
+  S.replyTo = null;
+  S.pointing = false;
+  S.picker = '';
+  if (micPipe) voice.close(micPipe);
+  micPipe = null;
   S.admitted = false;
   S.mySlot = null;
   S.join.confirm = [];
@@ -164,7 +183,7 @@ const act = {
     saveSettings();
     S.role = 'host';
     S.screen = 'room';
-    host = new HostRoom({ S, stage, sinks, ext, ice: ice(), brokers: brokers(), toast, appUrl: appUrl() });
+    host = new HostRoom({ S, stage, sinks, tiles, ext, ice: ice(), brokers: brokers(), toast, appUrl: appUrl() });
     host.openDoor();
   },
 
@@ -182,7 +201,7 @@ const act = {
     S.join.words = [...r.words];
     S.role = 'guest';
     S.screen = 'joining';
-    guest = new GuestRoom({ S, stage, sinks, ice: ice(), brokers: brokers(), toast, onEnd: (key) => endRoom(key) });
+    guest = new GuestRoom({ S, stage, sinks, tiles, ice: ice(), brokers: brokers(), toast, onEnd: (key) => endRoom(key) });
     guest.join(r.words);
   },
 
@@ -293,25 +312,129 @@ const act = {
     const room = host || guest;
     if (!room) return;
     if (S.mic.on) {
-      room.mic?.stop();
       await room.setMic(null);
+      voice.close(micPipe);
+      micPipe = null;
       S.mic.on = false;
+      S.noise.active = '';
       return;
     }
     try {
-      const track = await getMic();
-      await room.setMic(track);
+      micPipe = await voice.open();
+      await room.setMic(micPipe.track);
       S.mic.on = true;
       S.mic.error = '';
+      S.noise.active = micPipe.mode;
     } catch (err) {
       S.mic.error = err?.name || 'error';
+      toast('room.micError', { error: err?.name || err?.message || '' });
+    }
+  },
+  async toggleCamera() {
+    const room = host || guest;
+    if (!room) return;
+    if (S.cam.on) {
+      const track = room.cam;
+      await room.setCamera(null);
+      track?.stop();
+      S.cam.on = false;
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 640 }, height: { ideal: 360 }, frameRate: { ideal: 24 } }, audio: false });
+      await room.setCamera(stream.getVideoTracks()[0]);
+      S.cam.on = true;
+      S.cam.error = '';
+    } catch (err) {
+      S.cam.error = err?.name || 'error';
+      toast('room.camError', { error: err?.name || err?.message || '' });
+    }
+  },
+  replyTo(id) {
+    const msg = S.chat.find((x) => x.id === id);
+    if (!msg) return;
+    S.replyTo = { id, name: msg.name, text: msg.text.slice(0, 80) };
+    S.picker = '';
+    $('#chat-input')?.focus();
+  },
+  cancelReply() {
+    S.replyTo = null;
+  },
+  togglePicker(id) {
+    S.picker = S.picker === id ? '' : id;
+  },
+  react(id, key) {
+    const room = host || guest;
+    if (!room) return;
+    const mine = S.mySlot ?? (host ? 0 : null);
+    room.sendReact(id, key, !hasReacted(S, id, key, mine));
+    S.picker = '';
+  },
+  /** "Point at this": the next click on the stage sends a message with that spot. */
+  pointAt() {
+    const room = host || guest;
+    if (!room || !S.stage.live) return;
+    S.pointing = stage.pointOnce((x, y) => {
+      S.pointing = false;
+      const text = S.draft.trim() || t('chat.pointDefault');
+      if (room.sendChat(text, { spot: { x, y }, reply: S.replyTo?.id })) {
+        S.draft = '';
+        S.replyTo = null;
+      }
+    });
+  },
+  showSpot(id) {
+    const msg = S.chat.find((x) => x.id === id);
+    if (msg?.spot) stage.flash(msg.slot, msg.spot.x, msg.spot.y, `${msg.name}: ${msg.text}`.slice(0, 80));
+  },
+  setNoiseMode(mode) {
+    if (!NOISE_MODES.includes(mode)) return;
+    S.noise.mode = mode;
+    saveSettings();
+    act.restartVoice();
+  },
+  setSensitivity(v) {
+    S.noise.sensitivity = Math.max(0, Math.min(100, Number(v) || 0));
+    voice.setSensitivity(S.noise.sensitivity / 100);
+    saveSettings();
+  },
+  /** A new noise mode applies at once: the microphone reopens with it. */
+  async restartVoice() {
+    if (S.noise.testing) {
+      act.toggleMicTest();
+      await act.toggleMicTest();
+    }
+    const room = host || guest;
+    if (!S.mic.on || !room) return;
+    const old = micPipe;
+    micPipe = await voice.open();
+    await room.setMic(micPipe.track);
+    voice.close(old);
+    S.noise.active = micPipe.mode;
+  },
+  async toggleMicTest() {
+    if (S.noise.testing) {
+      voice.stopTest();
+      S.noise.testing = false;
+      S.noise.level = 0;
+      return;
+    }
+    try {
+      S.noise.testing = true;
+      const pipe = await voice.startTest((level) => (S.noise.level = Math.round(level * 100)));
+      S.noise.active = S.mic.on ? S.noise.active : pipe.mode;
+    } catch (err) {
+      S.noise.testing = false;
       toast('room.micError', { error: err?.name || err?.message || '' });
     }
   },
   sendChat() {
     const text = S.draft;
     if (!text.trim()) return;
-    if ((host || guest)?.sendChat(text)) S.draft = '';
+    if ((host || guest)?.sendChat(text, { reply: S.replyTo?.id })) {
+      S.draft = '';
+      S.replyTo = null;
+    }
     requestAnimationFrame(() => {
       const list = $('#chat-list');
       if (list) list.scrollTop = list.scrollHeight;
@@ -339,6 +462,7 @@ const act = {
   },
   closeSettings() {
     S.settingsOpen = false;
+    if (S.noise.testing) act.toggleMicTest();
   },
   setLang(l) {
     if (LANGS.includes(l)) S.lang = l;
@@ -441,4 +565,4 @@ V.start();
 document.documentElement.classList.add('is-ready');
 
 // For the browser test and for debugging from the console.
-window.tabtango = { S, stage, host: () => host, guest: () => guest, ext, act };
+window.tabtango = { S, stage, tiles, voice, host: () => host, guest: () => guest, mic: () => micPipe, ext, act };

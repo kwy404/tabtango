@@ -37,6 +37,11 @@ describe('message checks', () => {
     });
   });
 
+  it('accepts a point at this flash, any seat, and trims its label', () => {
+    expect(checkAppMessage({ type: 'flash', slot: 0, x: 0.2, y: 0.3, text: ' look\u0000 here ', fw: 1280, fh: 720 })).toEqual({ type: 'flash', slot: 0, x: 0.2, y: 0.3, text: 'look  here', fw: 1280, fh: 720 });
+    expect(checkAppMessage({ type: 'flash', slot: 1, x: 3, y: 0.3 })).toBeNull();
+  });
+
   it('rejects the host seat, out of range values and unknown types', () => {
     expect(checkAppMessage(cursor({ slot: 0 }))).toBeNull();
     expect(checkAppMessage(cursor({ x: 1.5 }))).toBeNull();
@@ -75,9 +80,11 @@ describe('router', () => {
     expect(toApp).toContainEqual({ type: 'stage', on: true, url: 'https://example.com/', title: 'Example' });
     await router.fromApp(cursor());
     await router.fromApp({ type: 'people', people: [{ slot: 1, name: 'Bia', color: '#7fb2a8' }] });
+    await router.fromApp({ type: 'flash', slot: 1, x: 0.5, y: 0.5, text: 'here' });
     expect(toTab.map((x) => [x.tabId, x.msg.type])).toEqual([
       [7, 'cursor'],
       [7, 'people'],
+      [7, 'flash'],
     ]);
   });
 

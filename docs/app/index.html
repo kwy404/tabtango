@@ -57,6 +57,19 @@
       <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
       <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12 20 4l-4 16-4-6.5z"/><path d="M12 13.5 20 4"/></symbol>
       <symbol id="i-open" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="6.5" width="13" height="11" rx="2.5"/><path d="m16 10.5 5-3v9l-5-3"/></symbol>
+      <symbol id="i-camera-off" viewBox="0 0 24 24"><path d="M10 6.5h3.5A2.5 2.5 0 0 1 16 9v3.5M16 15.5A2.5 2.5 0 0 1 13.5 17.5h-8A2.5 2.5 0 0 1 3 15v-6a2.5 2.5 0 0 1 2-2.45M16 10.5l5-3v9M3 3l18 18"/></symbol>
+      <symbol id="i-screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+      <symbol id="i-reply" viewBox="0 0 24 24"><path d="M10 7 5 12l5 5"/><path d="M5 12h9a5 5 0 0 1 5 5v1"/></symbol>
+      <symbol id="i-react" viewBox="0 0 24 24"><circle cx="11" cy="12" r="7.5"/><path d="M8 14c1.6 1.8 4.4 1.8 6 0M8.6 9.8h.01M13.4 9.8h.01M19 3v4M17 5h4"/></symbol>
+      <symbol id="i-point" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+      <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/></symbol>
+      <symbol id="r-heart" viewBox="0 0 24 24"><path d="M12 19.5s-7-4.3-7-9.6A3.9 3.9 0 0 1 12 7.6a3.9 3.9 0 0 1 7 2.3c0 5.3-7 9.6-7 9.6z"/></symbol>
+      <symbol id="r-laugh" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 13.5h8a4 4 0 0 1-8 0zM8.5 9.5l1.5 1M15.5 9.5l-1.5 1"/></symbol>
+      <symbol id="r-clap" viewBox="0 0 24 24"><path d="M8.5 13.5 6 11a1.4 1.4 0 0 1 2-2l4 4M10 9 7.5 6.5a1.4 1.4 0 0 1 2-2l5.5 5.5c2 2 2 5 0 7l-1 1c-2 2-5 2-7 0L5 16"/><path d="M17 3.5l.8-1.5M19.5 6l1.5-.8M18.8 4.2l1.2-1.2"/></symbol>
+      <symbol id="r-wow" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="15" r="2"/><path d="M9 9.5h.01M15 9.5h.01M8 7l2 .5M16 7l-2 .5"/></symbol>
+      <symbol id="r-up" viewBox="0 0 24 24"><path d="M12 19V5M6.5 10.5 12 5l5.5 5.5"/></symbol>
+      <symbol id="r-rose" viewBox="0 0 24 24"><path d="M12 13c-3 0-4.5-2-4.5-4.5C7.5 6 9.5 4 12 4s4.5 2 4.5 4.5S15 13 12 13z"/><path d="M10 6.5c1 1.5 3 1.5 4 0M12 13v8M12 17c-2-2.5-4-2.5-5-1.5M12 18.5c1.5-1.5 3.5-1.5 4.5-.5"/></symbol>
       <symbol id="i-door" viewBox="0 0 24 24"><path d="M6 20V5.5A1.5 1.5 0 0 1 7.5 4h9A1.5 1.5 0 0 1 18 5.5V20M4 20h16"/><circle cx="14.5" cy="12.5" r=".9"/></symbol>
     </defs>
   </svg>
@@ -171,6 +184,7 @@
       <div class="stage-col">
         <div class="stage-bar" v-show="$store.tt.role === 'host'">
           <button id="share" class="btn btn-primary btn-sm" type="button" @click="act.share('pick')" v-show="!$store.tt.stage.live"><svg class="ic"><use href="#i-share"/></svg> { t('stage.share') }</button>
+          <button id="share-screen" class="btn btn-ghost btn-sm" type="button" @click="act.share('screen')" v-show="!$store.tt.stage.live"><svg class="ic"><use href="#i-screen"/></svg> { t('stage.shareScreen') }</button>
           <button class="btn btn-outline btn-sm" type="button" @click="act.share('pick')" v-show="$store.tt.stage.live"><svg class="ic"><use href="#i-tab"/></svg> { t('stage.change') }</button>
           <button class="btn btn-ghost btn-sm" type="button" @click="act.stopShare()" v-show="$store.tt.stage.live"><svg class="ic"><use href="#i-stop"/></svg> { t('stage.stop') }</button>
           <span class="badge badge-dot" :class="$store.tt.stage.audio ? 'badge-success' : 'badge-warning'" v-show="$store.tt.stage.live" :title="$store.tt.stage.audio ? '' : t('stage.noAudio')">{ $store.tt.stage.audio ? t('stage.audio') : t('stage.noAudio').split('.')[0] }</span>
@@ -195,6 +209,8 @@
           </div>
         </div>
 
+        <div id="tiles" class="tiles" hidden v-ignore></div>
+
         <div class="stage-tools">
           <div class="segmented" role="radiogroup" :aria-label="t('stage.layer')">
             <label class="segmented-item" :title="t('stage.pointer')"><input type="radio" name="tool" value="pointer" :checked="$store.tt.tool === 'pointer'" @change="act.setTool('pointer')"><svg class="ic"><use href="#i-pointer"/></svg><span class="label-text">{ t('stage.pointer') }</span></label>
@@ -205,6 +221,10 @@
           <button id="mic" class="btn btn-sm" :class="$store.tt.mic.on ? 'btn-primary' : 'btn-outline'" type="button" @click="act.toggleMic()" :aria-pressed="$store.tt.mic.on ? 'true' : 'false'">
             <svg class="ic"><use :href="$store.tt.mic.on ? '#i-mic' : '#i-mic-off'"/></svg> { $store.tt.mic.on ? t('room.micOn') : t('room.micOff') }
           </button>
+          <button id="cam" class="btn btn-sm" :class="$store.tt.cam.on ? 'btn-primary' : 'btn-outline'" type="button" @click="act.toggleCamera()" :aria-pressed="$store.tt.cam.on ? 'true' : 'false'">
+            <svg class="ic"><use :href="$store.tt.cam.on ? '#i-camera' : '#i-camera-off'"/></svg> { $store.tt.cam.on ? t('room.camOn') : t('room.camOff') }
+          </button>
+          <span class="noise-chip" v-show="$store.tt.mic.on" :data-mode="$store.tt.noise.active" :title="t('settings.noise')"><svg class="ic"><use href="#i-wave"/></svg> { t('settings.noise.' + ($store.tt.noise.active || 'off')) }<i :class="{ on: $store.tt.noise.gate }"></i></span>
           <button class="btn btn-ghost btn-sm btn-square" type="button" @click="act.fullscreen()" :aria-label="t('stage.full')" :title="t('stage.full')"><svg class="ic"><use href="#i-full"/></svg></button>
         </div>
         <p class="hint" v-show="$store.tt.role === 'host' && $store.tt.stage.live">{ t('stage.hostPointer') }</p>
@@ -253,12 +273,31 @@
         <div class="panel chat-panel" role="tabpanel" v-show="$store.tt.panel === 'chat'">
           <ol class="chat-list" id="chat-list" aria-live="polite">
             <li class="muted small chat-empty" v-show="!$store.tt.chat.length">{ t('chat.empty') }</li>
-            <li v-for="m in $store.tt.chat" :key="m.id" class="msg" :class="{ me: m.me }" :style="{ '--c': m.color }">
+            <li v-for="m in $store.tt.chat" :key="m.id" class="msg" :class="{ me: m.me, spot: m.spot }" :style="{ '--c': m.color }" :data-id="m.id">
+              <button class="msg-reply" type="button" v-show="m.reply" @click="act.showSpot(m.reply)"><svg class="ic"><use href="#i-reply"/></svg><b>{ m.replyName }</b> { m.replyText }</button>
               <span class="msg-head"><b>{ m.name }</b> <time>{ fmtTime(m.at) }</time></span>
               <span class="msg-text">{ m.text }</span>
+              <button class="msg-spot" type="button" v-show="m.spot" @click="act.showSpot(m.id)"><svg class="ic"><use href="#i-point"/></svg> { t('chat.showSpot') }</button>
+              <span class="msg-reactions" v-show="m.list.length">
+                <button v-for="r in m.list" :key="r.key" type="button" class="reaction" :class="{ mine: r.mine }" :data-key="r.key" @click="act.react(m.id, r.key)" :aria-label="t('chat.reaction.' + r.key) + ', ' + r.count"><svg class="ic"><use :href="'#r-' + r.key"/></svg>{ r.count }</button>
+              </span>
+              <span class="msg-actions">
+                <button type="button" class="msg-act" @click="act.replyTo(m.id)" :aria-label="t('chat.reply')" :title="t('chat.reply')"><svg class="ic"><use href="#i-reply"/></svg></button>
+                <button type="button" class="msg-act react-btn" @click="act.togglePicker(m.id)" :aria-label="t('chat.react')" :title="t('chat.react')" :aria-expanded="$store.tt.picker === m.id ? 'true' : 'false'"><svg class="ic"><use href="#i-react"/></svg></button>
+              </span>
+              <span class="picker" role="menu" v-show="$store.tt.picker === m.id">
+                <button v-for="k in ['heart', 'laugh', 'clap', 'wow', 'up', 'rose']" :key="k" type="button" role="menuitem" class="pick" :data-key="k" @click="act.react(m.id, k)" :aria-label="t('chat.reaction.' + k)" :title="t('chat.reaction.' + k)"><svg class="ic"><use :href="'#r-' + k"/></svg></button>
+              </span>
             </li>
           </ol>
+          <div class="reply-bar" v-show="$store.tt.replyTo">
+            <svg class="ic"><use href="#i-reply"/></svg>
+            <span class="grow">{ t('chat.replying', { name: $store.tt.replyTo ? $store.tt.replyTo.name : '' }) }<small class="muted">{ $store.tt.replyTo ? $store.tt.replyTo.text : '' }</small></span>
+            <button class="btn btn-ghost btn-xs" type="button" @click="act.cancelReply()">{ t('chat.cancel') }</button>
+          </div>
+          <p class="point-hint" v-show="$store.tt.pointing" role="status">{ t('chat.pointHint') }</p>
           <form class="chat-form" @submit.prevent="act.sendChat()">
+            <button id="point" class="btn btn-ghost btn-square" type="button" @click="act.pointAt()" :disabled="!$store.tt.stage.live" :aria-pressed="$store.tt.pointing ? 'true' : 'false'" :aria-label="t('chat.point')" :title="t('chat.point')"><svg class="ic"><use href="#i-point"/></svg></button>
             <textarea id="chat-input" class="textarea" rows="1" maxlength="500" v-model="$store.tt.draft" :placeholder="t('chat.placeholder')" :aria-label="t('chat.placeholder')" @keydown="act.chatKey($event)"></textarea>
             <button class="btn btn-primary btn-square" type="submit" :aria-label="t('chat.send')"><svg class="ic"><use href="#i-send"/></svg></button>
           </form>
@@ -361,6 +400,25 @@
           <button class="segmented-item" type="button" v-theme-toggle:light>{ t('settings.light') }</button>
         </div>
       </div>
+
+      <section class="set-block" id="noise-settings">
+        <h3>{ t('settings.noise') }</h3>
+        <p class="muted small">{ t('settings.noiseHint') }</p>
+        <div class="segmented segmented-sm" role="radiogroup" :aria-label="t('settings.noise')">
+          <label class="segmented-item"><input type="radio" name="noise" value="off" :checked="$store.tt.noise.mode === 'off'" @change="act.setNoiseMode('off')"> { t('settings.noise.off') }</label>
+          <label class="segmented-item"><input type="radio" name="noise" value="standard" :checked="$store.tt.noise.mode === 'standard'" @change="act.setNoiseMode('standard')"> { t('settings.noise.standard') }</label>
+          <label class="segmented-item"><input type="radio" name="noise" value="strong" :checked="$store.tt.noise.mode === 'strong'" @change="act.setNoiseMode('strong')"> { t('settings.noise.strong') }</label>
+        </div>
+        <label class="label small" v-show="$store.tt.noise.mode === 'strong'">{ t('settings.sensitivity') }
+          <input type="range" class="range range-sm" min="0" max="100" step="5" .value="$store.tt.noise.sensitivity" @input="act.setSensitivity($event.target.value)">
+        </label>
+        <div class="row">
+          <button id="mic-test" class="btn btn-outline btn-sm" type="button" @click="act.toggleMicTest()" :aria-pressed="$store.tt.noise.testing ? 'true' : 'false'">{ $store.tt.noise.testing ? t('settings.micTestStop') : t('settings.micTest') }</button>
+          <span class="meter-bar" aria-hidden="true"><i :style="{ width: $store.tt.noise.level + '%' }"></i></span>
+          <small class="muted" v-show="$store.tt.noise.testing" data-noise-active>{ t('settings.noise.' + ($store.tt.noise.active || 'off')) }</small>
+        </div>
+        <p class="muted small">{ t('settings.micTestHint') }</p>
+      </section>
 
       <section class="set-block">
         <h3>{ t('settings.stun') }</h3>

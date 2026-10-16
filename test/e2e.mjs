@@ -248,6 +248,35 @@ try {
   await waitIn(guest, () => [...document.querySelectorAll('.msg-text')].some((m) => m.textContent === 'welcome Bia'));
   log('chat goes both ways');
 
+  // Replies and reactions.
+  const biaMsg = await evalIn(host, () => window.tabtango.S.chat.find((m) => m.text === 'hi { act.leave() }').id);
+  await host.page.click(`.msg[data-id="${biaMsg}"] .msg-act:first-child`);
+  await host.page.fill('#chat-input', 'replying to you');
+  await host.page.press('#chat-input', 'Enter');
+  await waitIn(guest, (id) => window.tabtango.S.chat.some((m) => m.text === 'replying to you' && m.reply === id && m.replyName === 'Bia'), biaMsg);
+  const anaMsg = await evalIn(guest, () => window.tabtango.S.chat.find((m) => m.text === 'replying to you').id);
+  await guest.page.click(`.msg[data-id="${anaMsg}"] .react-btn`);
+  await guest.page.click(`.msg[data-id="${anaMsg}"] .pick[data-key="heart"]`);
+  await waitIn(host, (id) => document.querySelector(`.msg[data-id="${id}"] .reaction[data-key="heart"]`)?.textContent.trim() === '1', anaMsg);
+  log('a reply keeps its target and a reaction reaches the other side');
+
+  // Point at this: the guest marks a spot and every stage flashes it.
+  await guest.page.fill('#chat-input', 'this button');
+  await guest.page.click('#point');
+  const spot = await stagePoint(guest, 0.62, 0.48);
+  await guest.page.mouse.click(spot.x, spot.y);
+  await waitIn(host, () => window.tabtango.S.chat.some((m) => m.text === 'this button' && m.spot && Math.abs(m.spot.x - 0.62) < 0.01));
+  await waitIn(host, () => document.querySelectorAll('#stage .flash[data-slot="1"]').length > 0, null, 5000);
+  ok(await evalIn(guest, () => document.querySelectorAll('#stage .flash').length > 0), 'the guest sees the flash too');
+  log('point at this: the spot flashes on the host stage with the message');
+
+  // Cameras: the fake camera shows up as a tile on the other side.
+  await guest.page.click('#cam');
+  await waitIn(host, () => window.tabtango.tiles.state().some((x) => x.slot === 1 && x.width > 0 && x.name === 'Bia'), null, 20000);
+  await host.page.click('#cam');
+  await waitIn(guest, () => window.tabtango.tiles.state().some((x) => x.slot === 0 && x.width > 0 && x.name === 'Ana'), null, 20000);
+  log('camera tiles: each side sees the other camera');
+
   // Voice: the guest's fake microphone reaches the host.
   await guest.page.click('#mic');
   await waitIn(guest, () => window.tabtango.S.mic.on);
@@ -262,7 +291,18 @@ try {
   }
   ok(a1 > 0 && a2 > a1, `guest voice reaches the host (${a1} then ${a2} bytes)`);
   await waitIn(host, () => window.tabtango.S.people.some((p) => p.slot === 1 && !p.muted));
-  log('voice: the guest talks and the host hears it');
+  const chain = await evalIn(guest, () => ({ mode: window.tabtango.mic().mode, worklet: !!window.tabtango.mic().chain, active: window.tabtango.S.noise.active }));
+  ok(chain.mode === 'strong' && chain.worklet && chain.active === 'strong', `strong noise suppression is on by default (${JSON.stringify(chain)})`);
+  await waitIn(guest, () => !!window.tabtango.mic().level, null, 10000);
+  log('voice: the guest talks through the Strong noise suppression worklet and the host hears it');
+
+  // The mic test in settings runs the same chain.
+  await host.page.click('button[aria-label="Settings"]');
+  await host.page.click('#mic-test');
+  await waitIn(host, () => window.tabtango.S.noise.testing && window.tabtango.voice.test?.pipe.chain && window.tabtango.voice.test.pipe.level, null, 15000);
+  await host.page.click('#mic-test');
+  await host.page.click('#settings-dialog .modal-close');
+  log('mic test: the host hears the processed microphone with a live meter');
 
   // Follow me.
   await host.page.click('.tab-btn:nth-child(3)');

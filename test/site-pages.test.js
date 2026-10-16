@@ -38,7 +38,7 @@ describe('languages', () => {
     const sources = [read('docs/app/index.html'), ...readdirSync('docs/app/js').map((f) => read(join('docs/app/js', f)))].join('\n');
     const used = new Set([...sources.matchAll(/\bt\('([a-z]+\.[A-Za-z.-]+)'/g)].map((m) => m[1]));
     for (const m of sources.matchAll(/'((?:room|join|stage|reason|toast|pages|settings|invite)\.[A-Za-z-]+)'/g)) used.add(m[1]);
-    used.delete('reason.');
+    for (const k of [...used]) if (k.endsWith('.')) used.delete(k); // keys built at run time
     for (const key of used) expect(STRINGS.en[key], key).toBeTypeOf('string');
   });
 

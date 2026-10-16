@@ -3,7 +3,7 @@
 // two libraries from the CDN. Pages are fetched from the network first, so an update shows up on
 // the next load; the cache is the fallback. Rooms themselves always need the network.
 
-const CACHE = 'tabtango-app-v1';
+const CACHE = 'tabtango-app-v2';
 const SHELL = [
   './',
   'index.html',
@@ -20,7 +20,13 @@ const SHELL = [
   'js/guest.js',
   'js/ext.js',
   'js/scan.js',
+  'js/chat.js',
+  'js/tiles.js',
+  'js/voice.js',
+  'js/denoise-worklet.js',
   'core/bytes.js',
+  'core/call.js',
+  'core/dsp.js',
   'core/cursor.js',
   'core/emitter.js',
   'core/follow.js',

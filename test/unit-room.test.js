@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BEFORE_ADMIT, CHAT_MAX, FROM_GUEST, GUEST_SEATS, MAX_PEOPLE, Roster, cleanChat, cleanName, message, parseMessage } from '../src/room.js';
+import { BEFORE_ADMIT, CHAT_MAX, FROM_GUEST, GUEST_SEATS, MAX_PEOPLE, REACTIONS, Roster, applyReaction, cleanChat, cleanName, message, parseMessage } from '../src/room.js';
 import { safeFollowUrl, samePage } from '../src/follow.js';
 
 describe('roster', () => {
@@ -30,8 +30,8 @@ describe('roster', () => {
     expect(r.admitted()).toHaveLength(0);
     r.admit('a');
     expect(r.publicList()).toEqual([
-      { slot: 0, name: 'Ana', host: true, muted: true },
-      { slot: 1, name: 'Bia', host: false, muted: true },
+      { slot: 0, name: 'Ana', host: true, muted: true, cam: false },
+      { slot: 1, name: 'Bia', host: false, muted: true, cam: false },
     ]);
     expect(r.remove('h')).toBeNull();
     expect(r.admit('h')).toBe(false);
@@ -66,13 +66,13 @@ describe('control messages', () => {
   });
 
   it('checks the media map mids and seats', () => {
-    const m = parseMessage(message('media', { map: { tab: '0', tabAudio: '1', voice: '2', voices: { 3: 2, 'bad mid!': 1, 4: 99 } } }));
-    expect(m.map).toEqual({ tab: '0', tabAudio: '1', voice: '2', voices: { 3: 2 } });
+    const m = parseMessage(message('media', { map: { tab: '0', tabAudio: '1', voice: '2', voices: { 3: 2, 'bad mid!': 1, 4: 99 }, cam: '6', cams: { 7: 3, 8: -1 } } }));
+    expect(m.map).toEqual({ tab: '0', tabAudio: '1', voice: '2', voices: { 3: 2 }, cam: '6', cams: { 7: 3 } });
   });
 
   it('checks the people list', () => {
     const m = parseMessage(message('people', { people: [{ slot: 0, name: 'Ana', host: true }, { slot: 7, name: 'x' }, null] }));
-    expect(m.people).toEqual([{ slot: 0, name: 'Ana', host: true, muted: false }]);
+    expect(m.people).toEqual([{ slot: 0, name: 'Ana', host: true, muted: false, cam: false }]);
   });
 
   it('limits what guests may send', () => {
@@ -80,6 +80,40 @@ describe('control messages', () => {
     expect(FROM_GUEST.has('people')).toBe(false);
     expect(FROM_GUEST.has('follow')).toBe(false);
     expect(BEFORE_ADMIT.has('chat')).toBe(false);
+  });
+});
+
+describe('chat replies, reactions and points', () => {
+  it('keeps a reply target and a spot on the shared tab', () => {
+    expect(parseMessage(message('chat', { text: 'look', id: 'm2', reply: 'm1', spot: { x: 0.25, y: 0.75 } }))).toEqual({ t: 'chat', text: 'look', id: 'm2', reply: 'm1', spot: { x: 0.25, y: 0.75 } });
+    const bad = parseMessage(message('chat', { text: 'x', reply: 'not ok!', spot: { x: 2, y: 0.5 } }));
+    expect(bad.reply).toBeUndefined();
+    expect(bad.spot).toBeUndefined();
+  });
+
+  it('checks reactions and flashes', () => {
+    expect(parseMessage(message('react', { id: 'm1', key: 'heart', on: true }))).toEqual({ t: 'react', id: 'm1', key: 'heart', on: true });
+    expect(parseMessage(message('react', { id: 'm1', key: 'skull', on: true }))).toBeNull();
+    expect(parseMessage(message('flash', { x: 0.5, y: 0.5, slot: 2, text: 'here' }))).toEqual({ t: 'flash', x: 0.5, y: 0.5, slot: 2, text: 'here' });
+    expect(parseMessage(message('flash', { x: -1, y: 0.5 }))).toBeNull();
+  });
+
+  it('adds and removes one reaction per person', () => {
+    let r = applyReaction({}, 'heart', 1, true);
+    r = applyReaction(r, 'heart', 2, true);
+    r = applyReaction(r, 'heart', 1, true);
+    expect(r).toEqual({ heart: [1, 2] });
+    r = applyReaction(r, 'heart', 1, false);
+    r = applyReaction(r, 'heart', 2, false);
+    expect(r).toEqual({});
+    expect(applyReaction({ up: [0] }, 'nope', 1, true)).toEqual({ up: [0] });
+    expect(REACTIONS).toHaveLength(6);
+  });
+
+  it('lets guests react and turn their camera on', () => {
+    expect(FROM_GUEST.has('react')).toBe(true);
+    expect(FROM_GUEST.has('cam')).toBe(true);
+    expect(FROM_GUEST.has('flash')).toBe(false);
   });
 });
 

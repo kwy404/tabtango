@@ -10,12 +10,15 @@ import { RoomDoor } from '../core/pairing.js';
 import { encodeQR, qrSvg } from '../core/qr.js';
 import { BEFORE_ADMIT, FROM_GUEST, Roster, message, parseMessage } from '../core/room.js';
 import { confirmWords, wordsLink } from '../core/words.js';
+import { addChat, reactChat } from './chat.js';
 import { captureTab } from './media.js';
 
 const HOST_ID = 'host';
 
 export class HostRoom {
-  constructor({ S, stage, sinks, ext, ice, brokers, toast, appUrl }) {
+  constructor({ S, stage, sinks, tiles, ext, ice, brokers, toast, appUrl }) {
+    this.tiles = tiles;
+    this.cam = null;
     this.S = S;
     this.stage = stage;
     this.sinks = sinks;
@@ -116,6 +119,12 @@ export class HostRoom {
           this.sinks.play(`voice-${entry.id}`, track);
           this.updateRelays();
         }
+      } else if (mid && mid === link.tx.camera.mid) {
+        entry.camTrack = track;
+        if (entry.admitted) {
+          this.updateRelays();
+          this.refreshTiles();
+        }
       }
     });
     link.on('close', () => this.drop(entry, 'left'));
@@ -151,6 +160,7 @@ export class HostRoom {
     entry.link.send(message('admitted'));
     await entry.link.setTab(this.tab?.video, this.tab?.audio);
     await entry.link.setVoice(this.mic);
+    await entry.link.setCamera(this.cam);
     if (entry.voice) this.sinks.play(`voice-${entry.id}`, entry.voice);
     await this.updateRelays();
     this.sendStage(entry);
@@ -187,6 +197,7 @@ export class HostRoom {
     this.door?.release(entry.id);
     const p = this.roster.remove(entry.id);
     this.sinks.stop(`voice-${entry.id}`);
+    if (entry.person) this.tiles.remove(entry.person.slot);
     if (reason !== 'removed' && reason !== 'turned-away') entry.link.close();
     this.syncWaiting();
     if (entry.admitted) {
@@ -215,12 +226,19 @@ export class HostRoom {
         if (entry.admitted) this.syncPeople();
       }
     } else if (m.t === 'chat') {
-      const msg = { id: m.id || randomId(6), slot: entry.person.slot, text: m.text, at: Date.now() };
+      const msg = { id: m.id || randomId(6), slot: entry.person.slot, text: m.text, at: Date.now(), ...(m.reply ? { reply: m.reply } : {}), ...(m.spot ? { spot: m.spot } : {}) };
       this.addChat(msg);
       for (const g of this.admitted()) if (g !== entry) g.link.send(message('chat', msg));
+    } else if (m.t === 'react') {
+      const slot = entry.person.slot;
+      if (reactChat(this.S, m.id, m.key, slot, m.on, 0)) for (const g of this.admitted()) if (g !== entry) g.link.send(message('react', { id: m.id, key: m.key, on: m.on, slot }));
     } else if (m.t === 'muted') {
       this.roster.setMuted(entry.id, m.muted);
       this.syncPeople();
+    } else if (m.t === 'cam') {
+      this.roster.setCam(entry.id, m.on);
+      this.syncPeople();
+      this.refreshTiles();
     } else if (m.t === 'bye') {
       this.drop(entry, 'left');
     } else if (m.t === 'ping') {
@@ -228,20 +246,47 @@ export class HostRoom {
     }
   }
 
-  addChat({ id, slot, text, at }) {
-    const p = this.roster.bySlot(slot);
-    this.S.chat.push({ id, slot, text, at, name: p?.name || '', me: slot === 0, color: colorForSlot(slot) });
-    if (this.S.chat.length > 300) this.S.chat.splice(0, this.S.chat.length - 300);
-    if (this.S.panel !== 'chat' && slot !== 0) this.S.unread++;
+  addChat(msg) {
+    const item = addChat(this.S, msg, 0);
+    if (item?.spot) this.flash(msg.slot, item.spot, item.text);
   }
 
-  sendChat(text) {
-    const parsed = parseMessage(message('chat', { text, id: randomId(6) }));
+  /** Shows a "point at this" spot on the stage and, with the extension, on the real tab. */
+  flash(slot, spot, text) {
+    this.stage.flash(slot, spot.x, spot.y, `${this.roster.bySlot(slot)?.name || ''}: ${text}`.slice(0, 80));
+    const { w, h } = this.stage.size();
+    this.ext.send({ type: 'flash', slot, x: spot.x, y: spot.y, text: `${this.roster.bySlot(slot)?.name || ''}: ${text}`.slice(0, 80), fw: w, fh: h });
+  }
+
+  sendChat(text, { reply, spot } = {}) {
+    const parsed = parseMessage(message('chat', { text, id: randomId(6), reply, spot }));
     if (!parsed) return false;
-    const msg = { id: parsed.id, slot: 0, text: parsed.text, at: Date.now() };
+    const msg = { id: parsed.id, slot: 0, text: parsed.text, at: Date.now(), ...(parsed.reply ? { reply: parsed.reply } : {}), ...(parsed.spot ? { spot: parsed.spot } : {}) };
     this.addChat(msg);
     for (const g of this.admitted()) g.link.send(message('chat', msg));
     return true;
+  }
+
+  sendReact(id, key, on) {
+    if (!reactChat(this.S, id, key, 0, on, 0)) return;
+    for (const g of this.admitted()) g.link.send(message('react', { id, key, on, slot: 0 }));
+  }
+
+  async setCamera(track) {
+    this.cam = track;
+    this.roster.setCam(HOST_ID, !!track);
+    await Promise.all(this.admitted().map((g) => g.link.setCamera(track)));
+    this.syncPeople();
+    this.refreshTiles();
+  }
+
+  refreshTiles() {
+    this.tiles.set(0, { track: this.cam, name: this.S.name, mirror: true });
+    for (const g of this.guests.values()) {
+      if (!g.person) continue;
+      const on = g.admitted && g.person.cam && g.camTrack;
+      this.tiles.set(g.person.slot, { track: on ? g.camTrack : null, name: g.person.name });
+    }
   }
 
   syncPeople() {
@@ -345,6 +390,7 @@ export class HostRoom {
       for (let i = 0; i < RELAY_SLOTS; i++) {
         const o = others[i];
         await g.link.setRelay(i, o?.voice || null, o?.person.slot ?? null).catch(() => {});
+        await g.link.setCamRelay(i, o?.person.cam ? o.camTrack || null : null, o?.person.slot ?? null).catch(() => {});
       }
       g.link.send(message('media', { map: g.link.mediaMap() }));
     }
@@ -404,6 +450,8 @@ export class HostRoom {
     this.door?.stop();
     this.stopTab(false);
     this.mic?.stop();
+    this.cam?.stop();
+    this.tiles.clear();
     this.sinks.stopAll();
     this.stage.clear();
     this.stage.sendPacket = null;

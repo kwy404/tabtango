@@ -26,6 +26,13 @@
     .cur.pressed svg { transform: scale(.88); }
     .ripple { position: absolute; border-radius: 50%; border: 2px solid currentColor; opacity: .9; animation: ripple .65s ease-out forwards; }
     @keyframes ripple { from { transform: scale(.2); opacity: .95; } to { transform: scale(1.6); opacity: 0; } }
+    .flash { position: absolute; width: 0; height: 0; color: var(--c); }
+    .flash i { position: absolute; left: -28px; top: -28px; width: 56px; height: 56px; border-radius: 50%; border: 2px solid currentColor; animation: ring 1.2s ease-out 3 both; }
+    .flash i + i { animation-delay: .35s; }
+    .flash span { position: absolute; left: 26px; top: -15px; white-space: nowrap; max-width: 280px; overflow: hidden; text-overflow: ellipsis; padding: 5px 11px; border-radius: 999px; background: currentColor; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
+    .flash span b { color: #0b0f17; font-weight: 600; }
+    .flash.flip span { left: auto; right: 26px; }
+    @keyframes ring { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
     .badge { position: fixed; right: 12px; bottom: 12px; padding: 6px 10px; border-radius: 999px; background: rgba(11,15,23,.82); color: #c9d2dc; border: 1px solid rgba(255,255,255,.12); font: 600 11px/1 system-ui, sans-serif; letter-spacing: .04em; }
     @media (prefers-reduced-motion: reduce) { .ripple { animation-duration: .01s; } .cur { transition: none; } }
   </style><div class="layer"><canvas></canvas><div class="badge">tabtango</div></div>`;
@@ -146,6 +153,17 @@
         }
       }
       schedule();
+    } else if (msg.type === 'flash') {
+      const p = M.toViewport(msg.x, msg.y, { w: msg.fw, h: msg.fh }, view());
+      if (!p.inside) return;
+      const el = document.createElement('div');
+      el.className = 'flash';
+      if (p.left > innerWidth - 180) el.classList.add('flip');
+      el.style.cssText = `left:${p.left}px;top:${p.top}px;--c:${C.colorForSlot(msg.slot)};color:${C.colorForSlot(msg.slot)}`;
+      el.innerHTML = '<i></i><i></i><span><b></b></span>';
+      el.querySelector('b').textContent = msg.text || '';
+      layer.appendChild(el);
+      setTimeout(() => el.remove(), 3400);
     } else if (msg.type === 'clear') {
       for (const s of seats.values()) s.el.remove();
       seats.clear();
