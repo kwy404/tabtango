@@ -96,6 +96,7 @@ export function checkStageMessage(m) {
  *   sendToTab(tabId, msg)   message the overlay in a tab (resolves, may reject)
  *   sendToApp(msg)          message every connected app page
  *   inject(tabId)           draw the overlay in a tab (resolves, rejects without access)
+ *   ping(tabId)             resolves true when the overlay in that tab still answers
  *   canFollow()             resolves true when the optional site access was granted
  *   load() / save(state)    remember the stage across service worker restarts
  */
@@ -227,6 +228,9 @@ export function createRouter(deps) {
       }
       if (change.status !== 'complete' || !state.lost) return;
       state.lost = false;
+      // An address change inside the same page (history.pushState) also reports loading and
+      // complete, but the overlay is still there and reports the new address itself.
+      if (await Promise.resolve(deps.ping?.(tabId)).catch(() => false)) return;
       if (state.autoFollow && (await deps.canFollow())) {
         try {
           await deps.inject(tabId);

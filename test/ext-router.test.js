@@ -4,7 +4,7 @@ import vm from 'node:vm';
 import { describe, expect, it } from 'vitest';
 import { checkAppMessage, checkPopupMessage, checkStageMessage, createRouter, pageUrl } from '../extension/lib/router.js';
 
-function setup({ access = true, follow = false, saved = null } = {}) {
+function setup({ access = true, follow = false, saved = null, alive = false } = {}) {
   const toTab = [];
   const toApp = [];
   const injected = [];
@@ -17,6 +17,7 @@ function setup({ access = true, follow = false, saved = null } = {}) {
       injected.push(tabId);
     },
     canFollow: async () => follow,
+    ping: async () => alive,
     load: async () => stored,
     save: (s) => (stored = s),
   });
@@ -128,6 +129,16 @@ describe('router', () => {
     expect(injected).toEqual([5]);
     expect(router.state.stageTab).toBeNull();
     expect(toApp.at(-1)).toEqual({ type: 'stage', on: false, reason: 'navigated' });
+  });
+
+  it('keeps the stage when the address changes inside the same page', async () => {
+    const { router, toApp, injected } = setup({ follow: false, alive: true });
+    await router.fromPopup({ type: 'use-tab', tabId: 5, url: 'https://example.com/' });
+    await router.tabUpdated(5, { status: 'loading' });
+    await router.tabUpdated(5, { status: 'complete' });
+    expect(injected).toEqual([5]);
+    expect(router.state.stageTab).toBe(5);
+    expect(toApp.some((m) => m.type === 'stage' && m.on === false)).toBe(false);
   });
 
   it('draws again after a page load when follow me has site access', async () => {

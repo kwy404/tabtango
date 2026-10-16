@@ -16,6 +16,7 @@ const router = createRouter({
       } catch {}
     }
   },
+  ping: (tabId) => chrome.tabs.sendMessage(tabId, { type: 'ping' }).then((r) => r?.type === 'pong', () => false),
   inject: (tabId) => chrome.scripting.executeScript({ target: { tabId }, files: OVERLAY_FILES }),
   canFollow: () => chrome.permissions.contains({ origins: ['https://*/*', 'http://*/*'] }),
   load: async () => (await chrome.storage.session.get('stage')).stage,
@@ -68,3 +69,6 @@ async function updateBadge() {
 }
 
 updateBadge();
+
+// Reachable from the service worker console and the browser test, which has no toolbar to click.
+globalThis.tabtangoRouter = router;

@@ -195,13 +195,24 @@
     removeEventListener('popstate', reportLocation);
     removeEventListener('hashchange', reportLocation);
     chrome.runtime.onMessage.removeListener(listener);
+    document.removeEventListener('visibilitychange', onShow);
     if (raf) cancelAnimationFrame(raf);
     host.remove();
     delete window.__tabtangoOverlay;
   }
 
-  const listener = (msg) => {
-    onMessage(msg);
+  // A tab in the background does not paint; draw again as soon as it is shown.
+  const onShow = () => {
+    if (document.hidden) return;
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+    schedule();
+  };
+  document.addEventListener('visibilitychange', onShow);
+
+  const listener = (msg, _sender, reply) => {
+    if (msg?.type === 'ping') reply({ type: 'pong' });
+    else onMessage(msg);
     return false;
   };
   chrome.runtime.onMessage.addListener(listener);
