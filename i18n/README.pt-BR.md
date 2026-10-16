@@ -1,0 +1,72 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/banner-dark.svg">
+    <img src="../assets/banner.svg" width="880" alt="Banner do tabtango: Lino e Lua, dois periquitos, dançam tango enquanto três cursores coloridos dançam numa aba compartilhada">
+  </picture>
+</p>
+
+<h1 align="center">tabtango: naveguem juntos numa aba</h1>
+
+<p align="center">
+  <a href="https://kwy404.github.io/tabtango/app/"><b>Abrir o app</b></a> &middot;
+  <a href="https://kwy404.github.io/tabtango/pt/">Site</a> &middot;
+  <a href="https://kwy404.github.io/tabtango/pt/#download">Baixar a extensão</a> &middot;
+  <a href="../README.md">Read in English</a>
+</p>
+
+Compartilhe uma aba do navegador com até quatro amigos. Eles assistem ao vivo com o som, conversam com você, usam o chat e apontam com cursores coloridos. Tudo vai direto entre os navegadores por WebRTC: sem conta, sem instalar nada, sem servidor nosso.
+
+## Como funciona
+
+<table>
+  <tr>
+    <td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/illustrations/share-tab-dark.svg"><img src="../assets/illustrations/share-tab.svg" alt="Uma aba compartilhada sob dois holofotes, transmitida para três amigos"></picture><br><b>1. Compartilhe uma aba</b><br>Crie uma sala e escolha a aba. O som vai junto.</td>
+    <td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/illustrations/six-words-dark.svg"><img src="../assets/illustrations/six-words.svg" alt="Seis palavras, um QR code e seis palavras de confirmação"></picture><br><b>2. Os amigos entram com seis palavras</b><br>Um botão mostra seis palavras e um QR code. As duas telas mostram seis palavras de confirmação e você deixa entrar.</td>
+    <td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/illustrations/pointer-layer-dark.svg"><img src="../assets/illustrations/pointer-layer.svg" alt="Cursores coloridos, ondas de clique e um laser sobre a transmissão"></picture><br><b>3. Apontem, conversem e sigam</b><br>Cursores, ondas de clique e laser, voz, câmeras e chat.</td>
+  </tr>
+</table>
+
+## O que vem junto
+
+- **Aba com som**, ou uma janela ou a tela inteira, até 1080p a 30 quadros por segundo.
+- **Camada de ponteiros:** o cursor de cada um na cor do seu lugar, suavizado na chegada, com ondas de clique e laser.
+- **Seis palavras ou QR code:** o convite não tem link. Seis palavras de confirmação das duas pontas pegam quem não deveria estar ali.
+- **Voz com supressão de ruído Forte**, ligada por padrão num AudioWorklet, com teste de microfone.
+- **Chat com respostas, reações e "aponte aqui":** uma mensagem pode levar um ponto da aba que pisca em todas as telas.
+- **Câmeras** em blocos ao lado do palco, **Siga-me** para enviar a página em que você está, **PWA** em português e inglês.
+
+## A extensão opcional
+
+Uma página da web não consegue ver nem desenhar em outra aba. Sem a extensão, os cursores aparecem no app sobre a transmissão. Com ela, aparecem também na própria aba compartilhada.
+
+1. Baixe o zip no [site](https://kwy404.github.io/tabtango/pt/#download) (o SHA-256 está lá) e descompacte numa pasta que você vai manter.
+2. Abra a página de extensões do navegador e ligue o modo de desenvolvedor.
+3. Escolha **Carregar sem compactação** e selecione a pasta `tabtango-extension`.
+
+Ela é instalada à mão porque não está em nenhuma loja. Funciona em navegadores de computador que carregam uma extensão Manifest V3 sem compactação; navegadores que só aceitam extensões assinadas ainda não são suportados.
+
+Permissões: `activeTab` (só a aba onde você clicou no botão), `scripting` (a camada nessa aba), `storage` (lembrar a aba enquanto o navegador está aberto), um script de ponte só nas páginas do app tabtango e, opcional, acesso aos sites para "Siga-me entre páginas".
+
+**Sem controle remoto, de propósito.** Os convidados apontam, mas ninguém clica, digita ou rola no seu navegador.
+
+## Limites honestos
+
+- O tabtango vê a aba só como vídeo. Ele não lê nem altera a página.
+- Criar a sala exige um navegador de computador; celulares entram como convidados.
+- O som da aba exige a opção de compartilhar o áudio ligada.
+- O vídeo sai do anfitrião para cada convidado; cinco pessoas por sala.
+- O primeiro aperto de mão passa, criptografado, por relays MQTT públicos, que só veem um tópico aleatório e dados cifrados.
+- Redes rígidas podem precisar de um servidor TURN seu (Configurações).
+
+## Desenvolver
+
+```bash
+npm install
+npm run serve
+npm test
+npm run e2e
+```
+
+## Autor
+
+Feito por Alexandre Kohler: [GitHub](https://github.com/kwy404) e [LinkedIn](https://www.linkedin.com/in/alexandre-silva-173687256/). Licença [MIT](../LICENSE).

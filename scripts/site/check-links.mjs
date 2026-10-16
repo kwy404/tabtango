@@ -40,6 +40,12 @@ for (const file of pages) {
   }
 }
 
+// README images and relative links.
+for (const file of ['README.md', 'i18n/README.pt-BR.md']) {
+  const text = readFileSync(file, 'utf8');
+  for (const m of text.matchAll(/(?:src|srcset)="([^"]+)"|\]\(((?!https?:)[^)#]+)\)/g)) local(file, m[1] || m[2]);
+}
+
 const manifest = JSON.parse(readFileSync('docs/app/manifest.webmanifest', 'utf8'));
 for (const icon of manifest.icons) local('docs/app/manifest.webmanifest', icon.src);
 if (manifest.scope !== './' || manifest.start_url !== './') problems.push('manifest: scope and start_url must be ./');

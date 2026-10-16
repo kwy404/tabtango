@@ -59,13 +59,13 @@ const ok = (cond, msg) => {
 };
 const dirs = [];
 
-async function person(name, extraArgs = [], { fakeUi = true } = {}) {
+async function person(name, extraArgs = [], { fakeUi = true, viewport = { width: 1280, height: 800 } } = {}) {
   const dir = mkdtempSync(join(tmpdir(), `tabtango-e2e-${name}-`));
   dirs.push(dir);
   const context = await pw.chromium.launchPersistentContext(dir, {
     executablePath,
     headless: true,
-    viewport: { width: 1280, height: 800 },
+    viewport,
     locale: 'en-US',
     permissions: ['microphone', 'camera'],
     // Without the fake picker, the tab picker is skipped by the title switch below and picks the test tab.
@@ -113,8 +113,9 @@ let host;
 let guest;
 try {
   host = await person('Ana', [`--auto-select-tab-capture-source-by-title=${STAGE_TITLE}`], { fakeUi: false });
-  guest = await person('Bia');
-  log(`two browser profiles ready (${broker ? 'local relay' : 'public relays'}), served under /tabtango/`);
+  // The guest uses a phone sized window: the guest view is made for phones.
+  guest = await person('Bia', [], { viewport: { width: 390, height: 844 } });
+  log(`two browser profiles ready, the guest on a phone sized screen (${broker ? 'local relay' : 'public relays'}), served under /tabtango/`);
 
   // 1. Host starts a room and shares the test tab.
   await host.page.click('#start');

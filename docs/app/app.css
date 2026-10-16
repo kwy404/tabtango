@@ -305,7 +305,7 @@ main { position: relative; z-index: 1; outline: none; }
   .frame-chrome { display: none; }
   .stage-empty { inset: 0; }
   .stage { min-height: 200px; }
-  .stage-bar, .stage-tools, .ext-card, .side, .stage-col > .hint { margin: 0 10px; }
+  .stage-bar, .stage-tools, .ext-card, .side, .tiles, .stage-col > .hint { margin: 0 10px; }
   .stage-tools .label-text { display: none; }
   .invite-body { grid-template-columns: 1fr; justify-items: center; }
   .qr-card { width: 200px; }
