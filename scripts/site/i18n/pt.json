@@ -1,0 +1,217 @@
+{
+  "meta": {
+    "title": "tabtango: naveguem juntos numa aba, direto entre navegadores",
+    "description": "Compartilhe uma aba com até quatro amigos, direto entre navegadores. Eles veem ao vivo com som, conversam e apontam com cursores. Sem conta.",
+    "ogAlt": "Lino e Lua, dois periquitos, dançam tango ao lado das palavras tabtango, naveguem juntos numa aba",
+    "ogTitle": "Naveguem numa aba, juntos.",
+    "ogSub": "Compartilhe uma aba com até quatro amigos. Cursores ao vivo, voz e chat, direto entre os navegadores.",
+    "ogLabel": "Grátis e de código aberto",
+    "appDescription": "Compartilhe uma aba do navegador com até quatro amigos por WebRTC. Cursores coloridos ao vivo, voz com supressão de ruído, chat e convite por seis palavras, QR code ou link."
+  },
+  "nav": {
+    "skip": "Pular para o conteúdo",
+    "home": "Início do tabtango",
+    "sections": "Seções desta página",
+    "menu": "Menu",
+    "closeMenu": "Fechar o menu",
+    "theme": "Tema claro ou escuro",
+    "lang": "Idioma",
+    "open": "Abrir o app",
+    "items": [
+      ["how", "Como funciona"],
+      ["practice", "Pista de treino"],
+      ["extension", "Extensão"],
+      ["download", "Download"],
+      ["limits", "Limites honestos"],
+      ["faq", "Perguntas"]
+    ]
+  },
+  "hero": {
+    "kicker": "Manual passo a passo da navegação a várias mãos",
+    "title": ["Naveguem numa aba,", "juntos."],
+    "lead": "Compartilhe uma aba do navegador. Até quatro amigos assistem ao vivo com o som, conversam com você e apontam nela com cursores próprios. Sem conta, sem instalar nada, sem servidor nosso.",
+    "start": "Criar uma sala",
+    "join": "Entrar com seis palavras",
+    "note": "Grátis e de código aberto. Funciona em navegadores de computador; os amigos podem entrar pelo celular.",
+    "plateLabel": "Prancha I",
+    "plateCaption": "A pista é a aba que você compartilha. Passe o ponteiro por ela e você também deixa pegadas.",
+    "frameUrl": "a aba que você compartilha",
+    "you": "Você",
+    "pause": "Pausar a animação",
+    "play": "Tocar a animação",
+    "art": "Lino e Lua, dois periquitos, dançam tango ao lado de uma aba compartilhada enquanto três cursores coloridos deixam pegadas nela",
+    "birdsAlt": "Lino e Lua, dois periquitos, dançam tango"
+  },
+  "figures": {
+    "kicker": "Três figuras",
+    "title": "De uma aba a cinco pessoas em menos de um minuto",
+    "figure": "Figura",
+    "items": [
+      ["Compartilhe uma aba", "Crie uma sala e escolha a aba que quer mostrar. O som vai junto. A aba continua funcionando normalmente para você.", "Compartilhe uma aba: os amigos veem ao vivo, com o som"],
+      ["Os amigos entram de três jeitos", "Um botão mostra seis palavras, um QR code e um link de convite, todos com as mesmas palavras. Os amigos digitam as palavras, leem o código ou abrem o link. Vocês comparam seis palavras de confirmação e você deixa entrar.", "Convite com seis palavras, QR code ou link, depois seis palavras de confirmação"],
+      ["Apontem, conversem e sigam", "Todos veem o cursor colorido de todos, ondas de clique e um laser sobre a transmissão. Fale com supressão de ruído forte, ligue a câmera, converse no chat, compartilhe uma janela ou a tela e envie a página em que você está para os amigos abrirem.", "Todos veem o cursor colorido de todos, ondas de clique e um laser"]
+    ]
+  },
+  "practice": {
+    "kicker": "Pista de treino",
+    "title": "Experimente a camada de ponteiros aqui mesmo",
+    "lead": "Três convidados dançam por uma aba compartilhada de mentira. Passe o ponteiro por ela, escolha uma ferramenta e uma cor, e defina a suavidade com que os cursores deles chegam.",
+    "plateLabel": "Prancha II",
+    "stageLabel": "Uma aba compartilhada de mentira com os cursores de três convidados",
+    "stageHelp": "Passe o ponteiro pela página, ou foque nela e use as setas. Aperte Enter ou Espaço para clicar.",
+    "pageTitle": "a aba que você compartilha",
+    "toolsLabel": "Ferramenta de ponteiro",
+    "tools": ["Ponteiro", "Laser", "Esconder meu ponteiro"],
+    "namesLabel": "Mostrar nomes",
+    "seatLabel": "Sua cor",
+    "seats": [
+      ["rose", "Rosa"],
+      ["green", "Verde"],
+      ["blue", "Azul"],
+      ["butter", "Manteiga"]
+    ],
+    "smoothLabel": "Suavização dos cursores",
+    "smoothHint": "Baixa: os cursores pulam a cada pacote. Alta: eles deslizam.",
+    "low": "Baixa",
+    "high": "Alta",
+    "status": "Seu cursor é %s. Ferramenta: %s."
+  },
+  "ext": {
+    "kicker": "Extensão opcional",
+    "title": "O app funciona sozinho. A extensão põe os cursores na aba de verdade.",
+    "lead": "Uma página da web não consegue ver nem desenhar em outra aba. Sem a extensão, os cursores dos amigos aparecem no app, sobre a transmissão. Com a pequena extensão instalada no seu navegador, eles aparecem também na própria aba que você compartilha.",
+    "colApp": "Só o app",
+    "colExt": "Com a extensão",
+    "app": [
+      "Compartilhar uma aba com o som, ou uma janela ou a tela",
+      "Convite com seis palavras, QR code ou link, palavras de confirmação",
+      "Camada de ponteiros no app: cursores, ondas, laser",
+      "Voz com supressão de ruído, câmeras e chat de texto",
+      "Enviar o endereço de uma página à mão"
+    ],
+    "extItems": [
+      "Tudo o que o app faz",
+      "Cursores e ondas de clique dos convidados desenhados na aba compartilhada de verdade",
+      "Siga-me: o endereço da aba compartilhada aparece para enviar enquanto você navega",
+      "Uma conferência de que a camada está na aba que você está compartilhando"
+    ],
+    "figAlt": "A extensão desenha os cursores dos convidados na aba compartilhada de verdade",
+    "followAlt": "Siga-me: o endereço da página em que você está chega aos convidados"
+  },
+  "download": {
+    "kicker": "Download",
+    "title": "A extensão do tabtango",
+    "lead": "Uma pasta pequena. Você instala à mão, porque ela não está em nenhuma loja de extensões, e pode ler cada arquivo antes.",
+    "button": "Baixar a extensão",
+    "cardLabel": "Cartão de baile",
+    "version": "Versão",
+    "size": "Tamanho",
+    "file": "Arquivo",
+    "checksum": "SHA-256",
+    "checksumHint": "Compare com o arquivo baixado, por exemplo com sha256sum ou certutil -hashfile.",
+    "copy": "Copiar a soma de verificação",
+    "copied": "Copiado",
+    "canTitle": "O que ela faz",
+    "can": [
+      "Desenha os cursores, nomes e ondas de clique dos convidados na aba que você compartilha",
+      "Oferece o endereço dessa aba para você enviar aos convidados",
+      "Confere se está na mesma aba que você está compartilhando"
+    ],
+    "cannotTitle": "O que ela não faz",
+    "cannot": [
+      "Clicar, digitar ou rolar por ninguém: convidados nunca controlam seu navegador",
+      "Ler o conteúdo das suas páginas ou das outras abas",
+      "Enviar nada a lugar nenhum além do app tabtango no seu próprio navegador"
+    ],
+    "compat": "Funciona em navegadores de computador que carregam uma extensão Manifest V3 sem compactação a partir de uma pasta. Navegadores que só aceitam extensões assinadas ainda não são suportados.",
+    "install": "Instale em três passos",
+    "steps": [
+      ["Descompacte", "Descompacte o download numa pasta que você vai manter. O navegador carrega a extensão a partir dessa pasta."],
+      ["Ligue o modo de desenvolvedor", "Abra a página de extensões do seu navegador pelo menu e ligue o modo de desenvolvedor."],
+      ["Carregue a pasta", "Escolha Carregar sem compactação e selecione a pasta tabtango-extension. Depois, numa sala, clique no botão do tabtango na aba que você compartilha."]
+    ],
+    "drawn": "As figuras são desenhos dos passos; os nomes na página do seu navegador podem mudar um pouco.",
+    "permsTitle": "Cada permissão, e por quê",
+    "perms": [
+      ["activeTab", "Deixa a extensão desenhar numa aba só depois que você clica no botão dela nessa aba. Ela não ganha acesso às suas outras abas."],
+      ["scripting", "Coloca o script da camada naquela única aba, quando você pede."],
+      ["storage", "Lembra qual aba mostra a camada enquanto o navegador está aberto, para a extensão continuar funcionando se reiniciar. Nada fica guardado depois que você fecha o navegador."],
+      ["Acesso só às páginas do app tabtango", "Um pequeno script de ponte roda nas páginas do app tabtango para o app passar as posições dos cursores à extensão. Ele não roda em mais nenhum lugar."],
+      ["Opcional: acesso aos sites", "Pedido só se você ligar Siga-me entre páginas. Ele deixa a camada voltar depois que a aba compartilhada carrega outra página. Você pode desligar na extensão quando quiser."]
+    ],
+    "noControl": "Sem controle remoto, de propósito",
+    "noControlText": "Os convidados podem apontar, mas ninguém clica, digita ou rola no seu navegador, com ou sem a extensão. Deixar outras pessoas mexerem no seu navegador logado colocaria suas contas em risco, então o tabtango não faz isso.",
+    "stepAlts": ["Descompacte o download numa pasta", "Ligue o modo de desenvolvedor na página de extensões", "Carregue a pasta sem compactação"]
+  },
+  "limits": {
+    "kicker": "Limites honestos",
+    "title": "O que o navegador permite, sem rodeios",
+    "items": [
+      ["Uma página não mexe em outras abas", "O tabtango vê a aba compartilhada só como vídeo. Ele não lê nem altera a página. É o navegador protegendo você."],
+      ["Criar a sala exige um computador", "Compartilhar uma aba funciona em navegadores de computador. Celulares e tablets entram como convidados, e a tela do convidado foi feita para eles."],
+      ["O som da aba precisa de um clique", "Ao escolher a aba, deixe ligada a opção de compartilhar também o áudio, senão os amigos ouvem só a sua voz."],
+      ["Algumas redes pedem um servidor TURN", "A maioria das conexões vai direto entre os navegadores. Algumas redes rígidas bloqueiam isso; adicione seu próprio servidor TURN nas configurações."],
+      ["O anfitrião carrega a sala", "O vídeo vai do anfitrião para cada convidado, então o upload dele conta. Cinco pessoas é o máximo por sala."],
+      ["Os pontos de encontro são relays públicos", "Para se acharem, os dois lados passam um aperto de mão criptografado por relays MQTT públicos. Eles só veem um tópico aleatório e dados cifrados, e são deixados assim que vocês conectam."]
+    ]
+  },
+  "privacy": {
+    "kicker": "Privado de nascença",
+    "title": "Direto entre os navegadores",
+    "items": [
+      ["Nenhum servidor nosso", "O site são arquivos estáticos. Vídeo, voz, chat e cursores vão direto entre os navegadores por WebRTC."],
+      ["Criptografia de ponta a ponta", "Toda conexão é criptografada com DTLS. As seis palavras de confirmação vêm dos certificados das duas pontas, então um estranho não entra sem ser notado."],
+      ["Sem conta, sem rastreio", "Escolha um nome e pronto. Sem cadastro, sem analytics, sem anúncios. Seu nome e configurações ficam no seu navegador."]
+    ]
+  },
+  "faq": {
+    "kicker": "Perguntas",
+    "title": "O que as pessoas perguntam antes da primeira dança",
+    "items": [
+      ["O tabtango é grátis?", "Sim. É grátis e de código aberto, com licença MIT."],
+      ["Como compartilho uma aba com som?", "Crie uma sala, aperte Compartilhar uma aba, escolha a aba no seletor do navegador e deixe ligada a opção de compartilhar também o áudio da aba. Os amigos ouvem a aba e a sua voz."],
+      ["Quantas pessoas cabem numa sala?", "Cinco: você e quatro amigos."],
+      ["Os amigos entram sem instalar nada?", "Sim. Eles abrem o link de convite, digitam as seis palavras ou leem o QR code e já estão na porta. Nada é instalado. A extensão é opcional e só para quem cria a sala."],
+      ["Meus amigos podem clicar na minha aba?", "Não. Eles apontam, fazem ondas e usam o laser, e você vê tudo, mas não clicam, digitam nem rolam no seu navegador. É de propósito."],
+      ["Preciso da extensão?", "Não. Sem ela, os cursores aparecem no app sobre a transmissão. A extensão coloca os cursores na aba de verdade e oferece a página em que você está para enviar."],
+      ["Como os amigos entram?", "De três jeitos, todos com as mesmas seis palavras: digitando, lendo o QR code com a câmera do celular ou abrindo o link de convite. O link guarda as palavras depois do #, uma parte que o navegador nunca envia a nenhum servidor. As palavras valem dez minutos, e os dois lados comparam seis palavras de confirmação antes de você deixar alguém entrar."],
+      ["Dá para conversar e se ver?", "Sim. A voz passa por uma supressão de ruído forte que roda no seu navegador, com teste de microfone. As câmeras aparecem em quadrinhos, e você escolhe o microfone, a câmera e, onde o navegador deixa, o alto-falante."],
+      ["Quais navegadores funcionam?", "Criar a sala funciona em navegadores de computador que conseguem compartilhar uma aba. Os convidados podem usar qualquer navegador atual, inclusive no celular. A extensão precisa de um navegador que carregue extensões Manifest V3 sem compactação."],
+      ["Funciona offline?", "O app instala e abre offline, mas a sala precisa de internet para conectar."]
+    ]
+  },
+  "cta": {
+    "title": "Escolha uma aba. Chame quatro amigos.",
+    "start": "Criar uma sala",
+    "join": "Entrar numa sala"
+  },
+  "footer": {
+    "made": "Feito por",
+    "builtWith": "Feito com",
+    "and": "e",
+    "more": "Mais de kwy404",
+    "license": "Licença MIT. Grátis, sem anúncios, sem rastreio.",
+    "languages": "Idiomas",
+    "onPage": "Nesta página",
+    "source": "Código-fonte",
+    "changelog": "Histórico de versões",
+    "version": "Versão",
+    "projects": [
+      ["monsoon", "Monsoon", "CSS utilitário sem etapa de build"],
+      ["Voodoo.js", "Voodoo.js", "Atributos reativos para HTML puro"],
+      ["glyphfox", "glyphfox", "Ícones que combinam com qualquer texto"],
+      ["fontsketch", "fontsketch", "Transforme sua letra à mão numa fonte"],
+      ["filefinch", "filefinch", "Envie arquivos direto entre aparelhos"],
+      ["howlden", "howlden", "Chat em grupo, voz e vídeo direto"],
+      ["installkite", "installkite", "Torne qualquer site instalável"],
+      ["kastor", "kastor", "ORM TypeScript para vários bancos"],
+      ["a11ymedic", "a11ymedic", "Testes de acessibilidade com correções"],
+      ["cookieowl", "cookieowl", "Consentimento de cookies para LGPD e GDPR"]
+    ]
+  },
+  "notFound": {
+    "title": "Esta página perdeu um passo",
+    "text": "Voltar para a pista de dança",
+    "app": "ou abrir o app"
+  }
+}

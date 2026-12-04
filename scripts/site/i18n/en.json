@@ -1,0 +1,217 @@
+{
+  "meta": {
+    "title": "tabtango: browse a tab together, peer to peer",
+    "description": "Share a browser tab with up to four friends, peer to peer. They watch live with sound, talk, chat and point with their own cursors. No account.",
+    "ogAlt": "Lino and Lua, two parakeets, dance tango next to the words tabtango, browse a tab together",
+    "ogTitle": "Browse one tab together.",
+    "ogSub": "Share a tab with up to four friends. Live cursors, voice and chat, straight between browsers.",
+    "ogLabel": "Free and open source",
+    "appDescription": "Share one browser tab with up to four friends over WebRTC. Live colored cursors, voice with noise suppression, chat and invites by six words, a QR code or a link."
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "home": "tabtango home",
+    "sections": "Sections of this page",
+    "menu": "Menu",
+    "closeMenu": "Close the menu",
+    "theme": "Light or dark theme",
+    "lang": "Language",
+    "open": "Open the app",
+    "items": [
+      ["how", "How it works"],
+      ["practice", "Practice floor"],
+      ["extension", "Extension"],
+      ["download", "Download"],
+      ["limits", "Honest limits"],
+      ["faq", "FAQ"]
+    ]
+  },
+  "hero": {
+    "kicker": "A step by step manual for peer to peer co-browsing",
+    "title": ["Browse one tab", "together."],
+    "lead": "Share a browser tab. Up to four friends watch it live with its sound, talk with you and point at it with their own cursors. No account, no install, no server of ours.",
+    "start": "Start a room",
+    "join": "Join with six words",
+    "note": "Free and open source. Works in desktop browsers; friends can join from a phone.",
+    "plateLabel": "Plate I",
+    "plateCaption": "The floor is the tab you share. Move your pointer across it and you leave footprints too.",
+    "frameUrl": "the tab you share",
+    "you": "You",
+    "pause": "Pause the animation",
+    "play": "Play the animation",
+    "art": "Lino and Lua, two parakeets, dance tango beside a shared browser tab while three colored cursors leave footprints across it",
+    "birdsAlt": "Lino and Lua, two parakeets, dance tango"
+  },
+  "figures": {
+    "kicker": "Three figures",
+    "title": "From one tab to five people in under a minute",
+    "figure": "Figure",
+    "items": [
+      ["Share a tab", "Start a room and pick the tab to show. Its sound comes along. The tab keeps working as usual for you.", "Share one browser tab: friends see it live, with its sound"],
+      ["Friends join three ways", "One button shows six words, a QR code and an invite link, all carrying the same words. Friends type the words, scan the code or open the link. You both compare six confirmation words, then you let them in.", "Invite with six words, a QR code or a link, then compare six confirmation words"],
+      ["Point, talk and follow", "Everyone sees everyone else's colored cursor, click ripples and a laser pointer over the stream. Talk through strong noise suppression, turn on cameras, chat, share a window or screen instead, and send the page you are on so friends can open it themselves.", "Everyone sees everyone else's colored cursor, click ripples and a laser pointer"]
+    ]
+  },
+  "practice": {
+    "kicker": "Practice floor",
+    "title": "Try the pointer layer right here",
+    "lead": "Three guests are dancing across a pretend shared tab. Move your pointer over it, pick a tool and a color, and choose how smoothly their cursors glide in.",
+    "plateLabel": "Plate II",
+    "stageLabel": "A pretend shared tab with the cursors of three guests",
+    "stageHelp": "Move your pointer over the page, or focus it and use the arrow keys. Press Enter or Space to click.",
+    "pageTitle": "the tab you share",
+    "toolsLabel": "Pointer tool",
+    "tools": ["Pointer", "Laser", "Hide my pointer"],
+    "namesLabel": "Show names",
+    "seatLabel": "Your seat color",
+    "seats": [
+      ["rose", "Rose"],
+      ["green", "Green"],
+      ["blue", "Blue"],
+      ["butter", "Butter"]
+    ],
+    "smoothLabel": "Cursor smoothing",
+    "smoothHint": "Low: cursors jump with every packet. High: they glide.",
+    "low": "Low",
+    "high": "High",
+    "status": "Your cursor is %s. Tool: %s."
+  },
+  "ext": {
+    "kicker": "Optional extension",
+    "title": "The app works on its own. The extension puts cursors on the real tab.",
+    "lead": "A web page cannot see or draw on another tab, so without the extension your friends' cursors appear in the app, on top of the stream. With the small extension installed in your browser, they also appear right on the tab you share.",
+    "colApp": "The web app alone",
+    "colExt": "With the extension",
+    "app": [
+      "Share a tab with its sound, or a window or screen",
+      "Invites by six words, QR code or link, confirmation words",
+      "Pointer layer in the app: cursors, ripples, laser",
+      "Voice with noise suppression, cameras and text chat",
+      "Send a page address to guests by hand"
+    ],
+    "extItems": [
+      "Everything the app does",
+      "Guests' cursors and click ripples drawn over the real shared tab",
+      "Follow me: the address of the shared tab is offered to send as you browse",
+      "A check that the overlay sits on the tab you are actually sharing"
+    ],
+    "figAlt": "The extension draws guests' cursors on the real shared tab",
+    "followAlt": "Follow me: the address of the page you are on reaches your guests"
+  },
+  "download": {
+    "kicker": "Download",
+    "title": "The tabtango extension",
+    "lead": "One small folder. You install it by hand, because it is not in any extension store, and you can read every file before you do.",
+    "button": "Download the extension",
+    "cardLabel": "Dance card",
+    "version": "Version",
+    "size": "Size",
+    "file": "File",
+    "checksum": "SHA-256",
+    "checksumHint": "Compare it with the file you downloaded, for example with sha256sum or certutil -hashfile.",
+    "copy": "Copy the checksum",
+    "copied": "Copied",
+    "canTitle": "What it can do",
+    "can": [
+      "Draw your guests' cursors, names and click ripples on the tab you share",
+      "Offer the address of that tab, so you can send it to guests",
+      "Check that it sits on the same tab you are sharing"
+    ],
+    "cannotTitle": "What it cannot do",
+    "cannot": [
+      "Click, type or scroll for anyone: guests never control your browser",
+      "Read the content of your pages or your other tabs",
+      "Send anything anywhere except to the tabtango app in your own browser"
+    ],
+    "compat": "Works in desktop browsers that can load an unpacked Manifest V3 extension from a folder. Browsers that only accept signed extensions are not supported yet.",
+    "install": "Install it in three steps",
+    "steps": [
+      ["Unzip", "Unzip the download into a folder you keep. The browser loads the extension from that folder."],
+      ["Turn on developer mode", "Open your browser's extensions page from its menu and switch on developer mode."],
+      ["Load the unpacked folder", "Choose Load unpacked and pick the tabtango-extension folder. Then, in a room, click the tabtango button on the tab you share."]
+    ],
+    "drawn": "The pictures are drawings of the steps; the words on your browser's page may differ a little.",
+    "permsTitle": "Every permission, and why",
+    "perms": [
+      ["activeTab", "Lets the extension draw on a tab only after you click its button on that tab. It gets no access to your other tabs."],
+      ["scripting", "Puts the overlay script on that one tab, when you ask for it."],
+      ["storage", "Remembers which tab shows the overlay while the browser is open, so a restart of the extension keeps working. Nothing is kept after you close the browser."],
+      ["Site access on the tabtango app only", "A small bridge script runs on the tabtango app pages so the app can hand cursor positions to the extension. It runs nowhere else."],
+      ["Optional: access to sites", "Asked for only if you turn on Follow me across pages. It lets the overlay come back after the shared tab loads a new page. You can turn it off in the extension at any time."]
+    ],
+    "noControl": "No remote control, on purpose",
+    "noControlText": "Guests can point, but nobody can click, type or scroll in your browser, with or without the extension. Letting other people drive your logged in browser would put your accounts at risk, so tabtango does not do it.",
+    "stepAlts": ["Unzip the download into a folder", "Switch on developer mode on the extensions page", "Load the unpacked folder"]
+  },
+  "limits": {
+    "kicker": "Honest limits",
+    "title": "What a browser allows, said plainly",
+    "items": [
+      ["A web page cannot touch other tabs", "tabtango sees the shared tab only as video. It cannot read or change the page. That is the browser keeping you safe."],
+      ["Hosting needs a desktop browser", "Sharing a tab works in desktop browsers. Phones and tablets join as guests, and the guest view is made for them."],
+      ["Tab sound needs a tick", "When you pick the tab, keep the option to also share its audio switched on, or friends hear only your voice."],
+      ["Some networks need a TURN server", "Most connections go straight between browsers. A few strict networks block that; add your own TURN server in settings."],
+      ["The host carries the room", "Video goes from the host to each guest, so the host's upload matters. Five people is the most a room holds."],
+      ["Meeting points are public relays", "To find each other, both sides pass one encrypted handshake through public MQTT relays. They see only a random topic and ciphertext, and are left as soon as you connect."]
+    ]
+  },
+  "privacy": {
+    "kicker": "Private by design",
+    "title": "Straight between browsers",
+    "items": [
+      ["No server of ours", "The site is static files. Video, voice, chat and cursors go straight between browsers over WebRTC."],
+      ["Encrypted end to end", "Every connection is encrypted with DTLS. The six confirmation words come from both ends' certificates, so a stranger cannot slip in unnoticed."],
+      ["No account, no tracking", "Pick a name and go. No sign up, no analytics, no ads. Your name and settings stay in your browser."]
+    ]
+  },
+  "faq": {
+    "kicker": "Questions",
+    "title": "Questions people ask before the first dance",
+    "items": [
+      ["Is tabtango free?", "Yes. It is free and open source under the MIT license."],
+      ["How do I share one tab with sound?", "Start a room, press Share a tab, pick the tab in your browser's picker and keep the option to also share its audio switched on. Friends hear the tab and your voice."],
+      ["How many people fit in a room?", "Five: you and four friends."],
+      ["Can friends join without installing anything?", "Yes. They open the invite link, type the six words or scan the QR code, and they are at the door. Nothing is installed. The extension is optional and only for the host."],
+      ["Can my friends click on my tab?", "No. They can point, ripple and laser, and you see it, but they cannot click, type or scroll in your browser. That is on purpose."],
+      ["Do I need the extension?", "No. Without it, cursors show up in the app on top of the stream. The extension adds them to the real tab and offers the page you are on to send to guests."],
+      ["How do friends join?", "Three ways, all with the same six words: type them, scan the QR code with a phone camera, or open the invite link. The link keeps the words after the #, a part browsers never send to any server. The words last ten minutes, and both sides compare six confirmation words before you let anyone in."],
+      ["Can we talk and see each other?", "Yes. Voice runs through a strong noise suppressor that works inside your browser, with a mic test. Cameras show as small tiles, and you can pick your microphone, camera and, where the browser allows it, your speaker."],
+      ["Which browsers work?", "Hosting works in desktop browsers that can share a tab. Guests can use any current browser, including on a phone. The extension needs a browser that loads unpacked Manifest V3 extensions."],
+      ["Does it work offline?", "The app installs and opens offline, but a room needs the internet to connect."]
+    ]
+  },
+  "cta": {
+    "title": "Pick a tab. Bring four friends.",
+    "start": "Start a room",
+    "join": "Join a room"
+  },
+  "footer": {
+    "made": "Made by",
+    "builtWith": "Built with",
+    "and": "and",
+    "more": "More from kwy404",
+    "license": "MIT licensed. Free, no ads, no tracking.",
+    "languages": "Languages",
+    "onPage": "On this page",
+    "source": "Source code",
+    "changelog": "Changelog",
+    "version": "Version",
+    "projects": [
+      ["monsoon", "Monsoon", "Utility first CSS with no build step"],
+      ["Voodoo.js", "Voodoo.js", "Reactive attributes for plain HTML"],
+      ["glyphfox", "glyphfox", "Icons that match any text"],
+      ["fontsketch", "fontsketch", "Turn your handwriting into a font"],
+      ["filefinch", "filefinch", "Send files peer to peer"],
+      ["howlden", "howlden", "Group chat, voice and video peer to peer"],
+      ["installkite", "installkite", "Make any website installable"],
+      ["kastor", "kastor", "TypeScript ORM for many databases"],
+      ["a11ymedic", "a11ymedic", "Accessibility checks with exact fixes"],
+      ["cookieowl", "cookieowl", "Cookie consent for LGPD and GDPR"]
+    ]
+  },
+  "notFound": {
+    "title": "This page missed a step",
+    "text": "Back to the dance floor",
+    "app": "or open the app"
+  }
+}

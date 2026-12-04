@@ -1,0 +1,217 @@
+{
+  "meta": {
+    "title": "tabtango: navega una pestaña con amigos, directo entre navegadores",
+    "description": "Comparte una pestaña con hasta cuatro amigos, directo entre navegadores. Ven en vivo con sonido, hablan, chatean y señalan con su cursor. Sin cuenta.",
+    "ogAlt": "Lino y Lua, dos periquitos, bailan tango junto a las palabras tabtango, navega una pestaña en compañía",
+    "ogTitle": "Navega una pestaña en compañía.",
+    "ogSub": "Comparte una pestaña con hasta cuatro amigos. Cursores en vivo, voz y chat, directo entre navegadores.",
+    "ogLabel": "Gratis y de código abierto",
+    "appDescription": "Comparte una pestaña del navegador con hasta cuatro amigos por WebRTC. Cursores de colores en vivo, voz con supresión de ruido, chat e invitaciones con seis palabras, un código QR o un enlace."
+  },
+  "nav": {
+    "skip": "Saltar al contenido",
+    "home": "Inicio de tabtango",
+    "sections": "Secciones de esta página",
+    "menu": "Menú",
+    "closeMenu": "Cerrar el menú",
+    "theme": "Tema claro u oscuro",
+    "lang": "Idioma",
+    "open": "Abrir la aplicación",
+    "items": [
+      ["how", "Cómo funciona"],
+      ["practice", "Pista de práctica"],
+      ["extension", "Extensión"],
+      ["download", "Descarga"],
+      ["limits", "Límites honestos"],
+      ["faq", "Preguntas"]
+    ]
+  },
+  "hero": {
+    "kicker": "Un manual paso a paso para navegar entre varios",
+    "title": ["Navega una pestaña", "en compañía."],
+    "lead": "Comparte una pestaña del navegador. Hasta cuatro amigos la ven en vivo con su sonido, hablan contigo y señalan en ella con sus propios cursores. Sin cuenta, sin instalar nada, sin servidor nuestro.",
+    "start": "Crear una sala",
+    "join": "Entrar con seis palabras",
+    "note": "Gratis y de código abierto. Funciona en navegadores de escritorio; tus amigos pueden entrar desde el móvil.",
+    "plateLabel": "Lámina I",
+    "plateCaption": "La pista es la pestaña que compartes. Pasa el puntero por ella y tú también dejas huellas.",
+    "frameUrl": "la pestaña que compartes",
+    "you": "Tú",
+    "pause": "Pausar la animación",
+    "play": "Reproducir la animación",
+    "art": "Lino y Lua, dos periquitos, bailan tango junto a una pestaña compartida mientras tres cursores de colores dejan huellas en ella",
+    "birdsAlt": "Lino y Lua, dos periquitos, bailan tango"
+  },
+  "figures": {
+    "kicker": "Tres figuras",
+    "title": "De una pestaña a cinco personas en menos de un minuto",
+    "figure": "Figura",
+    "items": [
+      ["Comparte una pestaña", "Crea una sala y elige la pestaña que quieres mostrar. Su sonido va incluido. La pestaña sigue funcionando con normalidad para ti.", "Comparte una pestaña: tus amigos la ven en vivo, con su sonido"],
+      ["Tus amigos entran de tres formas", "Un botón muestra seis palabras, un código QR y un enlace de invitación, todos con las mismas palabras. Tus amigos escriben las palabras, escanean el código o abren el enlace. Los dos comparan seis palabras de confirmación y tú los dejas entrar.", "Invitación con seis palabras, un código QR o un enlace, y luego seis palabras de confirmación"],
+      ["Señalen, hablen y sigan", "Todos ven el cursor de color de todos, las ondas de los clics y un puntero láser sobre la transmisión. Habla con supresión de ruido fuerte, activa las cámaras, chatea, comparte una ventana o la pantalla y envía la página en la que estás para que tus amigos la abran.", "Todos ven el cursor de color de todos, las ondas de los clics y un puntero láser"]
+    ]
+  },
+  "practice": {
+    "kicker": "Pista de práctica",
+    "title": "Prueba la capa de punteros aquí mismo",
+    "lead": "Tres invitados bailan por una pestaña compartida de mentira. Pasa el puntero por ella, elige una herramienta y un color, y decide con qué suavidad llegan sus cursores.",
+    "plateLabel": "Lámina II",
+    "stageLabel": "Una pestaña compartida de mentira con los cursores de tres invitados",
+    "stageHelp": "Pasa el puntero por la página, o enfócala y usa las flechas. Pulsa Intro o Espacio para hacer clic.",
+    "pageTitle": "la pestaña que compartes",
+    "toolsLabel": "Herramienta de puntero",
+    "tools": ["Puntero", "Láser", "Ocultar mi puntero"],
+    "namesLabel": "Mostrar nombres",
+    "seatLabel": "Tu color",
+    "seats": [
+      ["rose", "Rosa"],
+      ["green", "Verde"],
+      ["blue", "Azul"],
+      ["butter", "Mantequilla"]
+    ],
+    "smoothLabel": "Suavizado de cursores",
+    "smoothHint": "Bajo: los cursores saltan con cada paquete. Alto: se deslizan.",
+    "low": "Bajo",
+    "high": "Alto",
+    "status": "Tu cursor es %s. Herramienta: %s."
+  },
+  "ext": {
+    "kicker": "Extensión opcional",
+    "title": "La aplicación funciona sola. La extensión pone los cursores en la pestaña real.",
+    "lead": "Una página web no puede ver ni dibujar en otra pestaña, así que sin la extensión los cursores de tus amigos aparecen en la aplicación, sobre la transmisión. Con la pequeña extensión instalada en tu navegador, aparecen también en la propia pestaña que compartes.",
+    "colApp": "Solo la aplicación",
+    "colExt": "Con la extensión",
+    "app": [
+      "Compartir una pestaña con su sonido, o una ventana o la pantalla",
+      "Invitaciones con seis palabras, código QR o enlace, y palabras de confirmación",
+      "Capa de punteros en la aplicación: cursores, ondas, láser",
+      "Voz con supresión de ruido, cámaras y chat de texto",
+      "Enviar a mano la dirección de una página a los invitados"
+    ],
+    "extItems": [
+      "Todo lo que hace la aplicación",
+      "Cursores y ondas de clic de los invitados dibujados sobre la pestaña compartida real",
+      "Sígueme: se ofrece la dirección de la pestaña compartida para enviarla mientras navegas",
+      "Una comprobación de que la capa está en la pestaña que de verdad compartes"
+    ],
+    "figAlt": "La extensión dibuja los cursores de los invitados en la pestaña compartida real",
+    "followAlt": "Sígueme: la dirección de la página en la que estás llega a tus invitados"
+  },
+  "download": {
+    "kicker": "Descarga",
+    "title": "La extensión de tabtango",
+    "lead": "Una carpeta pequeña. La instalas a mano, porque no está en ninguna tienda de extensiones, y puedes leer cada archivo antes de hacerlo.",
+    "button": "Descargar la extensión",
+    "cardLabel": "Carné de baile",
+    "version": "Versión",
+    "size": "Tamaño",
+    "file": "Archivo",
+    "checksum": "SHA-256",
+    "checksumHint": "Compáralo con el archivo que descargaste, por ejemplo con sha256sum o certutil -hashfile.",
+    "copy": "Copiar la suma de comprobación",
+    "copied": "Copiado",
+    "canTitle": "Lo que puede hacer",
+    "can": [
+      "Dibujar los cursores, los nombres y las ondas de clic de tus invitados en la pestaña que compartes",
+      "Ofrecer la dirección de esa pestaña para que puedas enviarla a los invitados",
+      "Comprobar que está en la misma pestaña que compartes"
+    ],
+    "cannotTitle": "Lo que no puede hacer",
+    "cannot": [
+      "Hacer clic, escribir o desplazarse por nadie: los invitados nunca controlan tu navegador",
+      "Leer el contenido de tus páginas ni de tus otras pestañas",
+      "Enviar nada a ningún sitio salvo a la aplicación tabtango de tu propio navegador"
+    ],
+    "compat": "Funciona en navegadores de escritorio que cargan desde una carpeta una extensión Manifest V3 sin empaquetar. Los navegadores que solo aceptan extensiones firmadas aún no son compatibles.",
+    "install": "Instálala en tres pasos",
+    "steps": [
+      ["Descomprime", "Descomprime la descarga en una carpeta que vayas a conservar. El navegador carga la extensión desde esa carpeta."],
+      ["Activa el modo de desarrollador", "Abre la página de extensiones de tu navegador desde su menú y activa el modo de desarrollador."],
+      ["Carga la carpeta", "Elige Cargar descomprimida y selecciona la carpeta tabtango-extension. Después, en una sala, pulsa el botón de tabtango en la pestaña que compartes."]
+    ],
+    "drawn": "Las imágenes son dibujos de los pasos; las palabras de la página de tu navegador pueden variar un poco.",
+    "permsTitle": "Cada permiso y para qué sirve",
+    "perms": [
+      ["activeTab", "Permite a la extensión dibujar en una pestaña solo después de que pulses su botón en esa pestaña. No tiene acceso a tus otras pestañas."],
+      ["scripting", "Coloca el script de la capa en esa única pestaña, cuando lo pides."],
+      ["storage", "Recuerda qué pestaña muestra la capa mientras el navegador está abierto, para que la extensión siga funcionando si se reinicia. No se guarda nada cuando cierras el navegador."],
+      ["Acceso solo a la aplicación tabtango", "Un pequeño script puente se ejecuta en las páginas de la aplicación tabtango para que esta entregue las posiciones de los cursores a la extensión. No se ejecuta en ningún otro sitio."],
+      ["Opcional: acceso a sitios", "Se pide solo si activas Sígueme entre páginas. Permite que la capa vuelva cuando la pestaña compartida carga una página nueva. Puedes desactivarlo en la extensión cuando quieras."]
+    ],
+    "noControl": "Sin control remoto, a propósito",
+    "noControlText": "Los invitados pueden señalar, pero nadie puede hacer clic, escribir ni desplazarse en tu navegador, con o sin la extensión. Dejar que otras personas manejen tu navegador con tus sesiones iniciadas pondría tus cuentas en riesgo, así que tabtango no lo hace.",
+    "stepAlts": ["Descomprime la descarga en una carpeta", "Activa el modo de desarrollador en la página de extensiones", "Carga la carpeta descomprimida"]
+  },
+  "limits": {
+    "kicker": "Límites honestos",
+    "title": "Lo que permite un navegador, dicho sin rodeos",
+    "items": [
+      ["Una página web no puede tocar otras pestañas", "tabtango ve la pestaña compartida solo como vídeo. No puede leer ni cambiar la página. Es el navegador que te protege."],
+      ["Organizar requiere un navegador de escritorio", "Compartir una pestaña funciona en navegadores de escritorio. Los móviles y las tabletas entran como invitados, y la vista de invitado está hecha para ellos."],
+      ["El sonido de la pestaña necesita una marca", "Al elegir la pestaña, deja activada la opción de compartir también su audio, o tus amigos solo oirán tu voz."],
+      ["Algunas redes necesitan un servidor TURN", "La mayoría de las conexiones van directas entre navegadores. Unas pocas redes estrictas lo bloquean; añade tu propio servidor TURN en los ajustes."],
+      ["El anfitrión carga con la sala", "El vídeo va del anfitrión a cada invitado, así que su subida importa. Cinco personas es el máximo de una sala."],
+      ["Los puntos de encuentro son relés públicos", "Para encontrarse, los dos lados pasan un saludo cifrado por relés MQTT públicos. Solo ven un tema aleatorio y datos cifrados, y se dejan atrás en cuanto se conectan."]
+    ]
+  },
+  "privacy": {
+    "kicker": "Privado por diseño",
+    "title": "Directo entre navegadores",
+    "items": [
+      ["Ningún servidor nuestro", "El sitio son archivos estáticos. El vídeo, la voz, el chat y los cursores van directos entre navegadores por WebRTC."],
+      ["Cifrado de extremo a extremo", "Toda conexión está cifrada con DTLS. Las seis palabras de confirmación salen de los certificados de ambos extremos, así que un desconocido no puede colarse sin que se note."],
+      ["Sin cuenta, sin rastreo", "Elige un nombre y listo. Sin registro, sin analítica, sin anuncios. Tu nombre y tus ajustes se quedan en tu navegador."]
+    ]
+  },
+  "faq": {
+    "kicker": "Preguntas",
+    "title": "Lo que se pregunta antes del primer baile",
+    "items": [
+      ["¿tabtango es gratis?", "Sí. Es gratis y de código abierto, con licencia MIT."],
+      ["¿Cómo comparto una pestaña con sonido?", "Crea una sala, pulsa Compartir una pestaña, elige la pestaña en el selector del navegador y deja activada la opción de compartir también su audio. Tus amigos oyen la pestaña y tu voz."],
+      ["¿Cuántas personas caben en una sala?", "Cinco: tú y cuatro amigos."],
+      ["¿Pueden entrar mis amigos sin instalar nada?", "Sí. Abren el enlace de invitación, escriben las seis palabras o escanean el código QR, y ya están en la puerta. No se instala nada. La extensión es opcional y solo para quien organiza."],
+      ["¿Pueden mis amigos hacer clic en mi pestaña?", "No. Pueden señalar, hacer ondas y usar el láser, y tú lo ves, pero no pueden hacer clic, escribir ni desplazarse en tu navegador. Es a propósito."],
+      ["¿Necesito la extensión?", "No. Sin ella, los cursores aparecen en la aplicación sobre la transmisión. La extensión los añade a la pestaña real y ofrece la página en la que estás para enviarla a los invitados."],
+      ["¿Cómo entran mis amigos?", "De tres formas, todas con las mismas seis palabras: escribirlas, escanear el código QR con la cámara del móvil o abrir el enlace de invitación. El enlace guarda las palabras después del #, una parte que los navegadores nunca envían a ningún servidor. Las palabras duran diez minutos, y ambos lados comparan seis palabras de confirmación antes de que dejes entrar a nadie."],
+      ["¿Podemos hablar y vernos?", "Sí. La voz pasa por un supresor de ruido fuerte que funciona dentro de tu navegador, con prueba de micrófono. Las cámaras se ven como cuadros pequeños, y puedes elegir micrófono, cámara y, donde el navegador lo permite, altavoz."],
+      ["¿Qué navegadores funcionan?", "Organizar funciona en navegadores de escritorio que pueden compartir una pestaña. Los invitados pueden usar cualquier navegador actual, también en el móvil. La extensión necesita un navegador que cargue extensiones Manifest V3 sin empaquetar."],
+      ["¿Funciona sin conexión?", "La aplicación se instala y se abre sin conexión, pero una sala necesita internet para conectarse."]
+    ]
+  },
+  "cta": {
+    "title": "Elige una pestaña. Trae a cuatro amigos.",
+    "start": "Crear una sala",
+    "join": "Entrar en una sala"
+  },
+  "footer": {
+    "made": "Hecho por",
+    "builtWith": "Hecho con",
+    "and": "y",
+    "more": "Más de kwy404",
+    "license": "Licencia MIT. Gratis, sin anuncios, sin rastreo.",
+    "languages": "Idiomas",
+    "onPage": "En esta página",
+    "source": "Código fuente",
+    "changelog": "Historial de cambios",
+    "version": "Versión",
+    "projects": [
+      ["monsoon", "Monsoon", "CSS utilitario sin paso de compilación"],
+      ["Voodoo.js", "Voodoo.js", "Atributos reactivos para HTML sencillo"],
+      ["glyphfox", "glyphfox", "Iconos que combinan con cualquier texto"],
+      ["fontsketch", "fontsketch", "Convierte tu letra a mano en una fuente"],
+      ["filefinch", "filefinch", "Envía archivos directo entre dispositivos"],
+      ["howlden", "howlden", "Chat de grupo, voz y vídeo directos"],
+      ["installkite", "installkite", "Haz instalable cualquier sitio web"],
+      ["kastor", "kastor", "ORM de TypeScript para muchas bases de datos"],
+      ["a11ymedic", "a11ymedic", "Pruebas de accesibilidad con arreglos exactos"],
+      ["cookieowl", "cookieowl", "Consentimiento de cookies para LGPD y GDPR"]
+    ]
+  },
+  "notFound": {
+    "title": "Esta página se saltó un paso",
+    "text": "Volver a la pista de baile",
+    "app": "o abrir la aplicación"
+  }
+}
