@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0 (2026-12-04)
+
+Joining is one step.
+
+- Friends paste or type the six words, scan the QR code or open the invite link, and they are in the room. There are no confirmation words to compare and no "let in" button for the host, and a second or third friend joins the same way.
+- The invite closes on its own when a friend arrives, so the host is back on the shared tab. The door stays open for the next friend until you close it or the ten minutes run out.
+- The six words still do the security work: the handshake is sealed with a key made from them, so someone on the public relays without the words cannot get in. Because nothing is checked after the words, share them only with the people you mean and close the door once everyone is in. You can remove anyone from the people list.
+- The website, the READMEs, the illustration of the invite and SECURITY.md describe the new flow, in all four languages.
+
 ## 0.2.0 (2026-12-04)
 
 Spanish and Japanese, controls that look the same in every browser, and a new website.
