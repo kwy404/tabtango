@@ -1,7 +1,7 @@
 // Reads a tabtango QR code with the camera, where the browser can detect QR codes. Most people
 // simply point their phone camera at the code, which opens the app with the words filled in.
 
-import { wordsFromLink } from '../core/words.js';
+import { wordsFromLink } from '../core/words.js?v=236806b4a3';
 
 export async function scanWords(t) {
   const dialog = document.getElementById('scan-dialog');

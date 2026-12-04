@@ -3,7 +3,10 @@
 // two libraries from the CDN. Pages are fetched from the network first, so an update shows up on
 // the next load; the cache is the fallback. Rooms themselves always need the network.
 
-const CACHE = 'tabtango-app-v4';
+// VERSION is the asset version stamped by scripts/sync-core.mjs. The pages ask for scripts and
+// styles with ?v=VERSION, so the cache name and the precached URLs change with them.
+const VERSION = '236806b4a3';
+const CACHE = `tabtango-app-${VERSION}`;
 const SHELL = [
   './',
   'index.html',
@@ -56,7 +59,7 @@ self.addEventListener('install', (e) => {
   e.waitUntil(
     caches
       .open(CACHE)
-      .then((c) => Promise.allSettled(SHELL.map((u) => c.add(new Request(u, { cache: 'reload' })))))
+      .then((c) => Promise.allSettled(SHELL.map((u) => c.add(new Request(/^(js|core)\/|^app\.css$/.test(u) ? `${u}?v=${VERSION}` : u, { cache: 'reload' })))))
       .then(() => self.skipWaiting()),
   );
 });

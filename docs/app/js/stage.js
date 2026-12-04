@@ -2,7 +2,7 @@
 // cursors (smoothed by CursorInterpolator), name labels, click ripples and laser trails, and
 // turns this person's pointer or finger into normalized cursor packets.
 
-import { CursorInterpolator, CursorThrottle, KIND, LaserTrail, colorForSlot, fromNormalized, labelPlacement, toNormalized } from '../core/cursor.js';
+import { CursorInterpolator, CursorThrottle, KIND, LaserTrail, colorForSlot, fromNormalized, labelPlacement, toNormalized } from '../core/cursor.js?v=236806b4a3';
 
 const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5 19.5 12l-7 1.6L9 20.5z" stroke-width="1.5" stroke-linejoin="round"/></svg>';
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;

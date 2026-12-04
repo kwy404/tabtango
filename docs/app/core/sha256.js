@@ -1,7 +1,7 @@
 // Copied from src/ by scripts/sync-core.mjs. Edit the file in src/ instead.
 // SHA-256 (FIPS 180-4), small and synchronous, used for the confirmation words.
 
-import { toHex } from './bytes.js';
+import { toHex } from './bytes.js?v=236806b4a3';
 
 const K = new Uint32Array([
   0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,

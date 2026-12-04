@@ -1,15 +1,15 @@
 // The guest side of a room: knocks with the six words, answers the host's offer, shows the
 // confirmation words, then watches the shared tab, talks, chats and points.
 
-import { randomId } from '../core/bytes.js';
-import { colorForSlot, decodeCursor, encodeCursor } from '../core/cursor.js';
-import { safeFollowUrl } from '../core/follow.js';
-import { diagnose } from '../core/ice.js';
-import { PeerLink } from '../core/link.js';
-import { DoorKnocker } from '../core/pairing.js';
-import { message, parseMessage } from '../core/room.js';
-import { confirmWords } from '../core/words.js';
-import { addChat, reactChat } from './chat.js';
+import { randomId } from '../core/bytes.js?v=236806b4a3';
+import { colorForSlot, decodeCursor, encodeCursor } from '../core/cursor.js?v=236806b4a3';
+import { safeFollowUrl } from '../core/follow.js?v=236806b4a3';
+import { diagnose } from '../core/ice.js?v=236806b4a3';
+import { PeerLink } from '../core/link.js?v=236806b4a3';
+import { DoorKnocker } from '../core/pairing.js?v=236806b4a3';
+import { message, parseMessage } from '../core/room.js?v=236806b4a3';
+import { confirmWords } from '../core/words.js?v=236806b4a3';
+import { addChat, reactChat } from './chat.js?v=236806b4a3';
 
 export class GuestRoom {
   constructor({ S, stage, sinks, tiles, ice, brokers, toast, onEnd }) {

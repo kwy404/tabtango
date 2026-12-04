@@ -8,11 +8,11 @@
 // be let in by the host after both screens show the same confirmation words (see words.js).
 // The brokers are not ours and only ever see a random topic and ciphertext.
 
-import { Emitter } from './emitter.js';
-import { randomId } from './bytes.js';
-import { generateWords } from './words.js';
-import { RelayHub } from './relay.js';
-import { ReplayGuard, RENDEZVOUS_ITERATIONS, deriveRendezvous, openMessage, sealMessage } from './rendezvous.js';
+import { Emitter } from './emitter.js?v=236806b4a3';
+import { randomId } from './bytes.js?v=236806b4a3';
+import { generateWords } from './words.js?v=236806b4a3';
+import { RelayHub } from './relay.js?v=236806b4a3';
+import { ReplayGuard, RENDEZVOUS_ITERATIONS, deriveRendezvous, openMessage, sealMessage } from './rendezvous.js?v=236806b4a3';
 
 export const CODE_LIFETIME_MS = 10 * 60 * 1000;
 export const KNOCK_EVERY_MS = 1500;

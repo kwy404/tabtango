@@ -2,6 +2,7 @@
 // language listbox, the icon sprite and the footer. Pages live at the docs root or in docs/pt/,
 // docs/es/ and docs/ja/, so every internal link is written relative to `base` ('' or '../').
 import { glyphSymbols } from './glyphs.mjs';
+import { assetVersion } from '../asset-version.mjs';
 import { LANGS, STR } from './i18n.mjs';
 
 export const SITE = 'https://kwy404.github.io/tabtango/';
@@ -99,9 +100,9 @@ ${THEME_COLOR_SNIPPET}
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="${esc(L.code === 'ja' ? FONT_LINKS.ja : FONT_LINKS.latin)}">
 <link rel="stylesheet" href="${MONSOON_CSS}">
-<link rel="stylesheet" href="${p.base}site.css">
+<link rel="stylesheet" href="${p.base}site.css?v=${assetVersion()}">
 <script src="${VOODOO_JS}" data-manual defer></script>
-<script type="module" src="${p.base}site.js"></script>${ld}
+<script type="module" src="${p.base}site.js?v=${assetVersion()}"></script>${ld}
 </head>
 `;
 }

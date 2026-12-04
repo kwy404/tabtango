@@ -2,16 +2,16 @@
 // guests in after the confirmation words match, shares the tab and passes chat, cursors and
 // voices between everyone (the host is the hub of a star).
 
-import { randomId } from '../core/bytes.js';
-import { colorForSlot, decodeCursor, encodeCursor, withSlot } from '../core/cursor.js';
-import { safeFollowUrl } from '../core/follow.js';
-import { PeerLink, RELAY_SLOTS } from '../core/link.js';
-import { RoomDoor } from '../core/pairing.js';
-import { encodeQR, qrSvg } from '../core/qr.js';
-import { BEFORE_ADMIT, FROM_GUEST, Roster, message, parseMessage } from '../core/room.js';
-import { confirmWords, wordsLink } from '../core/words.js';
-import { addChat, reactChat } from './chat.js';
-import { captureTab } from './media.js';
+import { randomId } from '../core/bytes.js?v=236806b4a3';
+import { colorForSlot, decodeCursor, encodeCursor, withSlot } from '../core/cursor.js?v=236806b4a3';
+import { safeFollowUrl } from '../core/follow.js?v=236806b4a3';
+import { PeerLink, RELAY_SLOTS } from '../core/link.js?v=236806b4a3';
+import { RoomDoor } from '../core/pairing.js?v=236806b4a3';
+import { encodeQR, qrSvg } from '../core/qr.js?v=236806b4a3';
+import { BEFORE_ADMIT, FROM_GUEST, Roster, message, parseMessage } from '../core/room.js?v=236806b4a3';
+import { confirmWords, wordsLink } from '../core/words.js?v=236806b4a3';
+import { addChat, reactChat } from './chat.js?v=236806b4a3';
+import { captureTab } from './media.js?v=236806b4a3';
 
 const HOST_ID = 'host';
 

@@ -1,8 +1,8 @@
 // Chat items in the store, shared by the host and the guests: replies, reactions and
 // "point at this" messages that carry a spot on the shared tab.
 
-import { colorForSlot } from '../core/cursor.js';
-import { REACTIONS, applyReaction } from '../core/room.js';
+import { colorForSlot } from '../core/cursor.js?v=236806b4a3';
+import { REACTIONS, applyReaction } from '../core/room.js?v=236806b4a3';
 
 const MAX = 300;
 

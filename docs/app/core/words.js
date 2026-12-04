@@ -4,9 +4,9 @@
 // ignored, the first four letters are enough (BIP39 words are unique by their first four
 // letters), and a single typo is corrected when only one word is that close.
 
-import { WORDLIST } from './wordlist.js';
-import { randomBytes, utf8 } from './bytes.js';
-import { Sha256 } from './sha256.js';
+import { WORDLIST } from './wordlist.js?v=236806b4a3';
+import { randomBytes, utf8 } from './bytes.js?v=236806b4a3';
+import { Sha256 } from './sha256.js?v=236806b4a3';
 
 export const WORD_COUNT = 6;
 export const BITS_PER_WORD = 11;

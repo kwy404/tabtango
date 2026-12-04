@@ -1,7 +1,7 @@
 // English, Portuguese, Spanish and Japanese strings for the app. t(key, vars) reads the language
 // from the store, so every { t('...') } in the page updates when the language changes.
-import { ES } from './i18n-es.js';
-import { JA } from './i18n-ja.js';
+import { ES } from './i18n-es.js?v=236806b4a3';
+import { JA } from './i18n-ja.js?v=236806b4a3';
 
 export const STRINGS = {
   en: {

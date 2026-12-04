@@ -2,20 +2,20 @@
 // one reactive store ($store.tt) and call the actions below (act.*). Rooms, media and cursors
 // live in host.js, guest.js and stage.js; nothing here talks to a server of ours.
 
-import { defineControls, nameSelectTriggers } from './controls.js';
-import { checkStun, STUN_SERVERS, buildIceServers, parseTurn } from '../core/ice.js';
-import { MAX_PEOPLE, cleanName } from '../core/room.js';
-import { resolvePhrase, resolveWord, splitPhrase, wordsFromLink } from '../core/words.js';
-import { ExtensionClient } from './ext.js';
-import { GuestRoom } from './guest.js';
-import { HostRoom } from './host.js';
-import { HTML_LANG, LANGS, LANG_NAMES, pickLanguage, translate } from './i18n.js';
-import { hasReacted } from './chat.js';
-import { AudioSinks, canShareTab } from './media.js';
-import { ContextMenu, attachContextMenus } from './menu.js';
-import { Stage } from './stage.js';
-import { Tiles } from './tiles.js';
-import { NOISE_MODES, VoiceChain } from './voice.js';
+import { defineControls, nameSelectTriggers } from './controls.js?v=236806b4a3';
+import { checkStun, STUN_SERVERS, buildIceServers, parseTurn } from '../core/ice.js?v=236806b4a3';
+import { MAX_PEOPLE, cleanName } from '../core/room.js?v=236806b4a3';
+import { resolvePhrase, resolveWord, splitPhrase, wordsFromLink } from '../core/words.js?v=236806b4a3';
+import { ExtensionClient } from './ext.js?v=236806b4a3';
+import { GuestRoom } from './guest.js?v=236806b4a3';
+import { HostRoom } from './host.js?v=236806b4a3';
+import { HTML_LANG, LANGS, LANG_NAMES, pickLanguage, translate } from './i18n.js?v=236806b4a3';
+import { hasReacted } from './chat.js?v=236806b4a3';
+import { AudioSinks, canShareTab } from './media.js?v=236806b4a3';
+import { ContextMenu, attachContextMenus } from './menu.js?v=236806b4a3';
+import { Stage } from './stage.js?v=236806b4a3';
+import { Tiles } from './tiles.js?v=236806b4a3';
+import { NOISE_MODES, VoiceChain } from './voice.js?v=236806b4a3';
 
 const V = window.V;
 const KEY = 'tabtango:settings';
@@ -663,7 +663,7 @@ const act = {
     S.stun.state = r.ok ? 'ok' : 'fail';
   },
   async scan() {
-    const { scanWords } = await import('./scan.js');
+    const { scanWords } = await import('./scan.js?v=236806b4a3');
     const words = await scanWords(t);
     if (words) {
       S.join.words = words.slice(0, 6);
