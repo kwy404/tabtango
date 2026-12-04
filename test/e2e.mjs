@@ -376,9 +376,14 @@ try {
   const devs = await evalIn(host, () => ({ mics: window.tabtango.S.devices.mics, cams: window.tabtango.S.devices.cams, mic: window.tabtango.mic().raw.getAudioTracks()[0].getSettings().deviceId, cam: window.tabtango.host().cam.getSettings().deviceId }));
   const newMic = devs.mics.find((d) => d.id !== devs.mic);
   const newCam = devs.cams.find((d) => d.id !== devs.cam);
-  await host.page.selectOption('#pick-mic', newMic.id);
+  // The pickers are Voodoo.js listboxes: the first option is the system default, then the devices in order.
+  const pickDevice = async (page, id, index) => {
+    await page.click(id);
+    await page.click(`${id}-list [role="option"] >> nth=${index + 1}`);
+  };
+  await pickDevice(host.page, '#pick-mic', devs.mics.findIndex((d) => d.id === newMic.id));
   await waitIn(host, (id) => window.tabtango.mic()?.raw.getAudioTracks()[0].getSettings().deviceId === id && window.tabtango.mic().chain, newMic.id, 15000);
-  await host.page.selectOption('#pick-cam', newCam.id);
+  await pickDevice(host.page, '#pick-cam', devs.cams.findIndex((d) => d.id === newCam.id));
   await waitIn(host, (id) => window.tabtango.host().cam?.getSettings().deviceId === id, newCam.id, 15000);
   const hostAudio = () => evalIn(guest, async () => (await window.tabtango.guest().link.stats()).audioBytesIn);
   let h1 = await hostAudio();

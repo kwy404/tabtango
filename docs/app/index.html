@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <title>tabtango</title>
   <meta name="description" content="Share a browser tab with up to four friends, peer to peer. They watch live, talk, chat and point with their own cursors.">
-  <meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#06080d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f7ece3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#100d26" media="(prefers-color-scheme: dark)">
 <script>(function(){var r=document.documentElement,m=document.querySelectorAll('meta[name="theme-color"]'),c=[],d,l,i;for(i=0;i<m.length;i++){c.push(m[i].content);var q=m[i].media||"";if(/dark/.test(q))d=m[i].content;else if(/light/.test(q))l=m[i].content}function s(){var t=r.getAttribute("data-theme");for(var j=0;j<m.length;j++)m[j].content=t==="dark"&&d?d:t==="light"&&l?l:c[j]}s();new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"]})})();</script>
   <meta name="color-scheme" content="dark light">
   <link rel="manifest" href="manifest.webmanifest">
@@ -14,8 +14,8 @@
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..700&family=Instrument+Serif:ital@0;1&display=swap">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.0/dist/monsoon.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Geist+Mono:wght@400..600&family=Rozha+One&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.1/dist/monsoon.min.css">
   <link rel="stylesheet" href="app.css">
   <script>
     // Follows the system unless the person picked a theme before (Voodoo.js keeps the choice in voodoo:theme).
@@ -30,7 +30,7 @@
       } catch (e) {}
     })();
   </script>
-  <script src="https://cdn.jsdelivr.net/npm/voodoojs@1.0.0/dist/voodoo.full.min.js" data-manual defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/voodoojs@1.1.1/dist/voodoo.full.min.js" data-manual defer></script>
   <script type="module" src="js/main.js"></script>
 </head>
 <body class="tt">
@@ -94,10 +94,7 @@
       <span class="bar-count" data-count>{ t('room.count', { n: $store.tt.count }) }</span>
     </span>
     <span class="bar-gap"></span>
-    <div class="segmented segmented-sm lang" role="radiogroup" :aria-label="t('app.lang')">
-      <label class="segmented-item"><input type="radio" name="lang" value="en" :checked="$store.tt.lang === 'en'" @change="act.setLang('en')"> EN</label>
-      <label class="segmented-item"><input type="radio" name="lang" value="pt" :checked="$store.tt.lang === 'pt'" @change="act.setLang('pt')"> PT</label>
-    </div>
+    <template data-late><v-select id="lang-pick" class="tt-select tt-lang" size="sm" :aria-label="t('app.lang')" :options="langOptions" :value="$store.tt.lang" @change="act.setLang($detail)"></v-select></template>
     <button class="btn btn-ghost btn-sm btn-square icon-btn theme-btn" type="button" v-theme-toggle :aria-label="t('app.theme')">
       <svg class="ic ic-moon"><use href="#i-moon"/></svg><svg class="ic ic-sun"><use href="#i-sun"/></svg>
     </button>
@@ -328,7 +325,7 @@
             <input class="input input-sm" type="url" inputmode="url" v-model="$store.tt.pageDraft" :placeholder="t('pages.url')" :aria-label="t('pages.url')">
             <button class="btn btn-outline btn-sm" type="submit">{ t('pages.send') }</button>
           </form>
-          <label class="label small" v-show="$store.tt.role === 'host'"><input type="checkbox" class="checkbox checkbox-sm" :checked="$store.tt.dropQuery" @change="act.setDropQuery($event.target.checked)"> { t('pages.dropQuery') }</label>
+          <template data-late><v-switch class="tt-switch" v-show="$store.tt.role === 'host'" :label="t('pages.dropQuery')" :checked="$store.tt.dropQuery" @change="act.setDropQuery($detail)"></v-switch></template>
           <p class="hint warn" v-show="$store.tt.pageError">{ t($store.tt.pageError || 'pages.bad') }</p>
           <ul class="pages">
             <li v-for="pg in $store.tt.pages" :key="pg.id">
@@ -414,10 +411,7 @@
 
       <div class="set-row">
         <span class="label">{ t('settings.lang') }</span>
-        <div class="segmented segmented-sm" role="radiogroup" :aria-label="t('settings.lang')">
-          <label class="segmented-item"><input type="radio" name="lang2" :checked="$store.tt.lang === 'en'" @change="act.setLang('en')"> English</label>
-          <label class="segmented-item"><input type="radio" name="lang2" :checked="$store.tt.lang === 'pt'" @change="act.setLang('pt')"> Português</label>
-        </div>
+        <template data-late><v-select id="lang-pick-2" class="tt-select" size="sm" :aria-label="t('settings.lang')" :options="langOptions" :value="$store.tt.lang" @change="act.setLang($detail)"></v-select></template>
       </div>
       <div class="set-row">
         <span class="label">{ t('settings.theme') }</span>
@@ -430,21 +424,12 @@
       <section class="set-block" id="device-settings">
         <h3>{ t('settings.devices') }</h3>
         <p class="muted small">{ t('settings.devicesHint') }</p>
-        <label class="label small" for="pick-mic">{ t('settings.mic') }</label>
-        <select id="pick-mic" class="select select-sm" @change="act.setMicDevice($event.target.value)">
-          <option value="" :selected="!$store.tt.devices.micId">{ t('settings.default') }</option>
-          <option v-for="d in $store.tt.devices.mics" :key="d.id" :value="d.id" :selected="d.id === $store.tt.devices.micId">{ d.label }</option>
-        </select>
-        <label class="label small" for="pick-cam">{ t('settings.camera') }</label>
-        <select id="pick-cam" class="select select-sm" @change="act.setCamDevice($event.target.value)">
-          <option value="" :selected="!$store.tt.devices.camId">{ t('settings.default') }</option>
-          <option v-for="d in $store.tt.devices.cams" :key="d.id" :value="d.id" :selected="d.id === $store.tt.devices.camId">{ d.label }</option>
-        </select>
-        <label class="label small" for="pick-speaker" v-show="$store.tt.devices.canPickSpeaker">{ t('settings.speaker') }</label>
-        <select id="pick-speaker" class="select select-sm" v-show="$store.tt.devices.canPickSpeaker" @change="act.setSpeakerDevice($event.target.value)">
-          <option value="" :selected="!$store.tt.devices.speakerId">{ t('settings.default') }</option>
-          <option v-for="d in $store.tt.devices.speakers" :key="d.id" :value="d.id" :selected="d.id === $store.tt.devices.speakerId">{ d.label }</option>
-        </select>
+        <span class="label small" id="pick-mic-label">{ t('settings.mic') }</span>
+        <template data-late><v-select id="pick-mic" class="tt-select" size="sm" :aria-label="t('settings.mic')" :options="deviceOptions($store.tt.devices.mics, t('settings.default'))" :value="deviceValue($store.tt.devices.micId)" @change="act.setMicDevice(fromDevice($detail))"></v-select></template>
+        <span class="label small" id="pick-cam-label">{ t('settings.camera') }</span>
+        <template data-late><v-select id="pick-cam" class="tt-select" size="sm" :aria-label="t('settings.camera')" :options="deviceOptions($store.tt.devices.cams, t('settings.default'))" :value="deviceValue($store.tt.devices.camId)" @change="act.setCamDevice(fromDevice($detail))"></v-select></template>
+        <span class="label small" id="pick-speaker-label" v-show="$store.tt.devices.canPickSpeaker">{ t('settings.speaker') }</span>
+        <template data-late><v-select id="pick-speaker" class="tt-select" size="sm" v-show="$store.tt.devices.canPickSpeaker" :aria-label="t('settings.speaker')" :options="deviceOptions($store.tt.devices.speakers, t('settings.default'))" :value="deviceValue($store.tt.devices.speakerId)" @change="act.setSpeakerDevice(fromDevice($detail))"></v-select></template>
         <p class="muted small" v-show="!$store.tt.devices.canPickSpeaker">{ t('settings.noSpeaker') }</p>
       </section>
 
@@ -456,9 +441,10 @@
           <label class="segmented-item"><input type="radio" name="noise" value="standard" :checked="$store.tt.noise.mode === 'standard'" @change="act.setNoiseMode('standard')"> { t('settings.noise.standard') }</label>
           <label class="segmented-item"><input type="radio" name="noise" value="strong" :checked="$store.tt.noise.mode === 'strong'" @change="act.setNoiseMode('strong')"> { t('settings.noise.strong') }</label>
         </div>
-        <label class="label small" v-show="$store.tt.noise.mode === 'strong'">{ t('settings.sensitivity') }
-          <input type="range" class="range range-sm" min="0" max="100" step="5" .value="$store.tt.noise.sensitivity" @input="act.setSensitivity($event.target.value)">
-        </label>
+        <div class="set-slider" v-show="$store.tt.noise.mode === 'strong'">
+          <span class="label small" id="sens-label">{ t('settings.sensitivity') }</span>
+          <template data-late><tt-slider :min="0" :max="100" :step="5" :value="$store.tt.noise.sensitivity" :label="t('settings.sensitivity')" @slide="act.setSensitivity($detail)"></tt-slider></template>
+        </div>
         <div class="row">
           <button id="mic-test" class="btn btn-outline btn-sm" type="button" @click="act.toggleMicTest()" :aria-pressed="$store.tt.noise.testing ? 'true' : 'false'">{ $store.tt.noise.testing ? t('settings.micTestStop') : t('settings.micTest') }</button>
           <span class="meter-bar" aria-hidden="true"><i :style="{ width: $store.tt.noise.level + '%' }"></i></span>

@@ -2,6 +2,7 @@
 // one reactive store ($store.tt) and call the actions below (act.*). Rooms, media and cursors
 // live in host.js, guest.js and stage.js; nothing here talks to a server of ours.
 
+import { defineControls } from './controls.js';
 import { checkStun, STUN_SERVERS, buildIceServers, parseTurn } from '../core/ice.js';
 import { MAX_PEOPLE, cleanName } from '../core/room.js';
 import { resolvePhrase, resolveWord, splitPhrase, wordsFromLink } from '../core/words.js';
@@ -669,6 +670,13 @@ const act = {
   },
 };
 
+// Options for the ready-made v-select components. An empty value means nothing chosen there, but
+// "" is a real choice for a device (the system default), so devices travel as "d:<id>".
+const LANG_NAMES = { en: 'English', pt: 'Português' };
+V.config.globals.langOptions = LANGS.map((code) => ({ value: code, label: LANG_NAMES[code] || code }));
+V.config.globals.deviceOptions = (list, fallback) => [{ value: 'd:', label: fallback }, ...(list || []).map((d) => ({ value: `d:${d.id}`, label: d.label }))];
+V.config.globals.deviceValue = (id) => `d:${id || ''}`;
+V.config.globals.fromDevice = (v) => String(v ?? '').replace(/^d:/, '');
 V.config.globals.t = t;
 V.config.globals.act = act;
 V.config.globals.fmtTime = (at) => new Date(at).toLocaleTimeString(S.lang === 'pt' ? 'pt-BR' : 'en', { hour: '2-digit', minute: '2-digit' });
@@ -804,6 +812,10 @@ V.effect(() => {
   else if (had) toast('menu.noDriver');
 });
 
+// The ready-made controls read the store and the helpers above the moment they are in the page,
+// so they wait in <template data-late> until everything exists.
+for (const tpl of document.querySelectorAll('template[data-late]')) tpl.replaceWith(tpl.content);
+defineControls(V);
 V.start();
 document.documentElement.classList.add('is-ready');
 if (joinFromLink) act.join();
