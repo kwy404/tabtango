@@ -1,12 +1,42 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
-<head><script>/*cs-force*/(function(){var r=document.documentElement,q=matchMedia('(prefers-color-scheme: light)'),L={'colmeia-clara':1,papel:1};function t(){var s=r.getAttribute('data-site-theme');if(s)return L[s]?'light':'dark';var a=r.getAttribute('data-theme');if(a==='light'||a==='dark')return a;return q.matches?'light':'dark'}function p(){var c='only '+t(),m=document.querySelectorAll('meta[name=color-scheme]'),i;if(r.style.colorScheme!==c)r.style.colorScheme=c;if(!m.length&&document.head){var n=document.createElement('meta');n.name='color-scheme';document.head.appendChild(n);m=[n]}for(i=0;i<m.length;i++)if(m[i].content!==c)m[i].content=c}var z=document.createElement('style');z.textContent=':root[data-theme=light],:root.light{color-scheme:only light!important}:root[data-theme=dark],:root.dark{color-scheme:only dark!important}:root[data-site-theme=colmeia-clara],:root[data-site-theme=papel]{color-scheme:only light!important}';(document.head||r).appendChild(z);p();new MutationObserver(p).observe(r,{attributes:true,attributeFilter:['data-theme','data-site-theme','style']});if(q.addEventListener)q.addEventListener('change',p);document.addEventListener('DOMContentLoaded',p)})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Not found: tabtango</title>
-<meta name="color-scheme" content="dark light">
-<script>(function(){try{var t=localStorage.getItem('voodoo:theme');if(t&&t.charAt(0)==='"')t=JSON.parse(t);if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';var r=document.documentElement;r.setAttribute('data-theme',t);r.style.colorScheme=t}catch(e){}})();</script>
-<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#05070b" media="(prefers-color-scheme: dark)">
-<script>(function(){var r=document.documentElement,m=document.querySelectorAll('meta[name="theme-color"]'),c=[],d,l,i;for(i=0;i<m.length;i++){c.push(m[i].content);var q=m[i].media||"";if(/dark/.test(q))d=m[i].content;else if(/light/.test(q))l=m[i].content}function s(){var t=r.getAttribute("data-theme");for(var j=0;j<m.length;j++)m[j].content=t==="dark"&&d?d:t==="light"&&l?l:c[j]}s();new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"]})})();</script>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>(function(){var r=document.documentElement,q=matchMedia('(prefers-color-scheme: light)');function t(){var a=r.getAttribute('data-theme');if(a==='light'||a==='dark')return a;return q.matches?'light':'dark'}function p(){var c='only '+t(),m=document.querySelector('meta[name=color-scheme]');if(r.style.colorScheme!==c)r.style.colorScheme=c;if(m&&m.content!==c)m.content=c}try{var s=localStorage.getItem('voodoo:theme');if(s&&s.charAt(0)==='"')s=JSON.parse(s);if(s==='light'||s==='dark')r.setAttribute('data-theme',s)}catch(e){}p();new MutationObserver(p).observe(r,{attributes:true,attributeFilter:['data-theme','style']})})();</script>
+<title>404 tabtango</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7ece3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#100d26" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/tabtango/favicon.svg" type="image/svg+xml">
-<style>html{background:#05070b;color:#e6ebf1;font:16px/1.5 ui-sans-serif,system-ui,sans-serif}html[data-theme='light']{background:#f3f4f6;color:#10151d}body{min-height:100vh;margin:0;display:grid;place-items:center;text-align:center;padding:24px}a{color:#86b5b0}html[data-theme='light'] a{color:#0f6b66}img{width:200px;height:auto}</style></head>
-<body><main><img src="/tabtango/assets/brand/parakeets-head.svg" alt=""><h1>This page missed a step</h1><p><a href="/tabtango/">Back to the dance floor</a> or <a href="/tabtango/app/">open the app</a>.</p></main></body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Geist+Mono:wght@400..600&family=Mynerve&family=Rozha+One&display=swap">
+<style>
+:root { color-scheme: only light !important; --paper: #f7ece3; --ink: #1e1b45; --rose: #b81d57; --line: rgba(30, 27, 69, .25); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { color-scheme: only dark !important; --paper: #100d26; --ink: #f4e7da; --rose: #ff6c9f; --line: rgba(244, 231, 218, .25); } }
+:root[data-theme='dark'] { color-scheme: only dark !important; --paper: #100d26; --ink: #f4e7da; --rose: #ff6c9f; --line: rgba(244, 231, 218, .25); }
+:root[data-theme='light'] { color-scheme: only light !important; --paper: #f7ece3; --ink: #1e1b45; --rose: #b81d57; --line: rgba(30, 27, 69, .25); }
+* { box-sizing: border-box; }
+html { background: var(--paper); color: var(--ink); font: 17px/1.55 'DM Sans', system-ui, sans-serif; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+main { width: min(560px, 100%); text-align: center; }
+img { width: 180px; height: auto; }
+h1 { font: 400 clamp(26px, 6vw, 38px)/1.15 'Rozha One', Georgia, serif; margin: 12px 0 6px; text-wrap: balance; }
+section { padding: 14px 0; border-top: 1px dashed var(--line); }
+section:first-of-type { border-top: 0; }
+section h1 { font-size: clamp(20px, 4.4vw, 26px); }
+section:first-of-type h1 { font-size: clamp(26px, 6vw, 38px); }
+p { margin: 0; }
+a { color: var(--rose); font-weight: 600; margin: 0 6px; display: inline-block; }
+a:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; border-radius: 4px; }
+</style>
+</head>
+<body><main><img src="/tabtango/assets/brand/head.svg" width="236" height="168" alt="">
+<section lang="en"><h1>This page missed a step</h1><p><a href="/tabtango/">Back to the dance floor</a> <a href="/tabtango/app/">or open the app</a></p></section>
+<section lang="pt-BR"><h1>Esta página perdeu um passo</h1><p><a href="/tabtango/pt/">Voltar para a pista de dança</a> <a href="/tabtango/app/">ou abrir o app</a></p></section>
+<section lang="es"><h1>Esta página se saltó un paso</h1><p><a href="/tabtango/es/">Volver a la pista de baile</a> <a href="/tabtango/app/">o abrir la aplicación</a></p></section>
+<section lang="ja"><h1>このページはステップを踏み外しました</h1><p><a href="/tabtango/ja/">ダンスフロアに戻る</a> <a href="/tabtango/app/">またはアプリを開く</a></p></section>
+</main></body>
 </html>

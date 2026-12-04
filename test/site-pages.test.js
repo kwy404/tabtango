@@ -1,15 +1,16 @@
-// The static site: generated pages in sync, both languages complete, the app's translations
+// The static site: generated pages in sync, four languages complete, the app's translations
 // complete, a correctly scoped PWA, the extension zip current, and the footer the family shares.
 import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { HTML_LANG, LANGS, LANG_NAMES, STRINGS, pickLanguage, translate } from '../docs/app/js/i18n.js';
-import { COPY } from '../scripts/site/copy.mjs';
+import { LANGS as SITE_LANGS, STR, checkStrings } from '../scripts/site/i18n.mjs';
 import { ZIP_PATH, buildZip, sha256, unzip } from '../scripts/pack-extension.mjs';
 
 const read = (p) => readFileSync(p, 'utf8');
-const shape = (v) => (Array.isArray(v) ? v.map(shape) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, shape(x)])) : typeof v);
+const VERSION = JSON.parse(read('package.json')).version;
+const PAGE = (code) => (code === 'en' ? 'docs/index.html' : `docs/${code}/index.html`);
 
 describe('generated files', () => {
   it('pages, core copies, links and the extension zip are current', () => {
@@ -66,40 +67,82 @@ describe('languages', () => {
     expect(pickLanguage(undefined, ['ja-JP'])).toBe('ja');
   });
 
-  it('has the same landing copy structure in both languages', () => {
-    expect(shape(COPY.pt)).toEqual(shape(COPY.en));
+  it('has every website string in all four languages, with search friendly titles', () => {
+    const { problems, counts } = checkStrings();
+    expect(problems).toEqual([]);
+    expect(SITE_LANGS.map((l) => l.code)).toEqual(['en', ...others]);
+    expect(new Set(Object.values(counts)).size).toBe(1);
+  });
+
+  it('translates the labels a screen reader reads on the website, not only the visible text', () => {
+    for (const l of SITE_LANGS) {
+      const t = STR[l.code];
+      for (const key of ['skip', 'home', 'sections', 'menu', 'theme', 'lang', 'open']) expect(t.nav[key].trim().length, `${l.code} nav.${key}`).toBeGreaterThan(0);
+      expect(t.hero.art.length, l.code).toBeGreaterThan(20);
+      for (const [, , alt] of t.figures.items) expect(alt.length, l.code).toBeGreaterThan(10);
+      if (l.code !== 'en') expect(t.hero.title[0], l.code).not.toBe(STR.en.hero.title[0]);
+    }
   });
 });
 
-describe('landing and app pages', () => {
-  const en = read('docs/index.html');
-  const pt = read('docs/pt/index.html');
+describe('website pages and app page', () => {
+  const pages = Object.fromEntries(SITE_LANGS.map((l) => [l.code, read(PAGE(l.code))]));
   const app = read('docs/app/index.html');
 
   it('use Monsoon 0.2.1 and Voodoo.js 1.1.1', () => {
-    for (const html of [en, pt, app]) {
+    for (const html of [...Object.values(pages), app]) {
       expect(html).toContain('https://cdn.jsdelivr.net/npm/monsooncss@0.2.1/dist/monsoon.min.css');
       expect(html).toContain('https://cdn.jsdelivr.net/npm/voodoojs@1.1.1/dist/voodoo.full.min.js');
     }
     expect(app).toMatch(/v-data|v-show|v-for/);
   });
 
+  it('declare their language, canonical address and every alternate', () => {
+    for (const l of SITE_LANGS) {
+      const html = pages[l.code];
+      expect(html, l.code).toContain(`<html lang="${l.html}"`);
+      expect(html, l.code).toContain(`<link rel="canonical" href="https://kwy404.github.io/tabtango/${l.dir}">`);
+      for (const other of SITE_LANGS) expect(html, `${l.code} to ${other.code}`).toContain(`hreflang="${other.html}"`);
+      expect(html, l.code).toContain('hreflang="x-default"');
+      expect(html, l.code).toContain(`https://kwy404.github.io/tabtango/og/${l.code}.png`);
+      expect(html, l.code).toMatch(/"@type":\s*"FAQPage"/);
+      expect(html.match(/<h1[\s>]/g), l.code).toHaveLength(1);
+    }
+  });
+
+  it('forces one color scheme the way Voodoo.js sets the theme, so forced dark cannot recolor it', () => {
+    const css = read('docs/site.css');
+    expect(css).toContain('color-scheme: only light !important');
+    expect(css).toContain('color-scheme: only dark !important');
+    for (const html of Object.values(pages)) expect(html).toContain("'only '+t()");
+  });
+
   it('have the footer credits and the family links', () => {
-    for (const html of [en, pt]) {
+    for (const l of SITE_LANGS) {
+      const html = pages[l.code];
       expect(html).toContain('Alexandre Kohler');
       expect(html).toContain('href="https://github.com/kwy404" rel="me noopener"');
       expect(html).toContain('href="https://www.linkedin.com/in/alexandre-silva-173687256/" rel="me noopener"');
-      expect(html).toMatch(/Built with|Feito com/);
-      for (const slug of ['monsoon', 'Voodoo.js', 'kastor', 'fontsketch', 'filefinch', 'howlden', 'installkite', 'a11ymedic', 'cookieowl']) expect(html).toContain(`https://kwy404.github.io/${slug}/`);
+      for (const slug of ['monsoon', 'Voodoo.js', 'glyphfox', 'kastor', 'fontsketch', 'filefinch', 'howlden', 'installkite', 'a11ymedic', 'cookieowl']) expect(html, `${l.code} ${slug}`).toContain(`https://kwy404.github.io/${slug}/`);
     }
   });
 
   it('say what needs the extension and that there is no remote control', () => {
-    expect(en).toContain('The app works on its own');
-    expect(en).toContain('No remote control, on purpose');
-    expect(en).toContain('href="extension/tabtango-extension-0.1.0.zip" download');
-    expect(pt).toContain('href="../extension/tabtango-extension-0.1.0.zip" download');
-    expect(pt).toContain('Sem controle remoto, de propósito');
+    expect(pages.en).toContain('The app works on its own');
+    expect(pages.en).toContain('No remote control, on purpose');
+    expect(pages.en).toContain(`href="extension/tabtango-extension-${VERSION}.zip" download`);
+    for (const code of ['pt', 'es', 'ja']) expect(pages[code]).toContain(`href="../extension/tabtango-extension-${VERSION}.zip" download`);
+    expect(pages.pt).toContain('Sem controle remoto, de propósito');
+    expect(pages.es).toContain('Sin control remoto, a propósito');
+  });
+
+  it('use no native looking controls: the website controls are Voodoo.js components', () => {
+    for (const html of Object.values(pages)) {
+      expect(html).not.toMatch(/<(select|input|textarea)[\s>]/);
+      expect(html).toContain('<v-select');
+      expect(html).toContain('<v-switch');
+      expect(html).toContain('<tg-slider');
+    }
   });
 
   it('offer the invite three ways in the app: words, QR code and a link with Copy', () => {
@@ -111,8 +154,31 @@ describe('landing and app pages', () => {
 
   it('respect reduced motion', () => {
     expect(read('docs/site.css')).toContain('prefers-reduced-motion');
+    expect(read('docs/site.js')).toContain('prefers-reduced-motion');
     expect(read('docs/app/app.css')).toContain('prefers-reduced-motion');
     for (const f of readdirSync('assets/illustrations')) expect(read(join('assets/illustrations', f))).toContain('prefers-reduced-motion');
+  });
+
+  it('keep the search files in step: sitemap with alternates, robots, a 404 that is not indexed', () => {
+    const sitemap = read('docs/sitemap.xml');
+    for (const l of SITE_LANGS) expect(sitemap).toContain(`<loc>https://kwy404.github.io/tabtango/${l.dir}</loc>`);
+    expect(sitemap).toContain('xhtml:link');
+    expect(read('docs/robots.txt')).toContain('Sitemap: https://kwy404.github.io/tabtango/sitemap.xml');
+    expect(read('docs/404.html')).toContain('noindex');
+  });
+});
+
+describe('READMEs', () => {
+  const files = { en: 'README.md', 'pt-BR': 'i18n/README.pt-BR.md', es: 'i18n/README.es.md', ja: 'i18n/README.ja.md' };
+
+  it('link to each other with a language line and point to their own website page', () => {
+    for (const [code, file] of Object.entries(files)) {
+      const text = read(file);
+      for (const other of ['README.md', 'README.pt-BR.md', 'README.es.md', 'README.ja.md']) if (!file.endsWith(other)) expect(text, `${code} ${other}`).toContain(other);
+      expect(text, code).toContain('https://kwy404.github.io/tabtango/');
+    }
+    expect(read('i18n/README.es.md')).toContain('https://kwy404.github.io/tabtango/es/');
+    expect(read('i18n/README.ja.md')).toContain('https://kwy404.github.io/tabtango/ja/');
   });
 });
 
@@ -162,7 +228,7 @@ describe('extension package', () => {
     walk('extension');
     const entries = unzip(buildZip());
     expect(entries.map((e) => e.name).sort()).toEqual(files.map((f) => `tabtango-extension/${f}`).sort());
-    expect(JSON.parse(entries.find((e) => e.name === 'tabtango-extension/manifest.json').data.toString('utf8')).version).toBe('0.1.0');
+    expect(JSON.parse(entries.find((e) => e.name === 'tabtango-extension/manifest.json').data.toString('utf8')).version).toBe(VERSION);
   });
 
   it('the zip the site serves holds exactly the extension sources, byte for byte', () => {
@@ -184,8 +250,9 @@ describe('extension package', () => {
   it('shows the real size and SHA-256 of that zip on the landing page', () => {
     const served = readFileSync(ZIP_PATH);
     const html = read('docs/index.html');
+    expect(JSON.parse(read('extension/manifest.json')).version).toBe(VERSION);
     expect(html).toContain(`<code data-sha256>${sha256(served)}</code>`);
     expect(html).toContain(`${(served.length / 1024).toFixed(1)} kB`);
-    expect(html).toContain('<dd>0.1.0</dd>');
+    expect(html).toContain(`<dd>${VERSION}</dd>`);
   });
 });

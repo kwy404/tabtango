@@ -253,6 +253,8 @@ const copy = (from, to) => {
 out('docs/assets/brand/parakeets.svg', mascot(true, { beams: false }));
 out('docs/assets/brand/parakeets-light.svg', mascot(false, { beams: false }));
 copy('assets/brand/head-dark.svg', 'docs/assets/brand/parakeets-head.svg');
+copy('assets/brand/head.svg', 'docs/assets/brand/head.svg');
+copy('assets/brand/head-dark.svg', 'docs/assets/brand/head-dark.svg');
 copy('assets/brand/mark.svg', 'docs/assets/brand/mark.svg');
 copy('assets/brand/mark.svg', 'docs/favicon.svg');
 copy('assets/brand/mark.svg', 'docs/app/icons/icon.svg');

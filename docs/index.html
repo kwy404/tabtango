@@ -1,236 +1,465 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
-<head><script>/*cs-force*/(function(){var r=document.documentElement,q=matchMedia('(prefers-color-scheme: light)'),L={'colmeia-clara':1,papel:1};function t(){var s=r.getAttribute('data-site-theme');if(s)return L[s]?'light':'dark';var a=r.getAttribute('data-theme');if(a==='light'||a==='dark')return a;return q.matches?'light':'dark'}function p(){var c='only '+t(),m=document.querySelectorAll('meta[name=color-scheme]'),i;if(r.style.colorScheme!==c)r.style.colorScheme=c;if(!m.length&&document.head){var n=document.createElement('meta');n.name='color-scheme';document.head.appendChild(n);m=[n]}for(i=0;i<m.length;i++)if(m[i].content!==c)m[i].content=c}var z=document.createElement('style');z.textContent=':root[data-theme=light],:root.light{color-scheme:only light!important}:root[data-theme=dark],:root.dark{color-scheme:only dark!important}:root[data-site-theme=colmeia-clara],:root[data-site-theme=papel]{color-scheme:only light!important}';(document.head||r).appendChild(z);p();new MutationObserver(p).observe(r,{attributes:true,attributeFilter:['data-theme','data-site-theme','style']});if(q.addEventListener)q.addEventListener('change',p);document.addEventListener('DOMContentLoaded',p)})();</script>
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>tabtango: browse a tab together</title>
-<meta name="description" content="Share one browser tab with up to four friends, peer to peer. They watch it live with its sound, talk, chat and point with their own colored cursors. No account and no server of ours.">
-<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#05070b" media="(prefers-color-scheme: dark)">
-<script>(function(){var r=document.documentElement,m=document.querySelectorAll('meta[name="theme-color"]'),c=[],d,l,i;for(i=0;i<m.length;i++){c.push(m[i].content);var q=m[i].media||"";if(/dark/.test(q))d=m[i].content;else if(/light/.test(q))l=m[i].content}function s(){var t=r.getAttribute("data-theme");for(var j=0;j<m.length;j++)m[j].content=t==="dark"&&d?d:t==="light"&&l?l:c[j]}s();new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"]})})();</script>
-<meta name="color-scheme" content="dark light">
+<meta name="color-scheme" content="light dark">
+<script>/*scheme*/(function(){var r=document.documentElement,q=matchMedia('(prefers-color-scheme: light)');function t(){var a=r.getAttribute('data-theme');if(a==='light'||a==='dark')return a;return q.matches?'light':'dark'}function p(){var c='only '+t(),m=document.querySelectorAll('meta[name=color-scheme]'),i;if(r.style.colorScheme!==c)r.style.colorScheme=c;if(!m.length&&document.head){var n=document.createElement('meta');n.name='color-scheme';document.head.appendChild(n);m=[n]}for(i=0;i<m.length;i++)if(m[i].content!==c)m[i].content=c}try{var s=localStorage.getItem('voodoo:theme');if(s&&s.charAt(0)==='"')s=JSON.parse(s);if(s==='light'||s==='dark')r.setAttribute('data-theme',s)}catch(e){}p();new MutationObserver(p).observe(r,{attributes:true,attributeFilter:['data-theme','style']});if(q.addEventListener)q.addEventListener('change',p);document.addEventListener('DOMContentLoaded',p)})();</script>
+<script>(function(){try{var k='tabtango:site-lang',s=localStorage.getItem(k),n=(navigator.language||'').slice(0,2).toLowerCase(),t=s||n;if(t==='pt'||t==='es'||t==='ja')location.replace(t+'/'+location.hash)}catch(e){}})();</script>
+<title>tabtango: browse a tab together, peer to peer</title>
+<meta name="description" content="Share a browser tab with up to four friends, peer to peer. They watch live with sound, talk, chat and point with their own cursors. No account.">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://kwy404.github.io/tabtango/">
 <link rel="alternate" hreflang="en" href="https://kwy404.github.io/tabtango/">
 <link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/tabtango/pt/">
-<meta property="og:title" content="tabtango: browse a tab together">
-<meta property="og:description" content="Share one browser tab with up to four friends, peer to peer. They watch it live with its sound, talk, chat and point with their own colored cursors. No account and no server of ours.">
-<meta property="og:image" content="https://kwy404.github.io/tabtango/assets/social-preview.png">
+<link rel="alternate" hreflang="es" href="https://kwy404.github.io/tabtango/es/">
+<link rel="alternate" hreflang="ja" href="https://kwy404.github.io/tabtango/ja/">
+<link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/tabtango/">
+<meta name="author" content="Alexandre Kohler">
+<meta name="theme-color" content="#f7ece3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#100d26" media="(prefers-color-scheme: dark)">
+<script>(function(){var r=document.documentElement,m=document.querySelectorAll('meta[name="theme-color"]'),c=[],d,l,i;for(i=0;i<m.length;i++){c.push(m[i].content);var q=m[i].media||"";if(/dark/.test(q))d=m[i].content;else if(/light/.test(q))l=m[i].content}function s(){var t=r.getAttribute("data-theme");for(var j=0;j<m.length;j++)m[j].content=t==="dark"&&d?d:t==="light"&&l?l:c[j]}s();new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"]})})();</script>
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="tabtango">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:title" content="tabtango: browse a tab together, peer to peer">
+<meta property="og:description" content="Share a browser tab with up to four friends, peer to peer. They watch live with sound, talk, chat and point with their own cursors. No account.">
+<meta property="og:url" content="https://kwy404.github.io/tabtango/">
+<meta property="og:image" content="https://kwy404.github.io/tabtango/og/en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lino and Lua, two parakeets, dance tango next to the words tabtango, browse a tab together">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="tabtango: browse a tab together, peer to peer">
+<meta name="twitter:description" content="Share a browser tab with up to four friends, peer to peer. They watch live with sound, talk, chat and point with their own cursors. No account.">
+<meta name="twitter:image" content="https://kwy404.github.io/tabtango/og/en.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..700&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.0/dist/monsoon.min.css">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Geist+Mono:wght@400..600&amp;family=Mynerve&amp;family=Rozha+One&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.1/dist/monsoon.min.css">
 <link rel="stylesheet" href="site.css">
-<script>(function(){try{var t=localStorage.getItem('voodoo:theme');if(t&&t.charAt(0)==='"')t=JSON.parse(t);var r=document.documentElement;if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';r.setAttribute('data-theme',t);r.style.colorScheme=t}catch(e){}})();</script>
-<script src="https://cdn.jsdelivr.net/npm/voodoojs@1.0.0/dist/voodoo.full.min.js" data-manual defer></script>
+<script src="https://cdn.jsdelivr.net/npm/voodoojs@1.1.1/dist/voodoo.full.min.js" data-manual defer></script>
 <script type="module" src="site.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "tabtango",
+  "url": "https://kwy404.github.io/tabtango/",
+  "description": "Share one browser tab with up to four friends over WebRTC. Live colored cursors, voice with noise suppression, chat and invites by six words, a QR code or a link.",
+  "applicationCategory": "CommunicationApplication",
+  "operatingSystem": "Any desktop or mobile web browser",
+  "browserRequirements": "Requires WebRTC and JavaScript",
+  "softwareVersion": "0.2.0",
+  "inLanguage": [
+    "en",
+    "pt-BR",
+    "es",
+    "ja"
+  ],
+  "isAccessibleForFree": true,
+  "license": "https://opensource.org/licenses/MIT",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Alexandre Kohler",
+    "url": "https://github.com/kwy404"
+  },
+  "sameAs": [
+    "https://github.com/kwy404/tabtango"
+  ],
+  "downloadUrl": "https://kwy404.github.io/tabtango/extension/tabtango-extension-0.2.0.zip",
+  "image": "https://kwy404.github.io/tabtango/og/en.png"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is tabtango free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It is free and open source under the MIT license."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I share one tab with sound?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Start a room, press Share a tab, pick the tab in your browser's picker and keep the option to also share its audio switched on. Friends hear the tab and your voice."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many people fit in a room?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Five: you and four friends."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can friends join without installing anything?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. They open the invite link, type the six words or scan the QR code, and they are at the door. Nothing is installed. The extension is optional and only for the host."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can my friends click on my tab?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. They can point, ripple and laser, and you see it, but they cannot click, type or scroll in your browser. That is on purpose."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need the extension?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Without it, cursors show up in the app on top of the stream. The extension adds them to the real tab and offers the page you are on to send to guests."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do friends join?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Three ways, all with the same six words: type them, scan the QR code with a phone camera, or open the invite link. The link keeps the words after the #, a part browsers never send to any server. The words last ten minutes, and both sides compare six confirmation words before you let anyone in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can we talk and see each other?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Voice runs through a strong noise suppressor that works inside your browser, with a mic test. Cameras show as small tiles, and you can pick your microphone, camera and, where the browser allows it, your speaker."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which browsers work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hosting works in desktop browsers that can share a tab. Guests can use any current browser, including on a phone. The extension needs a browser that loads unpacked Manifest V3 extensions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work offline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The app installs and opens offline, but a room needs the internet to connect."
+      }
+    }
+  ]
+}
+</script>
 </head>
-<body class="site">
-<svg width="0" height="0" class="sprite" aria-hidden="true"><defs><symbol id="i-share-tab" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 9h18M7 5v4"/><g class="ac"><path d="M12 16.5v-5M9.8 13.4 12 11.2l2.2 2.2"/></g></symbol><symbol id="i-pointer" viewBox="0 0 24 24"><path d="M5 3.5 18.5 12l-6 1.4L9.5 20z"/><g class="ac"><circle cx="18.5" cy="18.5" r="1.4"/></g></symbol><symbol id="i-laser" viewBox="0 0 24 24"><path d="M4 20c4-1 6-4 8-8s4-6.5 8-8"/><g class="ac"><circle cx="20" cy="4" r="1.8"/></g></symbol><symbol id="i-ripple" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7" stroke-dasharray="2 2.6"/><g class="ac"><circle cx="12" cy="12" r="10.2"/></g></symbol><symbol id="i-six-words" viewBox="0 0 24 24"><rect x="3" y="6" width="5" height="4" rx="1"/><rect x="9.5" y="6" width="5" height="4" rx="1"/><rect x="16" y="6" width="5" height="4" rx="1"/><rect x="3" y="14" width="5" height="4" rx="1"/><rect x="9.5" y="14" width="5" height="4" rx="1"/><g class="ac"><rect x="16" y="14" width="5" height="4" rx="1"/></g></symbol><symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2M20 14v2M14 20h2"/><g class="ac"><path d="M18 18h2v2"/></g></symbol><symbol id="i-confirm" viewBox="0 0 24 24"><path d="M4 7h7M4 12h7M4 17h7M13 7h7M13 12h7M13 17h4"/><g class="ac"><path d="m17.5 17.5 1.5 1.5 3-3"/></g></symbol><symbol id="i-voice" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/><g class="ac"><path d="M20.5 7.5c.7 1 .7 2 0 3"/></g></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V16H6.5A2.5 2.5 0 0 1 4 13.5z"/><g class="ac"><path d="M8.5 10h.01M12 10h.01M15.5 10h.01"/></g></symbol><symbol id="i-follow" viewBox="0 0 24 24"><path d="M7 4c-1.8 0-3 1.6-3 3.6 0 2.3 1.4 4.4 3 4.4s2.2-1.6 2.2-3.6C9.2 6 8.6 4 7 4zM5.5 15.5 7 18"/><g class="ac"><path d="M16.5 9c-1.6 0-2.4 1.8-2.4 3.6 0 1.9.8 3.6 2.4 3.6s3.1-2.1 3.1-4.4c0-1.6-1.3-2.8-3.1-2.8zM15 19.5l1.6 1.5"/></g></symbol><symbol id="i-extension" viewBox="0 0 24 24"><path d="M9 4.5h2.5a1.5 1.5 0 1 1 3 0H17A1.5 1.5 0 0 1 18.5 6v2.5a1.5 1.5 0 1 1 0 3V14a1.5 1.5 0 0 1-1.5 1.5h-2.5a1.5 1.5 0 1 0-3 0H9A1.5 1.5 0 0 1 7.5 14v-2.5a1.5 1.5 0 1 0 0-3V6A1.5 1.5 0 0 1 9 4.5z"/><g class="ac"><path d="M5 20h14"/></g></symbol><symbol id="i-no-control" viewBox="0 0 24 24"><path d="M5 3.5 18.5 12l-6 1.4L9.5 20z"/><g class="ac"><path d="M3 21 21 3"/></g></symbol><symbol id="i-peer" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="2.5"/><circle cx="18.5" cy="12" r="2.5"/><g class="ac"><path d="M8.5 12h7" stroke-dasharray="1.6 2"/></g></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><g class="ac"><path d="m9 12 2 2 4-4"/></g></symbol><symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><g class="ac"><circle cx="16.5" cy="9.5" r="2.5"/><path d="M15.5 14.2A4.6 4.6 0 0 1 21 19"/></g></symbol><symbol id="i-offline" viewBox="0 0 24 24"><path d="M4 8.5a12 12 0 0 1 16 0M7 12a7.5 7.5 0 0 1 10 0"/><g class="ac"><circle cx="12" cy="16" r="1.4"/><path d="M3 3l18 18"/></g></symbol><symbol id="i-install" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M10.5 18h3"/><g class="ac"><path d="M12 7v6M9.8 10.8 12 13l2.2-2.2"/></g></symbol><symbol id="i-unzip" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><g class="ac"><path d="M10.5 6v1.5M10.5 9v1.5M10.5 12v1.5"/><rect x="9" y="15" width="3" height="3.5" rx=".8"/></g></symbol><symbol id="i-dev-mode" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="4"/><g class="ac"><circle cx="17" cy="12" r="2.4"/></g></symbol><symbol id="i-load-folder" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h4.5l2 2H19a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><g class="ac"><path d="M12 16.5v-5M9.8 13.4 12 11.2l2.2 2.2"/></g></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15"/><g class="ac"><path d="M12 4v11M8 11l4 4 4-4"/></g></symbol><symbol id="i-spotlight" viewBox="0 0 24 24"><path d="M9 3h6l4 17H5z"/><g class="ac"><path d="M8 20h8" /><circle cx="12" cy="3" r="1.2"/></g></symbol></defs></svg>
-<a class="skip-link" href="#main">Skip to content</a>
-
-<header class="nav" v-data="{ open: false }" @keydown.escape="open = false">
-  <a class="brand" href=""><img src="assets/brand/mark.svg" width="32" height="32" alt=""><span>tabtango</span></a>
-  <nav class="nav-links" :class="{ 'is-open': open }" aria-label="Menu">
-    <a href="#how" @click="open = false">How it works</a>
-    <a href="#extension" @click="open = false">Extension</a>
-    <a href="#download" @click="open = false">Download</a>
-    <a href="#limits" @click="open = false">Honest limits</a>
-    <a href="#faq" @click="open = false">FAQ</a>
-    <a href="pt/" hreflang="pt-BR" lang="pt-BR">Português</a>
-  </nav>
-  <span class="nav-gap"></span>
-  <button class="btn btn-ghost btn-sm btn-square theme-btn" type="button" v-theme-toggle aria-label="Light or dark theme" title="Light or dark theme">
-    <svg class="ic ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></svg>
-    <svg class="ic ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg>
-  </button>
-  <a class="btn btn-primary btn-sm nav-cta" href="app/">Open the app</a>
-  <button class="btn btn-ghost btn-sm btn-square menu-btn" type="button" @click="open = !open" :aria-expanded="open ? 'true' : 'false'" aria-label="Menu">
-    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-  </button>
+<body class="tg">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4"/><path d="M8 21h8"/></symbol><symbol id="i-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M15 15h.01"/><path d="M19 15h.01"/><path d="M15 19h.01"/><path d="M19 19h.01"/></symbol><symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.4 10.23L4.58 13.06A4.5 4.5 0 0 0 10.94 19.42L13.77 16.6"/><path d="M10.23 7.4L13.06 4.58A4.5 4.5 0 0 1 19.42 10.94L16.6 13.77"/><path d="M9.17 14.83L14.83 9.17"/></symbol><symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 21a7 5.5 0 0 1 14 0Z"/><path d="M14.78 4.05A3 3 0 0 1 19.5 6.5A3 3 0 0 1 15.85 9.43"/><path d="M17.4 15.57A5.5 5.5 0 0 1 22 21"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6.5c0 4.8-3.3 8.6-8 10.5-4.7-1.9-8-5.7-8-10.5V5Z"/><path d="M8.5 12l2.5 2.5 5-5"/></symbol><symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect class="gf-secondary" x="4" y="11" width="16" height="10" rx="2" fill="currentColor" stroke="none" opacity="0.3"/><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><path d="M11 15.5a1 1 0 1 0 2 0a1 1 0 1 0-2 0Zm1 0h.01"/><path d="M12 15.5v2"/></symbol><symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle class="gf-secondary" cx="12" cy="12" r="4" fill="currentColor" stroke="none" opacity="0.3"/><circle cx="12" cy="12" r="4"/><path d="M12 4.5L12 2"/><path d="M19.5 12L22 12"/><path d="M12 19.5L12 22"/><path d="M4.5 12L2 12"/><path d="M17.66 6.34L18.72 5.28"/><path d="M17.66 17.66L18.72 18.72"/><path d="M6.34 17.66L5.28 18.72"/><path d="M6.34 6.34L5.28 5.28"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="gf-secondary" d="M11.44 3.5A9 9 0 1 0 20.46 13.34A7 7 0 0 1 11.44 3.5Z" fill="currentColor" stroke="none" opacity="0.3"/><path d="M11.44 3.5A9 9 0 1 0 20.46 13.34A7 7 0 0 1 11.44 3.5Z"/><path d="M17 4.5Q17.3 6.7 19.5 7Q17.3 7.3 17 9.5Q16.7 7.3 14.5 7Q16.7 6.7 17 4.5Z"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol><symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 21.5v-3c0-1.2 .3-2 .9-2.6A6.3 6.3 0 0 1 5 10a5.9 5.9 0 0 1 1.3-3.6V2.6l3.2 1.9a10.5 10.5 0 0 1 5 0l3.2-1.9v3.8A5.9 5.9 0 0 1 19 10a6.3 6.3 0 0 1-5.4 5.9c.6 .6 .9 1.4 .9 2.6v3"/><path d="M9.5 19.4c-2.7 .7-4.2-.3-5.2-1.6-.6-.8-1.2-1.2-2-1.3"/></symbol><symbol id="i-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect class="gf-secondary" x="2" y="2" width="20" height="20" rx="3" fill="currentColor" stroke="none" opacity="0.3"/><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 7h.01M7 10.5V17"/><path d="M11.5 10.5V17m0-3.75a2.75 2.75 0 0 1 5.5 0V17"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="M14 6l6 6-6 6"/></symbol><symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l12-8Z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></symbol><symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/></symbol><symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 19.29A9 9 0 1 0 4.05 15.73L3 21Z"/></symbol><symbol id="i-hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.74 5.08C11.15 5.03 11.57 5 12 5C16 5 19.5 7.33 22 12C21.47 12.98 20.9 13.86 20.29 14.64"/><path d="M13.26 18.92C12.85 18.97 12.43 19 12 19C8 19 4.5 16.67 2 12C2.53 11.02 3.1 10.14 3.71 9.36"/><path d="M3 3l18 18"/></symbol><symbol id="i-cursor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 3.5l7 17 2.5-7.5 7.5-2.5Z"/></symbol><symbol id="i-laser" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2L4 14h7l-1.5 8L20 10h-7Z"/></symbol><symbol id="i-puzzle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h3.5a2.5 2.5 0 1 1 4 0H16a1 1 0 0 1 1 1v3.5a2.5 2.5 0 1 1 0 4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol><symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="16.5" r="4.5"/><path d="M10.68 13.32L20 4"/><path d="M18 6l2.5 2.5"/><path d="M15 9l2 2"/></symbol><symbol id="i-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="gf-secondary" d="M12 2l9 5-9 5-9-5Z" fill="currentColor" stroke="none" opacity="0.3"/><path d="M12 2l9 5v10l-9 5-9-5V7Z"/><path d="M3 7l9 5 9-5"/><path d="M12 12v10"/><path d="M7.5 4.5l9 5"/></symbol><symbol id="i-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.11 17.79A9 9 0 1 0 3.84 8.2"/><path d="M8.33 7.8L3.84 8.2L3.45 3.71"/><path d="M12 7.5V12l3 2"/></symbol><symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/><path d="M11 13l9-9"/><path d="M14 4h6v6"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></symbol><symbol id="i-radio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M7 7l11-4.5"/><circle cx="8.5" cy="14" r="3"/><path d="M15.5 11.5h2.5"/><path d="M15.5 16.5h2.5"/></symbol><symbol id="i-door" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><path d="M15 12h.01"/></symbol><symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></symbol><symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.82 15.32A4.5 4.5 0 0 1 15.18 15.32"/><path d="M5.99 12.49A8.5 8.5 0 0 1 18.01 12.49"/><path d="M3.16 9.66A12.5 12.5 0 0 1 20.84 9.66"/><path d="M12 18.5h.01"/></symbol><symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2" width="18" height="8" rx="2"/><rect x="3" y="14" width="18" height="8" rx="2"/><path d="M7 6h.01"/><path d="M7 18h.01"/></symbol><symbol id="tg-foot" viewBox="0 0 24 28" fill="currentColor"><path d="M12 1c3.6 0 5.8 3.2 5.4 7.4-.3 3-1.6 4.6-2.2 6.6H8.8c-.6-2-1.9-3.6-2.2-6.6C6.2 4.2 8.4 1 12 1z"/><path d="M9.2 22.5c0-1.6 1.2-2.5 2.8-2.5s2.8.9 2.8 2.5c0 2-1.1 3.5-2.8 3.5s-2.8-1.5-2.8-3.5z"/></symbol></svg>
+<a class="tg-skip" href="#main">Skip to content</a>
+<header class="tg-top" v-data="{ open: false }" @keydown.escape="open = false">
+  <div class="tg-top-in">
+    <a class="tg-brand" href="./" aria-label="tabtango home"><img src="assets/brand/mark.svg" width="34" height="34" alt=""><span>tabtango</span></a>
+    <nav class="tg-steps" id="tg-nav" :class="{ 'is-open': open }" aria-label="Sections of this page">
+      <ol>
+        <li><a href="#how" data-step="how" @click="open = false"><b aria-hidden="true">1</b><span>How it works</span></a></li>
+        <li><a href="#practice" data-step="practice" @click="open = false"><b aria-hidden="true">2</b><span>Practice floor</span></a></li>
+        <li><a href="#extension" data-step="extension" @click="open = false"><b aria-hidden="true">3</b><span>Extension</span></a></li>
+        <li><a href="#download" data-step="download" @click="open = false"><b aria-hidden="true">4</b><span>Download</span></a></li>
+        <li><a href="#limits" data-step="limits" @click="open = false"><b aria-hidden="true">5</b><span>Honest limits</span></a></li>
+        <li><a href="#faq" data-step="faq" @click="open = false"><b aria-hidden="true">6</b><span>FAQ</span></a></li>
+      </ol>
+    </nav>
+    <div class="tg-tools">
+      <v-select id="tg-lang" class="tg-lang" size="sm" aria-label="Language" options="[{&quot;value&quot;:&quot;./&quot;,&quot;label&quot;:&quot;English&quot;},{&quot;value&quot;:&quot;pt/&quot;,&quot;label&quot;:&quot;Português&quot;},{&quot;value&quot;:&quot;es/&quot;,&quot;label&quot;:&quot;Español&quot;},{&quot;value&quot;:&quot;ja/&quot;,&quot;label&quot;:&quot;日本語&quot;}]" value="./"></v-select>
+      <button class="tg-iconbtn tg-theme" type="button" v-theme-toggle aria-label="Light or dark theme" title="Light or dark theme"><svg class="tg-ic tg-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg><svg class="tg-ic tg-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg></button>
+      <a class="tg-btn tg-btn-sm tg-open" href="app/">Open the app</a>
+      <button class="tg-iconbtn tg-menu" type="button" @click="open = !open" :aria-expanded="open ? 'true' : 'false'" aria-controls="tg-nav" aria-label="Menu" title="Menu"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
 </header>
 
 <main id="main">
-<section class="floor" aria-labelledby="hero-title">
-  <div class="floor-tiles" aria-hidden="true"></div>
-  <div class="floor-spot" aria-hidden="true"></div>
-  <svg id="hero-trails" class="trails" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true"></svg>
-  <div id="hero-cursors" class="hero-cursors" aria-hidden="true"></div>
-  <div class="crossing" aria-hidden="true">
-    <img class="dancers dancers-dark" src="assets/brand/parakeets.svg" width="580" height="380" alt="">
-    <img class="dancers dancers-light" src="assets/brand/parakeets-light.svg" width="580" height="380" alt="">
-  </div>
-  <div class="floor-copy">
-    <p class="kicker reveal">Peer to peer co-browsing</p>
-    <h1 id="hero-title" class="split-title">
-      <span class="line line-a">Browse one tab</span>
-      <span class="line line-b"><em>together.</em></span>
-    </h1>
-    <p class="hero-lead reveal">Share a browser tab. Up to four friends watch it live with its sound, talk with you and point at it with their own cursors. No account, no install, no server of ours.</p>
-    <div class="hero-cta reveal">
-      <a class="btn btn-primary btn-lg" href="app/"><svg class="ic" aria-hidden="true"><use href="#i-share-tab"/></svg> Start a room</a>
-      <a class="btn btn-outline btn-lg" href="app/"><svg class="ic" aria-hidden="true"><use href="#i-six-words"/></svg> Join with six words</a>
+<section class="tg-hero" aria-labelledby="hero-title">
+  <div class="tg-hero-copy">
+    <p class="tg-kicker tg-kicker-hero">A step by step manual for peer to peer co‑browsing</p>
+    <h1 id="hero-title" class="tg-h1"><span class="tg-h1-a">Browse one tab</span> <em class="tg-h1-b">together.</em></h1>
+    <p class="tg-lead">Share a browser tab. Up to four friends watch it live with its sound, talk with you and point at it with their own cursors. No account, no install, no server of ours.</p>
+    <div class="tg-cta">
+      <a class="tg-btn tg-btn-lg" href="app/"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-share"/></svg> Start a room</a>
+      <a class="tg-btn tg-btn-lg tg-btn-line" href="app/"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-key"/></svg> Join with six words</a>
     </div>
-    <p class="hero-note reveal">Free and open source. Works in desktop browsers; friends can join from a phone.</p>
+    <p class="tg-note">Free and open source. Works in desktop browsers; friends can join from a phone.</p>
   </div>
-  <div class="motion-ctl" v-data="{ paused: false }">
-    <button class="btn btn-ghost btn-xs motion-btn" type="button" @click="paused = !paused; $dispatch('tt-motion', { paused })" :aria-pressed="paused ? 'true' : 'false'"><span class="motion-ic" :data-paused="paused ? 'true' : 'false'" aria-hidden="true"></span>{ paused ? 'Play the animation' : 'Pause the animation' }</button>
-  </div>
-  <p class="sr-only">Lino and Lua, two parakeets, dance tango in a spotlight while three colored cursors dance across a shared browser tab</p>
+  <figure class="tg-plate tg-hero-plate" v-data="{ paused: false }">
+    <div class="tg-frame">
+      <div class="tg-chrome" aria-hidden="true"><i></i><i></i><i></i><span>the tab you share</span></div>
+      <div class="tg-floor" id="tg-floor" data-you="You" aria-hidden="true"></div>
+      <button class="tg-pause" type="button" @click="paused = !paused; $dispatch('tg-motion', { paused: paused })" :aria-pressed="paused ? 'true' : 'false'">
+        <span class="tg-pause-ic" aria-hidden="true"><span v-show="!paused"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-pause"/></svg></span><span v-show="paused"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-play"/></svg></span></span>
+        <span v-show="!paused">Pause the animation</span><span v-show="paused">Play the animation</span>
+      </button>
+    </div>
+    <img class="tg-birds tg-only-light" src="assets/brand/parakeets-light.svg" width="300" height="197" alt="Lino and Lua, two parakeets, dance tango" fetchpriority="high"><img class="tg-birds tg-only-dark" src="assets/brand/parakeets.svg" width="300" height="197" alt="">
+    <figcaption><b>Plate I.</b> The floor is the tab you share. Move your pointer across it and you leave footprints too.</figcaption>
+    <p class="tg-sr">Lino and Lua, two parakeets, dance tango beside a shared browser tab while three colored cursors leave footprints across it</p>
+  </figure>
 </section>
 
-<section id="how" class="tt-block steps-block" aria-labelledby="how-title">
-  <div class="block-head">
-    <p class="kicker reveal">Three steps</p>
-    <h2 id="how-title" class="block-title reveal">From one tab to five people in under a minute</h2>
-  </div>
-  <div class="diagonal">
-    <svg class="diag-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M8 0L92 100"/></svg>
-    <ol class="dance">
-      <li class="dance-step reveal" style="--i:0">
-        <div class="prints" aria-hidden="true"><span style="--k:0"><svg class="print" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-18 20 20)"><path d="M20 28V12M20 28l-9-11M20 28l9-11M20 28l0 7"/></g></svg></span><span style="--k:1"><svg class="print" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-18 20 20)"><path d="M20 28V12M20 28l-9-11M20 28l9-11M20 28l0 7"/></g></svg></span><span style="--k:2"><svg class="print" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-18 20 20)"><path d="M20 28V12M20 28l-9-11M20 28l9-11M20 28l0 7"/></g></svg></span></div>
-        <article class="step-card reveal">
-          <span class="step-n" aria-hidden="true">1</span>
-          <figure class="step-art"><img class="ill ill-dark" src="assets/illustrations/share-tab-dark.svg" width="640" height="400" alt="Share one browser tab: friends see it live, with its sound" loading="lazy"><img class="ill ill-light" src="assets/illustrations/share-tab.svg" width="640" height="400" alt="" loading="lazy"></figure>
-          <h3>Share a tab</h3>
-          <p>Start a room and pick the tab to show. Its sound comes along. The tab keeps working as usual for you.</p>
-        </article>
-      </li>
-      <li class="dance-step reveal" style="--i:1">
-        <div class="prints" aria-hidden="true"><span style="--k:0"><svg class="print" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-18 20 20)"><path d="M20 28V12M20 28l-9-11M20 28l9-11M20 28l0 7"/></g></svg></span><span style="--k:1"><svg class="print" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-18 20 20)"><path d="M20 28V12M20 28l-9-11M20 28l9-11M20 28l0 7"/></g></svg></span><span style="--k:2"><svg class="print" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-18 20 20)"><path d="M20 28V12M20 28l-9-11M20 28l9-11M20 28l0 7"/></g></svg></span></div>
-        <article class="step-card reveal">
-          <span class="step-n" aria-hidden="true">2</span>
-          <figure class="step-art"><img class="ill ill-dark" src="assets/illustrations/six-words-dark.svg" width="640" height="400" alt="Invite with six words, a QR code or a link, then compare six confirmation words" loading="lazy"><img class="ill ill-light" src="assets/illustrations/six-words.svg" width="640" height="400" alt="" loading="lazy"></figure>
-          <h3>Friends join three ways</h3>
-          <p>One button shows six words, a QR code and an invite link, all carrying the same words. Friends type the words, scan the code or open the link. You both compare six confirmation words, then you let them in.</p>
-        </article>
-      </li>
-      <li class="dance-step reveal" style="--i:2">
-        <div class="prints" aria-hidden="true"><span style="--k:0"><svg class="print" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-18 20 20)"><path d="M20 28V12M20 28l-9-11M20 28l9-11M20 28l0 7"/></g></svg></span><span style="--k:1"><svg class="print" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-18 20 20)"><path d="M20 28V12M20 28l-9-11M20 28l9-11M20 28l0 7"/></g></svg></span><span style="--k:2"><svg class="print" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-18 20 20)"><path d="M20 28V12M20 28l-9-11M20 28l9-11M20 28l0 7"/></g></svg></span></div>
-        <article class="step-card reveal">
-          <span class="step-n" aria-hidden="true">3</span>
-          <figure class="step-art"><img class="ill ill-dark" src="assets/illustrations/pointer-layer-dark.svg" width="640" height="400" alt="Everyone sees everyone else’s colored cursor, click ripples and a laser pointer" loading="lazy"><img class="ill ill-light" src="assets/illustrations/pointer-layer.svg" width="640" height="400" alt="" loading="lazy"></figure>
-          <h3>Point, talk and follow</h3>
-          <p>Everyone sees everyone else’s colored cursor, click ripples and a laser pointer over the stream. Talk through strong noise suppression, turn on cameras, chat, share a window or screen instead, and send the page you are on so friends can open it themselves.</p>
-        </article>
-      </li>
-    </ol>
-  </div>
+<section id="how" class="tg-sec" aria-labelledby="how-title">
+  <header class="tg-sechead">
+    <p class="tg-kicker reveal">Three figures</p>
+    <h2 id="how-title" class="tg-h2 reveal">From one tab to five people in under a minute</h2>
+  </header>
+  <ol class="tg-figs">
+    <li class="tg-fig reveal">
+      <div class="tg-fig-num" aria-hidden="true"><small>Figure</small><b>1</b></div>
+      <figure class="tg-plate tg-fig-plate"><img class="tg-only-light" src="assets/illustrations/share-tab.svg" width="640" height="400" alt="Share one browser tab: friends see it live, with its sound" loading="lazy" decoding="async"><img class="tg-only-dark" src="assets/illustrations/share-tab-dark.svg" width="640" height="400" alt="" loading="lazy" decoding="async"></figure>
+      <div class="tg-fig-copy"><h3>Share a tab</h3><p>Start a room and pick the tab to show. Its sound comes along. The tab keeps working as usual for you.</p></div>
+    </li>
+    <li class="tg-fig reveal">
+      <div class="tg-fig-num" aria-hidden="true"><small>Figure</small><b>2</b></div>
+      <figure class="tg-plate tg-fig-plate"><img class="tg-only-light" src="assets/illustrations/six-words.svg" width="640" height="400" alt="Invite with six words, a QR code or a link, then compare six confirmation words" loading="lazy" decoding="async"><img class="tg-only-dark" src="assets/illustrations/six-words-dark.svg" width="640" height="400" alt="" loading="lazy" decoding="async"></figure>
+      <div class="tg-fig-copy"><h3>Friends join three ways</h3><p>One button shows six words, a QR code and an invite link, all carrying the same words. Friends type the words, scan the code or open the link. You both compare six confirmation words, then you let them in.</p></div>
+    </li>
+    <li class="tg-fig reveal">
+      <div class="tg-fig-num" aria-hidden="true"><small>Figure</small><b>3</b></div>
+      <figure class="tg-plate tg-fig-plate"><img class="tg-only-light" src="assets/illustrations/pointer-layer.svg" width="640" height="400" alt="Everyone sees everyone else's colored cursor, click ripples and a laser pointer" loading="lazy" decoding="async"><img class="tg-only-dark" src="assets/illustrations/pointer-layer-dark.svg" width="640" height="400" alt="" loading="lazy" decoding="async"></figure>
+      <div class="tg-fig-copy"><h3>Point, talk and follow</h3><p>Everyone sees everyone else's colored cursor, click ripples and a laser pointer over the stream. Talk through strong noise suppression, turn on cameras, chat, share a window or screen instead, and send the page you are on so friends can open it themselves.</p></div>
+    </li>
+  </ol>
 </section>
 
-<section id="extension" class="tt-block" aria-labelledby="ext-title">
-  <p class="kicker reveal">Optional extension</p>
-  <h2 id="ext-title" class="block-title reveal">The app works on its own. The extension puts cursors on the real tab.</h2>
-  <p class="block-lead reveal">A web page cannot see or draw on another tab, so without the extension your friends’ cursors appear in the app, on top of the stream. With the small extension installed in your browser, they also appear right on the tab you share.</p>
-  <div class="tt-compare reveal">
-    <div class="col">
-      <h3><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg> The web app alone</h3>
+<section id="practice" class="tg-sec tg-prac" aria-labelledby="practice-title">
+  <header class="tg-sechead">
+    <p class="tg-kicker reveal">Practice floor</p>
+    <h2 id="practice-title" class="tg-h2 reveal">Try the pointer layer right here</h2>
+  </header>
+  <p class="tg-sublead reveal">Three guests are dancing across a pretend shared tab. Move your pointer over it, pick a tool and a color, and choose how smoothly their cursors glide in.</p>
+  <div class="tg-prac-grid" id="tg-practice" v-data="{ tool: 'pointer', names: true, seat: 'rose', smooth: 6 }" :data-tool="tool" :data-names="names ? 'on' : 'off'" :data-seat="seat" :data-smooth="smooth">
+    <div class="tg-controls reveal">
+      <div class="tg-ctl">
+        <span class="tg-ctl-label" id="tg-tools-label">Pointer tool</span>
+        <div class="tg-seg" role="radiogroup" aria-labelledby="tg-tools-label">
+          <button class="tg-seg-b" type="button" role="radio" data-tool="pointer" :aria-checked="tool === 'pointer' ? 'true' : 'false'" :tabindex="tool === 'pointer' ? 0 : -1" :class="{ 'is-on': tool === 'pointer' }" @click="tool = 'pointer'"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-cursor"/></svg><span>Pointer</span></button>
+          <button class="tg-seg-b" type="button" role="radio" data-tool="laser" :aria-checked="tool === 'laser' ? 'true' : 'false'" :tabindex="tool === 'laser' ? 0 : -1" :class="{ 'is-on': tool === 'laser' }" @click="tool = 'laser'"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-laser"/></svg><span>Laser</span></button>
+          <button class="tg-seg-b" type="button" role="radio" data-tool="hidden" :aria-checked="tool === 'hidden' ? 'true' : 'false'" :tabindex="tool === 'hidden' ? 0 : -1" :class="{ 'is-on': tool === 'hidden' }" @click="tool = 'hidden'"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-hide"/></svg><span>Hide my pointer</span></button>
+        </div>
+      </div>
+      <div class="tg-ctl">
+        <v-switch class="tg-switch" label="Show names" checked @change="names = typeof $detail === 'boolean' ? $detail : names"></v-switch>
+      </div>
+      <div class="tg-ctl">
+        <span class="tg-ctl-label">Your seat color</span>
+        <v-select id="tg-seat" class="tg-select" size="sm" aria-label="Your seat color" options="[{&quot;value&quot;:&quot;rose&quot;,&quot;label&quot;:&quot;Rose&quot;},{&quot;value&quot;:&quot;green&quot;,&quot;label&quot;:&quot;Green&quot;},{&quot;value&quot;:&quot;blue&quot;,&quot;label&quot;:&quot;Blue&quot;},{&quot;value&quot;:&quot;butter&quot;,&quot;label&quot;:&quot;Butter&quot;}]" value="rose" @change="seat = $detail"></v-select>
+      </div>
+      <div class="tg-ctl">
+        <span class="tg-ctl-label" id="tg-smooth-label">Cursor smoothing</span>
+        <tg-slider :min="0" :max="10" :step="1" :value="6" label="Cursor smoothing" @slide="smooth = $detail"></tg-slider>
+        <span class="tg-ctl-ends"><span>Low</span><span>High</span></span>
+        <span class="tg-ctl-hint">Low: cursors jump with every packet. High: they glide.</span>
+      </div>
+    </div>
+    <figure class="tg-plate tg-stage-plate reveal">
+      <div class="tg-frame">
+        <div class="tg-chrome" aria-hidden="true"><i></i><i></i><i></i><span>the tab you share</span></div>
+        <div class="tg-stage" id="tg-stage" tabindex="0" role="group" aria-label="A pretend shared tab with the cursors of three guests" aria-describedby="tg-stage-help" data-names="Ana,Bia,Caio" data-you="You" data-status="Your cursor is %s. Tool: %s." data-tool-names="Pointer|Laser|Hide my pointer">
+          <div class="tg-page" aria-hidden="true"><i class="tg-pg-bar"></i><i class="tg-pg-h"></i><i class="tg-pg-l"></i><i class="tg-pg-l tg-pg-l2"></i><i class="tg-pg-c1"></i><i class="tg-pg-c2"></i><i class="tg-pg-c3"></i></div>
+          <svg class="tg-laser" id="tg-laser" aria-hidden="true"></svg>
+          <div class="tg-cursors" id="tg-cursors" aria-hidden="true"></div>
+        </div>
+      </div>
+      <figcaption><b>Plate II.</b> <span id="tg-stage-help">Move your pointer over the page, or focus it and use the arrow keys. Press Enter or Space to click.</span></figcaption>
+    </figure>
+  </div>
+  <p class="tg-sr" id="tg-status" role="status" aria-live="polite"></p>
+</section>
+
+<section id="extension" class="tg-sec" aria-labelledby="ext-title">
+  <header class="tg-sechead">
+    <p class="tg-kicker reveal">Optional extension</p>
+    <h2 id="ext-title" class="tg-h2 reveal">The app works on its own. The extension puts cursors on the real tab.</h2>
+  </header>
+  <p class="tg-sublead reveal">A web page cannot see or draw on another tab, so without the extension your friends' cursors appear in the app, on top of the stream. With the small extension installed in your browser, they also appear right on the tab you share.</p>
+  <div class="tg-ledger reveal">
+    <div class="tg-ledger-col">
+      <h3><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-cursor"/></svg> The web app alone</h3>
       <ul><li>Share a tab with its sound, or a window or screen</li><li>Invites by six words, QR code or link, confirmation words</li><li>Pointer layer in the app: cursors, ripples, laser</li><li>Voice with noise suppression, cameras and text chat</li><li>Send a page address to guests by hand</li></ul>
     </div>
-    <div class="col col-ext">
-      <h3><svg class="ic" aria-hidden="true"><use href="#i-extension"/></svg> With the extension</h3>
-      <ul><li>Everything the app does</li><li>Guests’ cursors and click ripples drawn over the real shared tab</li><li>Follow me: the address of the shared tab is offered to send as you browse</li><li>A check that the overlay sits on the tab you are actually sharing</li></ul>
+    <div class="tg-ledger-col tg-ledger-ext">
+      <h3><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-puzzle"/></svg> With the extension</h3>
+      <ul><li>Everything the app does</li><li>Guests' cursors and click ripples drawn over the real shared tab</li><li>Follow me: the address of the shared tab is offered to send as you browse</li><li>A check that the overlay sits on the tab you are actually sharing</li></ul>
     </div>
   </div>
-  <figure class="ext-art reveal"><img class="ill ill-dark" src="assets/illustrations/extension-dark.svg" width="640" height="400" alt="With the extension" loading="lazy"><img class="ill ill-light" src="assets/illustrations/extension.svg" width="640" height="400" alt="" loading="lazy"></figure>
+  <div class="tg-pair">
+    <figure class="tg-plate reveal"><img class="tg-only-light" src="assets/illustrations/extension.svg" width="640" height="400" alt="The extension draws guests' cursors on the real shared tab" loading="lazy" decoding="async"><img class="tg-only-dark" src="assets/illustrations/extension-dark.svg" width="640" height="400" alt="" loading="lazy" decoding="async"></figure>
+    <figure class="tg-plate reveal"><img class="tg-only-light" src="assets/illustrations/follow-me.svg" width="640" height="400" alt="Follow me: the address of the page you are on reaches your guests" loading="lazy" decoding="async"><img class="tg-only-dark" src="assets/illustrations/follow-me-dark.svg" width="640" height="400" alt="" loading="lazy" decoding="async"></figure>
+  </div>
 </section>
 
-<section id="download" class="tt-block" aria-labelledby="dl-title">
-  <div class="dl reveal">
-    <div class="dl-main">
-      <p class="kicker">Download</p>
-      <h2 id="dl-title" class="block-title">The tabtango extension</h2>
-      <p class="block-lead">One small folder. You install it by hand, because it is not in any extension store, and you can read every file before you do.</p>
-      <a class="btn btn-primary btn-lg dl-btn" href="extension/tabtango-extension-0.1.0.zip" download><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Download the extension</a>
-      <dl class="dl-facts">
-        <div><dt>Version</dt><dd>0.1.0</dd></div>
-        <div><dt>Size</dt><dd>62.8 kB</dd></div>
-        <div><dt>File</dt><dd><code>tabtango-extension-0.1.0.zip</code></dd></div>
+<section id="download" class="tg-sec" aria-labelledby="dl-title">
+  <header class="tg-sechead">
+    <p class="tg-kicker reveal">Download</p>
+    <h2 id="dl-title" class="tg-h2 reveal">The tabtango extension</h2>
+  </header>
+  <div class="tg-card-wrap reveal">
+    <div class="tg-dcard">
+      <span class="tg-dcard-label">Dance card</span>
+      <p class="tg-sublead tg-dcard-lead">One small folder. You install it by hand, because it is not in any extension store, and you can read every file before you do.</p>
+      <a class="tg-btn tg-btn-lg" href="extension/tabtango-extension-0.2.0.zip" download><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-download"/></svg> Download the extension</a>
+      <dl class="tg-leaders">
+        <div><dt>Version</dt><dd>0.2.0</dd></div>
+        <div><dt>Size</dt><dd>68.4 kB</dd></div>
+        <div><dt>File</dt><dd><code>tabtango-extension-0.2.0.zip</code></dd></div>
       </dl>
-      <p class="dl-sum"><span>SHA-256</span> <code data-sha256>11c15ee47917a09582e87e01f218019ae9d03cb3982e2465d1fccc5ee8fe9ff6</code></p>
-      <p class="muted small">Compare it with the file you downloaded, for example with sha256sum or certutil -hashfile.</p>
+      <div class="tg-sum">
+        <span>SHA‑256</span>
+        <code data-sha256>e50c0d7385ad0499166feb154b4f4edf7b8425e8a319851c2418b3b8f602aa6e</code>
+        <button class="tg-copy" type="button" data-copy="e50c0d7385ad0499166feb154b4f4edf7b8425e8a319851c2418b3b8f602aa6e" data-copied="Copied" aria-label="Copy the checksum" title="Copy the checksum"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg><span class="tg-copy-ok" aria-hidden="true"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span></button>
+      </div>
+      <p class="tg-muted tg-small">Compare it with the file you downloaded, for example with sha256sum or certutil -hashfile.</p>
     </div>
-    <div class="dl-side">
-      <h3><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg> What it can do</h3>
-      <ul class="can"><li>Draw your guests’ cursors, names and click ripples on the tab you share</li><li>Offer the address of that tab, so you can send it to guests</li><li>Check that it sits on the same tab you are sharing</li></ul>
-      <h3><svg class="ic" aria-hidden="true"><use href="#i-no-control"/></svg> What it cannot do</h3>
-      <ul class="cannot"><li>Click, type or scroll for anyone: guests never control your browser</li><li>Read the content of your pages or your other tabs</li><li>Send anything anywhere except to the tabtango app in your own browser</li></ul>
-      <p class="muted small">Works in desktop browsers that can load an unpacked Manifest V3 extension from a folder. Browsers that only accept signed extensions are not supported yet.</p>
+    <div class="tg-cancan">
+      <h3><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg> What it can do</h3>
+      <ul class="tg-can"><li>Draw your guests' cursors, names and click ripples on the tab you share</li><li>Offer the address of that tab, so you can send it to guests</li><li>Check that it sits on the same tab you are sharing</li></ul>
+      <h3><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg> What it cannot do</h3>
+      <ul class="tg-cannot"><li>Click, type or scroll for anyone: guests never control your browser</li><li>Read the content of your pages or your other tabs</li><li>Send anything anywhere except to the tabtango app in your own browser</li></ul>
+      <p class="tg-muted tg-small">Works in desktop browsers that can load an unpacked Manifest V3 extension from a folder. Browsers that only accept signed extensions are not supported yet.</p>
     </div>
   </div>
-  <h3 class="guide-title reveal">Install it in three steps</h3>
-  <ol class="guide">
-    <li class="reveal"><figure><img class="ill ill-dark" src="assets/illustrations/install-unzip-dark.svg" width="640" height="400" alt="Unzip" loading="lazy"><img class="ill ill-light" src="assets/illustrations/install-unzip.svg" width="640" height="400" alt="" loading="lazy"></figure><div class="guide-copy"><span class="guide-n"><svg class="ic" aria-hidden="true"><use href="#i-unzip"/></svg><b>1</b></span><h4>Unzip</h4><p>Unzip the download into a folder you keep. The browser loads the extension from that folder.</p></div></li>
-    <li class="reveal"><figure><img class="ill ill-dark" src="assets/illustrations/install-devmode-dark.svg" width="640" height="400" alt="Turn on developer mode" loading="lazy"><img class="ill ill-light" src="assets/illustrations/install-devmode.svg" width="640" height="400" alt="" loading="lazy"></figure><div class="guide-copy"><span class="guide-n"><svg class="ic" aria-hidden="true"><use href="#i-dev-mode"/></svg><b>2</b></span><h4>Turn on developer mode</h4><p>Open your browser’s extensions page from its menu and switch on developer mode.</p></div></li>
-    <li class="reveal"><figure><img class="ill ill-dark" src="assets/illustrations/install-load-dark.svg" width="640" height="400" alt="Load the unpacked folder" loading="lazy"><img class="ill ill-light" src="assets/illustrations/install-load.svg" width="640" height="400" alt="" loading="lazy"></figure><div class="guide-copy"><span class="guide-n"><svg class="ic" aria-hidden="true"><use href="#i-load-folder"/></svg><b>3</b></span><h4>Load the unpacked folder</h4><p>Choose Load unpacked and pick the tabtango-extension folder. Then, in a room, click the tabtango button on the tab you share.</p></div></li>
+  <h3 class="tg-h3 reveal">Install it in three steps</h3>
+  <ol class="tg-install">
+    <li class="reveal"><figure class="tg-plate"><img class="tg-only-light" src="assets/illustrations/install-unzip.svg" width="640" height="400" alt="Unzip the download into a folder" loading="lazy" decoding="async"><img class="tg-only-dark" src="assets/illustrations/install-unzip-dark.svg" width="640" height="400" alt="" loading="lazy" decoding="async"></figure><div class="tg-install-copy"><span class="tg-step-n" aria-hidden="true">1</span><h4>Unzip</h4><p>Unzip the download into a folder you keep. The browser loads the extension from that folder.</p></div></li>
+    <li class="reveal"><figure class="tg-plate"><img class="tg-only-light" src="assets/illustrations/install-devmode.svg" width="640" height="400" alt="Switch on developer mode on the extensions page" loading="lazy" decoding="async"><img class="tg-only-dark" src="assets/illustrations/install-devmode-dark.svg" width="640" height="400" alt="" loading="lazy" decoding="async"></figure><div class="tg-install-copy"><span class="tg-step-n" aria-hidden="true">2</span><h4>Turn on developer mode</h4><p>Open your browser's extensions page from its menu and switch on developer mode.</p></div></li>
+    <li class="reveal"><figure class="tg-plate"><img class="tg-only-light" src="assets/illustrations/install-load.svg" width="640" height="400" alt="Load the unpacked folder" loading="lazy" decoding="async"><img class="tg-only-dark" src="assets/illustrations/install-load-dark.svg" width="640" height="400" alt="" loading="lazy" decoding="async"></figure><div class="tg-install-copy"><span class="tg-step-n" aria-hidden="true">3</span><h4>Load the unpacked folder</h4><p>Choose Load unpacked and pick the <code>tabtango-extension</code> folder. Then, in a room, click the tabtango button on the tab you share.</p></div></li>
   </ol>
-  <p class="muted small reveal">The pictures are drawings of the steps; the words on your browser’s page may differ a little.</p>
-  <div class="perms reveal">
-    <h3>Every permission, and why</h3>
-    <dl><div><dt><code>activeTab</code></dt><dd>Lets the extension draw on a tab only after you click its button on that tab. It gets no access to your other tabs.</dd></div><div><dt><code>scripting</code></dt><dd>Puts the overlay script on that one tab, when you ask for it.</dd></div><div><dt><code>storage</code></dt><dd>Remembers which tab shows the overlay while the browser is open, so a restart of the extension keeps working. Nothing is kept after you close the browser.</dd></div><div><dt><code>Site access on the tabtango app only</code></dt><dd>A small bridge script runs on the tabtango app pages so the app can hand cursor positions to the extension. It runs nowhere else.</dd></div><div><dt><code>Optional: access to sites</code></dt><dd>Asked for only if you turn on Follow me across pages. It lets the overlay come back after the shared tab loads a new page. You can turn it off in the extension at any time.</dd></div></dl>
+  <p class="tg-muted tg-small reveal">The pictures are drawings of the steps; the words on your browser's page may differ a little.</p>
+  <div class="tg-program reveal">
+    <h3 class="tg-h3">Every permission, and why</h3>
+    <dl><div><dt><span aria-hidden="true">1</span><code>activeTab</code></dt><dd>Lets the extension draw on a tab only after you click its button on that tab. It gets no access to your other tabs.</dd></div><div><dt><span aria-hidden="true">2</span><code>scripting</code></dt><dd>Puts the overlay script on that one tab, when you ask for it.</dd></div><div><dt><span aria-hidden="true">3</span><code>storage</code></dt><dd>Remembers which tab shows the overlay while the browser is open, so a restart of the extension keeps working. Nothing is kept after you close the browser.</dd></div><div><dt><span aria-hidden="true">4</span><code>Site access on the tabtango app only</code></dt><dd>A small bridge script runs on the tabtango app pages so the app can hand cursor positions to the extension. It runs nowhere else.</dd></div><div><dt><span aria-hidden="true">5</span><code>Optional: access to sites</code></dt><dd>Asked for only if you turn on Follow me across pages. It lets the overlay come back after the shared tab loads a new page. You can turn it off in the extension at any time.</dd></div></dl>
   </div>
-  <div class="no-control reveal"><svg class="ic" aria-hidden="true"><use href="#i-no-control"/></svg><div><h3>No remote control, on purpose</h3><p>Guests can point, but nobody can click, type or scroll in your browser, with or without the extension. Letting other people drive your logged in browser would put your accounts at risk, so tabtango does not do it.</p></div></div>
+  <aside class="tg-stamp reveal" aria-labelledby="nc-title"><span class="tg-seal" aria-hidden="true"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg></span><div><h3 id="nc-title">No remote control, on purpose</h3><p>Guests can point, but nobody can click, type or scroll in your browser, with or without the extension. Letting other people drive your logged in browser would put your accounts at risk, so tabtango does not do it.</p></div></aside>
 </section>
 
-<section class="tt-block follow reveal" aria-label="Follow me">
-  <figure><img class="ill ill-dark" src="assets/illustrations/follow-me-dark.svg" width="640" height="400" alt="Follow me: the address of the shared tab is offered to send as you browse" loading="lazy"><img class="ill ill-light" src="assets/illustrations/follow-me.svg" width="640" height="400" alt="" loading="lazy"></figure>
+<section id="limits" class="tg-sec" aria-labelledby="limits-title">
+  <header class="tg-sechead">
+    <p class="tg-kicker reveal">Honest limits</p>
+    <h2 id="limits-title" class="tg-h2 reveal">What a browser allows, said plainly</h2>
+  </header>
+  <ol class="tg-rules">
+    <li class="reveal"><span class="tg-rule-n" aria-hidden="true">1</span><div><h3>A web page cannot touch other tabs</h3><p>tabtango sees the shared tab only as video. It cannot read or change the page. That is the browser keeping you safe.</p></div></li>
+    <li class="reveal"><span class="tg-rule-n" aria-hidden="true">2</span><div><h3>Hosting needs a desktop browser</h3><p>Sharing a tab works in desktop browsers. Phones and tablets join as guests, and the guest view is made for them.</p></div></li>
+    <li class="reveal"><span class="tg-rule-n" aria-hidden="true">3</span><div><h3>Tab sound needs a tick</h3><p>When you pick the tab, keep the option to also share its audio switched on, or friends hear only your voice.</p></div></li>
+    <li class="reveal"><span class="tg-rule-n" aria-hidden="true">4</span><div><h3>Some networks need a TURN server</h3><p>Most connections go straight between browsers. A few strict networks block that; add your own TURN server in settings.</p></div></li>
+    <li class="reveal"><span class="tg-rule-n" aria-hidden="true">5</span><div><h3>The host carries the room</h3><p>Video goes from the host to each guest, so the host's upload matters. Five people is the most a room holds.</p></div></li>
+    <li class="reveal"><span class="tg-rule-n" aria-hidden="true">6</span><div><h3>Meeting points are public relays</h3><p>To find each other, both sides pass one encrypted handshake through public MQTT relays. They see only a random topic and ciphertext, and are left as soon as you connect.</p></div></li>
+  </ol>
 </section>
 
-<section id="limits" class="tt-block" aria-labelledby="limits-title">
-  <p class="kicker reveal">Honest limits</p>
-  <h2 id="limits-title" class="block-title reveal">What a browser allows, said plainly</h2>
-  <div class="cards">
-    <article class="mini reveal"><h3>A web page cannot touch other tabs</h3><p>tabtango sees the shared tab only as video. It cannot read or change the page. That is the browser keeping you safe.</p></article>
-    <article class="mini reveal"><h3>Hosting needs a desktop browser</h3><p>Sharing a tab works in desktop browsers. Phones and tablets join as guests, and the guest view is made for them.</p></article>
-    <article class="mini reveal"><h3>Tab sound needs a tick</h3><p>When you pick the tab, keep the option to also share its audio switched on, or friends hear only your voice.</p></article>
-    <article class="mini reveal"><h3>Some networks need a TURN server</h3><p>Most connections go straight between browsers. A few strict networks block that; add your own TURN server in settings.</p></article>
-    <article class="mini reveal"><h3>The host carries the room</h3><p>Video goes from the host to each guest, so the host’s upload matters. Five people is the most a room holds.</p></article>
-    <article class="mini reveal"><h3>Meeting points are public relays</h3><p>To find each other, both sides pass one encrypted handshake through public MQTT relays. They see only a random topic and ciphertext, and are left as soon as you connect.</p></article>
+<section class="tg-sec tg-privacy" aria-labelledby="privacy-title">
+  <header class="tg-sechead">
+    <p class="tg-kicker reveal">Private by design</p>
+    <h2 id="privacy-title" class="tg-h2 reveal">Straight between browsers</h2>
+  </header>
+  <ul class="tg-seals">
+    <li class="reveal"><span class="tg-seal" aria-hidden="true"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-wifi"/></svg></span><h3>No server of ours</h3><p>The site is static files. Video, voice, chat and cursors go straight between browsers over WebRTC.</p></li>
+    <li class="reveal"><span class="tg-seal" aria-hidden="true"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg></span><h3>Encrypted end to end</h3><p>Every connection is encrypted with DTLS. The six confirmation words come from both ends' certificates, so a stranger cannot slip in unnoticed.</p></li>
+    <li class="reveal"><span class="tg-seal" aria-hidden="true"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-users"/></svg></span><h3>No account, no tracking</h3><p>Pick a name and go. No sign up, no analytics, no ads. Your name and settings stay in your browser.</p></li>
+  </ul>
+</section>
+
+<section id="faq" class="tg-sec" aria-labelledby="faq-title">
+  <header class="tg-sechead">
+    <p class="tg-kicker reveal">Questions</p>
+    <h2 id="faq-title" class="tg-h2 reveal">Questions people ask before the first dance</h2>
+  </header>
+  <div class="tg-faq">
+    <div class="tg-qa reveal" v-data="{ open: false }">
+      <h3><button class="tg-q" type="button" id="faq-q-0" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-0" @click="open = !open"><span>Is tabtango free?</span><svg class="tg-ic tg-chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button></h3>
+      <div class="tg-a" id="faq-a-0" role="region" aria-labelledby="faq-q-0" v-show="open"><p>Yes. It is free and open source under the MIT license.</p></div>
+    </div>
+    <div class="tg-qa reveal" v-data="{ open: false }">
+      <h3><button class="tg-q" type="button" id="faq-q-1" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-1" @click="open = !open"><span>How do I share one tab with sound?</span><svg class="tg-ic tg-chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button></h3>
+      <div class="tg-a" id="faq-a-1" role="region" aria-labelledby="faq-q-1" v-show="open"><p>Start a room, press Share a tab, pick the tab in your browser's picker and keep the option to also share its audio switched on. Friends hear the tab and your voice.</p></div>
+    </div>
+    <div class="tg-qa reveal" v-data="{ open: false }">
+      <h3><button class="tg-q" type="button" id="faq-q-2" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-2" @click="open = !open"><span>How many people fit in a room?</span><svg class="tg-ic tg-chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button></h3>
+      <div class="tg-a" id="faq-a-2" role="region" aria-labelledby="faq-q-2" v-show="open"><p>Five: you and four friends.</p></div>
+    </div>
+    <div class="tg-qa reveal" v-data="{ open: false }">
+      <h3><button class="tg-q" type="button" id="faq-q-3" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-3" @click="open = !open"><span>Can friends join without installing anything?</span><svg class="tg-ic tg-chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button></h3>
+      <div class="tg-a" id="faq-a-3" role="region" aria-labelledby="faq-q-3" v-show="open"><p>Yes. They open the invite link, type the six words or scan the QR code, and they are at the door. Nothing is installed. The extension is optional and only for the host.</p></div>
+    </div>
+    <div class="tg-qa reveal" v-data="{ open: false }">
+      <h3><button class="tg-q" type="button" id="faq-q-4" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-4" @click="open = !open"><span>Can my friends click on my tab?</span><svg class="tg-ic tg-chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button></h3>
+      <div class="tg-a" id="faq-a-4" role="region" aria-labelledby="faq-q-4" v-show="open"><p>No. They can point, ripple and laser, and you see it, but they cannot click, type or scroll in your browser. That is on purpose.</p></div>
+    </div>
+    <div class="tg-qa reveal" v-data="{ open: false }">
+      <h3><button class="tg-q" type="button" id="faq-q-5" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-5" @click="open = !open"><span>Do I need the extension?</span><svg class="tg-ic tg-chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button></h3>
+      <div class="tg-a" id="faq-a-5" role="region" aria-labelledby="faq-q-5" v-show="open"><p>No. Without it, cursors show up in the app on top of the stream. The extension adds them to the real tab and offers the page you are on to send to guests.</p></div>
+    </div>
+    <div class="tg-qa reveal" v-data="{ open: false }">
+      <h3><button class="tg-q" type="button" id="faq-q-6" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-6" @click="open = !open"><span>How do friends join?</span><svg class="tg-ic tg-chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button></h3>
+      <div class="tg-a" id="faq-a-6" role="region" aria-labelledby="faq-q-6" v-show="open"><p>Three ways, all with the same six words: type them, scan the QR code with a phone camera, or open the invite link. The link keeps the words after the #, a part browsers never send to any server. The words last ten minutes, and both sides compare six confirmation words before you let anyone in.</p></div>
+    </div>
+    <div class="tg-qa reveal" v-data="{ open: false }">
+      <h3><button class="tg-q" type="button" id="faq-q-7" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-7" @click="open = !open"><span>Can we talk and see each other?</span><svg class="tg-ic tg-chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button></h3>
+      <div class="tg-a" id="faq-a-7" role="region" aria-labelledby="faq-q-7" v-show="open"><p>Yes. Voice runs through a strong noise suppressor that works inside your browser, with a mic test. Cameras show as small tiles, and you can pick your microphone, camera and, where the browser allows it, your speaker.</p></div>
+    </div>
+    <div class="tg-qa reveal" v-data="{ open: false }">
+      <h3><button class="tg-q" type="button" id="faq-q-8" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-8" @click="open = !open"><span>Which browsers work?</span><svg class="tg-ic tg-chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button></h3>
+      <div class="tg-a" id="faq-a-8" role="region" aria-labelledby="faq-q-8" v-show="open"><p>Hosting works in desktop browsers that can share a tab. Guests can use any current browser, including on a phone. The extension needs a browser that loads unpacked Manifest V3 extensions.</p></div>
+    </div>
+    <div class="tg-qa reveal" v-data="{ open: false }">
+      <h3><button class="tg-q" type="button" id="faq-q-9" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-9" @click="open = !open"><span>Does it work offline?</span><svg class="tg-ic tg-chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button></h3>
+      <div class="tg-a" id="faq-a-9" role="region" aria-labelledby="faq-q-9" v-show="open"><p>The app installs and opens offline, but a room needs the internet to connect.</p></div>
+    </div>
   </div>
 </section>
 
-<section class="tt-block" aria-labelledby="privacy-title">
-  <p class="kicker reveal">Private by design</p>
-  <h2 id="privacy-title" class="block-title reveal">Straight between browsers</h2>
-  <div class="cards cards-3">
-    <article class="mini reveal"><svg class="ic" aria-hidden="true"><use href="#i-peer"/></svg><h3>No server of ours</h3><p>The site is static files. Video, voice, chat and cursors go straight between browsers over WebRTC.</p></article>
-    <article class="mini reveal"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><h3>Encrypted end to end</h3><p>Every connection is encrypted with DTLS. The six confirmation words come from both ends’ certificates, so a stranger cannot slip in unnoticed.</p></article>
-    <article class="mini reveal"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg><h3>No account, no tracking</h3><p>Pick a name and go. No sign up, no analytics, no ads. Your name and settings stay in your browser.</p></article>
-  </div>
-</section>
-
-<section id="faq" class="tt-block" aria-labelledby="faq-title">
-  <h2 id="faq-title" class="block-title reveal">Questions</h2>
-  <div class="faq">
-    <details class="reveal"><summary>Is tabtango free?</summary><p>Yes. It is free and open source under the MIT license.</p></details>
-    <details class="reveal"><summary>How many people fit in a room?</summary><p>Five: you and four friends.</p></details>
-    <details class="reveal"><summary>Can my friends click on my tab?</summary><p>No. They can point, ripple and laser, and you see it, but they cannot click, type or scroll in your browser. That is on purpose.</p></details>
-    <details class="reveal"><summary>Do I need the extension?</summary><p>No. Without it, cursors show up in the app on top of the stream. The extension adds them to the real tab and offers the page you are on to send to guests.</p></details>
-    <details class="reveal"><summary>How do friends join?</summary><p>Three ways, all with the same six words: type them, scan the QR code with a phone camera, or open the invite link. The link keeps the words after the #, a part browsers never send to any server. The words last ten minutes, and both sides compare six confirmation words before you let anyone in.</p></details>
-    <details class="reveal"><summary>Can we talk and see each other?</summary><p>Yes. Voice runs through a strong noise suppressor that works inside your browser, with a mic test. Cameras show as small tiles, and you can pick your microphone, camera and, where the browser allows it, your speaker.</p></details>
-    <details class="reveal"><summary>Does it work offline?</summary><p>The app installs and opens offline, but a room needs the internet to connect.</p></details>
-  </div>
-</section>
-
-<section class="cta reveal">
-  <img src="assets/brand/parakeets-head.svg" width="236" height="168" alt="">
-  <h2>Pick a tab. Bring four friends.</h2>
-  <div class="hero-cta"><a class="btn btn-primary btn-lg" href="app/">Start a room</a><a class="btn btn-outline btn-lg" href="app/">Join a room</a></div>
+<section class="tg-cta-band reveal" aria-labelledby="cta-title">
+  <img class="tg-only-light" src="assets/brand/head.svg" width="236" height="168" alt="" loading="lazy">
+  <img class="tg-only-dark" src="assets/brand/head-dark.svg" width="236" height="168" alt="" loading="lazy">
+  <h2 id="cta-title">Pick a tab. Bring four friends.</h2>
+  <div class="tg-cta"><a class="tg-btn tg-btn-lg" href="app/"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-share"/></svg> Start a room</a><a class="tg-btn tg-btn-lg tg-btn-line" href="app/"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-key"/></svg> Join a room</a></div>
 </section>
 </main>
 
-<footer class="foot">
-  <div class="foot-grid">
-    <div>
-      <a class="brand" href=""><img src="assets/brand/mark.svg" width="28" height="28" alt=""><span>tabtango</span></a>
+<footer class="tg-foot">
+  <div class="tg-foot-grid">
+    <div class="tg-foot-brand">
+      <a class="tg-brand" href="./"><img src="assets/brand/mark.svg" width="34" height="34" alt=""><span>tabtango</span></a>
       <p>Made by Alexandre Kohler: <a href="https://github.com/kwy404" rel="me noopener">GitHub</a> and <a href="https://www.linkedin.com/in/alexandre-silva-173687256/" rel="me noopener">LinkedIn</a>.</p>
-      <p>Built with <a href="https://kwy404.github.io/monsoon/">Monsoon</a>. Interactive parts built with <a href="https://kwy404.github.io/Voodoo.js/">Voodoo.js</a>.</p>
-      <p class="muted">MIT licensed. Free, no ads, no tracking.</p>
+      <p class="tg-built">Built with <a href="https://kwy404.github.io/monsoon/" rel="noopener">Monsoon</a>, <a href="https://kwy404.github.io/Voodoo.js/" rel="noopener">Voodoo.js</a> and <a href="https://kwy404.github.io/glyphfox/" rel="noopener">glyphfox</a>.</p>
+      <p class="tg-muted">MIT licensed. Free, no ads, no tracking. Version 0.2.0.</p>
     </div>
-    <nav aria-labelledby="more-title">
-      <h2 id="more-title" class="foot-title">More from kwy404</h2>
-      <ul class="more"><li><a href="https://kwy404.github.io/monsoon/">Monsoon</a><small>Utility first CSS with no build step</small></li><li><a href="https://kwy404.github.io/Voodoo.js/">Voodoo.js</a><small>Reactive attributes for plain HTML</small></li><li><a href="https://kwy404.github.io/kastor/">kastor</a><small>TypeScript ORM for many databases</small></li><li><a href="https://kwy404.github.io/fontsketch/">fontsketch</a><small>Turn your handwriting into a font</small></li><li><a href="https://kwy404.github.io/filefinch/">filefinch</a><small>Send files peer to peer</small></li><li><a href="https://kwy404.github.io/howlden/">howlden</a><small>Group chat, voice and video peer to peer</small></li><li><a href="https://kwy404.github.io/installkite/">installkite</a><small>Make any website installable</small></li><li><a href="https://kwy404.github.io/a11ymedic/">a11ymedic</a><small>Accessibility checks with exact fixes</small></li><li><a href="https://kwy404.github.io/cookieowl/">cookieowl</a><small>Cookie consent for LGPD and GDPR</small></li></ul>
+    <nav aria-labelledby="foot-page">
+      <h2 class="tg-foot-title" id="foot-page">On this page</h2>
+      <ul><li><a href="#how">How it works</a></li><li><a href="#practice">Practice floor</a></li><li><a href="#extension">Extension</a></li><li><a href="#download">Download</a></li><li><a href="#limits">Honest limits</a></li><li><a href="#faq">FAQ</a></li></ul>
+      <h2 class="tg-foot-title" id="foot-lang">Languages</h2>
+      <ul class="tg-langs"><li><a href="./" hreflang="en" lang="en" aria-current="page">English</a></li><li><a href="pt/" hreflang="pt-BR" lang="pt-BR">Português</a></li><li><a href="es/" hreflang="es" lang="es">Español</a></li><li><a href="ja/" hreflang="ja" lang="ja">日本語</a></li></ul>
+    </nav>
+    <nav aria-labelledby="foot-more">
+      <h2 class="tg-foot-title" id="foot-more">More from kwy404</h2>
+      <ul class="tg-more"><li><a href="https://kwy404.github.io/monsoon/" rel="noopener">Monsoon</a><small>Utility first CSS with no build step</small></li><li><a href="https://kwy404.github.io/Voodoo.js/" rel="noopener">Voodoo.js</a><small>Reactive attributes for plain HTML</small></li><li><a href="https://kwy404.github.io/glyphfox/" rel="noopener">glyphfox</a><small>Icons that match any text</small></li><li><a href="https://kwy404.github.io/fontsketch/" rel="noopener">fontsketch</a><small>Turn your handwriting into a font</small></li><li><a href="https://kwy404.github.io/filefinch/" rel="noopener">filefinch</a><small>Send files peer to peer</small></li><li><a href="https://kwy404.github.io/howlden/" rel="noopener">howlden</a><small>Group chat, voice and video peer to peer</small></li><li><a href="https://kwy404.github.io/installkite/" rel="noopener">installkite</a><small>Make any website installable</small></li><li><a href="https://kwy404.github.io/kastor/" rel="noopener">kastor</a><small>TypeScript ORM for many databases</small></li><li><a href="https://kwy404.github.io/a11ymedic/" rel="noopener">a11ymedic</a><small>Accessibility checks with exact fixes</small></li><li><a href="https://kwy404.github.io/cookieowl/" rel="noopener">cookieowl</a><small>Cookie consent for LGPD and GDPR</small></li></ul>
+      <ul class="tg-src"><li><a href="https://github.com/kwy404/tabtango" rel="noopener"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-github"/></svg> Source code</a></li><li><a href="https://github.com/kwy404/tabtango/blob/main/CHANGELOG.md" rel="noopener"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-history"/></svg> Changelog</a></li></ul>
     </nav>
   </div>
 </footer>

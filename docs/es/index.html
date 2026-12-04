@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>/*scheme*/(function(){var r=document.documentElement,q=matchMedia('(prefers-color-scheme: light)');function t(){var a=r.getAttribute('data-theme');if(a==='light'||a==='dark')return a;return q.matches?'light':'dark'}function p(){var c='only '+t(),m=document.querySelectorAll('meta[name=color-scheme]'),i;if(r.style.colorScheme!==c)r.style.colorScheme=c;if(!m.length&&document.head){var n=document.createElement('meta');n.name='color-scheme';document.head.appendChild(n);m=[n]}for(i=0;i<m.length;i++)if(m[i].content!==c)m[i].content=c}try{var s=localStorage.getItem('voodoo:theme');if(s&&s.charAt(0)==='"')s=JSON.parse(s);if(s==='light'||s==='dark')r.setAttribute('data-theme',s)}catch(e){}p();new MutationObserver(p).observe(r,{attributes:true,attributeFilter:['data-theme','style']});if(q.addEventListener)q.addEventListener('change',p);document.addEventListener('DOMContentLoaded',p)})();</script>
+<title>tabtango: navega una pestaña con amigos, directo entre navegadores</title>
+<meta name="description" content="Comparte una pestaña con hasta cuatro amigos, directo entre navegadores. Ven en vivo con sonido, hablan, chatean y señalan con su cursor. Sin cuenta.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://kwy404.github.io/tabtango/es/">
+<link rel="alternate" hreflang="en" href="https://kwy404.github.io/tabtango/">
+<link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/tabtango/pt/">
+<link rel="alternate" hreflang="es" href="https://kwy404.github.io/tabtango/es/">
+<link rel="alternate" hreflang="ja" href="https://kwy404.github.io/tabtango/ja/">
+<link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/tabtango/">
+<meta name="author" content="Alexandre Kohler">
+<meta name="theme-color" content="#f7ece3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#100d26" media="(prefers-color-scheme: dark)">
+<script>(function(){var r=document.documentElement,m=document.querySelectorAll('meta[name="theme-color"]'),c=[],d,l,i;for(i=0;i<m.length;i++){c.push(m[i].content);var q=m[i].media||"";if(/dark/.test(q))d=m[i].content;else if(/light/.test(q))l=m[i].content}function s(){var t=r.getAttribute("data-theme");for(var j=0;j<m.length;j++)m[j].content=t==="dark"&&d?d:t==="light"&&l?l:c[j]}s();new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"]})})();</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="tabtango">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:title" content="tabtango: navega una pestaña con amigos, directo entre navegadores">
+<meta property="og:description" content="Comparte una pestaña con hasta cuatro amigos, directo entre navegadores. Ven en vivo con sonido, hablan, chatean y señalan con su cursor. Sin cuenta.">
+<meta property="og:url" content="https://kwy404.github.io/tabtango/es/">
+<meta property="og:image" content="https://kwy404.github.io/tabtango/og/es.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lino y Lua, dos periquitos, bailan tango junto a las palabras tabtango, navega una pestaña en compañía">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="tabtango: navega una pestaña con amigos, directo entre navegadores">
+<meta name="twitter:description" content="Comparte una pestaña con hasta cuatro amigos, directo entre navegadores. Ven en vivo con sonido, hablan, chatean y señalan con su cursor. Sin cuenta.">
+<meta name="twitter:image" content="https://kwy404.github.io/tabtango/og/es.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Geist+Mono:wght@400..600&amp;family=Mynerve&amp;family=Rozha+One&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.1/dist/monsoon.min.css">
+<link rel="stylesheet" href="../site.css">
+<script src="https://cdn.jsdelivr.net/npm/voodoojs@1.1.1/dist/voodoo.full.min.js" data-manual defer></script>
+<script type="module" src="../site.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "tabtango",
+  "url": "https://kwy404.github.io/tabtango/",
+  "description": "Comparte una pestaña del navegador con hasta cuatro amigos por WebRTC. Cursores de colores en vivo, voz con supresión de ruido, chat e invitaciones con seis palabras, un código QR o un enlace.",
+  "applicationCategory": "CommunicationApplication",
+  "operatingSystem": "Any desktop or mobile web browser",
+  "browserRequirements": "Requires WebRTC and JavaScript",
+  "softwareVersion": "0.2.0",
+  "inLanguage": [
+    "en",
+    "pt-BR",
+    "es",
+    "ja"
+  ],
+  "isAccessibleForFree": true,
+  "license": "https://opensource.org/licenses/MIT",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Alexandre Kohler",
+    "url": "https://github.com/kwy404"
+  },
+  "sameAs": [
+    "https://github.com/kwy404/tabtango"
+  ],
+  "downloadUrl": "https://kwy404.github.io/tabtango/extension/tabtango-extension-0.2.0.zip",
+  "image": "https://kwy404.github.io/tabtango/og/es.png"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "es",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿tabtango es gratis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Es gratis y de código abierto, con licencia MIT."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo comparto una pestaña con sonido?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Crea una sala, pulsa Compartir una pestaña, elige la pestaña en el selector del navegador y deja activada la opción de compartir también su audio. Tus amigos oyen la pestaña y tu voz."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuántas personas caben en una sala?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cinco: tú y cuatro amigos."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Pueden entrar mis amigos sin instalar nada?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Abren el enlace de invitación, escriben las seis palabras o escanean el código QR, y ya están en la puerta. No se instala nada. La extensión es opcional y solo para quien organiza."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Pueden mis amigos hacer clic en mi pestaña?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Pueden señalar, hacer ondas y usar el láser, y tú lo ves, pero no pueden hacer clic, escribir ni desplazarse en tu navegador. Es a propósito."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Necesito la extensión?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Sin ella, los cursores aparecen en la aplicación sobre la transmisión. La extensión los añade a la pestaña real y ofrece la página en la que estás para enviarla a los invitados."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo entran mis amigos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "De tres formas, todas con las mismas seis palabras: escribirlas, escanear el código QR con la cámara del móvil o abrir el enlace de invitación. El enlace guarda las palabras después del #, una parte que los navegadores nunca envían a ningún servidor. Las palabras duran diez minutos, y ambos lados comparan seis palabras de confirmación antes de que dejes entrar a nadie."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Podemos hablar y vernos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. La voz pasa por un supresor de ruido fuerte que funciona dentro de tu navegador, con prueba de micrófono. Las cámaras se ven como cuadros pequeños, y puedes elegir micrófono, cámara y, donde el navegador lo permite, altavoz."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué navegadores funcionan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Organizar funciona en navegadores de escritorio que pueden compartir una pestaña. Los invitados pueden usar cualquier navegador actual, también en el móvil. La extensión necesita un navegador que cargue extensiones Manifest V3 sin empaquetar."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Funciona sin conexión?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La aplicación se instala y se abre sin conexión, pero una sala necesita internet para conectarse."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="tg">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4"/><path d="M8 21h8"/></symbol><symbol id="i-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M15 15h.01"/><path d="M19 15h.01"/><path d="M15 19h.01"/><path d="M19 19h.01"/></symbol><symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.4 10.23L4.58 13.06A4.5 4.5 0 0 0 10.94 19.42L13.77 16.6"/><path d="M10.23 7.4L13.06 4.58A4.5 4.5 0 0 1 19.42 10.94L16.6 13.77"/><path d="M9.17 14.83L14.83 9.17"/></symbol><symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 21a7 5.5 0 0 1 14 0Z"/><path d="M14.78 4.05A3 3 0 0 1 19.5 6.5A3 3 0 0 1 15.85 9.43"/><path d="M17.4 15.57A5.5 5.5 0 0 1 22 21"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6.5c0 4.8-3.3 8.6-8 10.5-4.7-1.9-8-5.7-8-10.5V5Z"/><path d="M8.5 12l2.5 2.5 5-5"/></symbol><symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect class="gf-secondary" x="4" y="11" width="16" height="10" rx="2" fill="currentColor" stroke="none" opacity="0.3"/><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><path d="M11 15.5a1 1 0 1 0 2 0a1 1 0 1 0-2 0Zm1 0h.01"/><path d="M12 15.5v2"/></symbol><symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle class="gf-secondary" cx="12" cy="12" r="4" fill="currentColor" stroke="none" opacity="0.3"/><circle cx="12" cy="12" r="4"/><path d="M12 4.5L12 2"/><path d="M19.5 12L22 12"/><path d="M12 19.5L12 22"/><path d="M4.5 12L2 12"/><path d="M17.66 6.34L18.72 5.28"/><path d="M17.66 17.66L18.72 18.72"/><path d="M6.34 17.66L5.28 18.72"/><path d="M6.34 6.34L5.28 5.28"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="gf-secondary" d="M11.44 3.5A9 9 0 1 0 20.46 13.34A7 7 0 0 1 11.44 3.5Z" fill="currentColor" stroke="none" opacity="0.3"/><path d="M11.44 3.5A9 9 0 1 0 20.46 13.34A7 7 0 0 1 11.44 3.5Z"/><path d="M17 4.5Q17.3 6.7 19.5 7Q17.3 7.3 17 9.5Q16.7 7.3 14.5 7Q16.7 6.7 17 4.5Z"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol><symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 21.5v-3c0-1.2 .3-2 .9-2.6A6.3 6.3 0 0 1 5 10a5.9 5.9 0 0 1 1.3-3.6V2.6l3.2 1.9a10.5 10.5 0 0 1 5 0l3.2-1.9v3.8A5.9 5.9 0 0 1 19 10a6.3 6.3 0 0 1-5.4 5.9c.6 .6 .9 1.4 .9 2.6v3"/><path d="M9.5 19.4c-2.7 .7-4.2-.3-5.2-1.6-.6-.8-1.2-1.2-2-1.3"/></symbol><symbol id="i-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect class="gf-secondary" x="2" y="2" width="20" height="20" rx="3" fill="currentColor" stroke="none" opacity="0.3"/><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 7h.01M7 10.5V17"/><path d="M11.5 10.5V17m0-3.75a2.75 2.75 0 0 1 5.5 0V17"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="M14 6l6 6-6 6"/></symbol><symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l12-8Z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></symbol><symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/></symbol><symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 19.29A9 9 0 1 0 4.05 15.73L3 21Z"/></symbol><symbol id="i-hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.74 5.08C11.15 5.03 11.57 5 12 5C16 5 19.5 7.33 22 12C21.47 12.98 20.9 13.86 20.29 14.64"/><path d="M13.26 18.92C12.85 18.97 12.43 19 12 19C8 19 4.5 16.67 2 12C2.53 11.02 3.1 10.14 3.71 9.36"/><path d="M3 3l18 18"/></symbol><symbol id="i-cursor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 3.5l7 17 2.5-7.5 7.5-2.5Z"/></symbol><symbol id="i-laser" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2L4 14h7l-1.5 8L20 10h-7Z"/></symbol><symbol id="i-puzzle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h3.5a2.5 2.5 0 1 1 4 0H16a1 1 0 0 1 1 1v3.5a2.5 2.5 0 1 1 0 4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol><symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="16.5" r="4.5"/><path d="M10.68 13.32L20 4"/><path d="M18 6l2.5 2.5"/><path d="M15 9l2 2"/></symbol><symbol id="i-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="gf-secondary" d="M12 2l9 5-9 5-9-5Z" fill="currentColor" stroke="none" opacity="0.3"/><path d="M12 2l9 5v10l-9 5-9-5V7Z"/><path d="M3 7l9 5 9-5"/><path d="M12 12v10"/><path d="M7.5 4.5l9 5"/></symbol><symbol id="i-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.11 17.79A9 9 0 1 0 3.84 8.2"/><path d="M8.33 7.8L3.84 8.2L3.45 3.71"/><path d="M12 7.5V12l3 2"/></symbol><symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/><path d="M11 13l9-9"/><path d="M14 4h6v6"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></symbol><symbol id="i-radio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M7 7l11-4.5"/><circle cx="8.5" cy="14" r="3"/><path d="M15.5 11.5h2.5"/><path d="M15.5 16.5h2.5"/></symbol><symbol id="i-door" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><path d="M15 12h.01"/></symbol><symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></symbol><symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.82 15.32A4.5 4.5 0 0 1 15.18 15.32"/><path d="M5.99 12.49A8.5 8.5 0 0 1 18.01 12.49"/><path d="M3.16 9.66A12.5 12.5 0 0 1 20.84 9.66"/><path d="M12 18.5h.01"/></symbol><symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2" width="18" height="8" rx="2"/><rect x="3" y="14" width="18" height="8" rx="2"/><path d="M7 6h.01"/><path d="M7 18h.01"/></symbol><symbol id="tg-foot" viewBox="0 0 24 28" fill="currentColor"><path d="M12 1c3.6 0 5.8 3.2 5.4 7.4-.3 3-1.6 4.6-2.2 6.6H8.8c-.6-2-1.9-3.6-2.2-6.6C6.2 4.2 8.4 1 12 1z"/><path d="M9.2 22.5c0-1.6 1.2-2.5 2.8-2.5s2.8.9 2.8 2.5c0 2-1.1 3.5-2.8 3.5s-2.8-1.5-2.8-3.5z"/></symbol></svg>
+<a class="tg-skip" href="#main">Saltar al contenido</a>
+<header class="tg-top" v-data="{ open: false }" @keydown.escape="open = false">
+  <div class="tg-top-in">
+    <a class="tg-brand" href="../es/" aria-label="Inicio de tabtango"><img src="../assets/brand/mark.svg" width="34" height="34" alt=""><span>tabtango</span></a>
+    <nav class="tg-steps" id="tg-nav" :class="{ 'is-open': open }" aria-label="Secciones de esta página">
+      <ol>
+        <li><a href="#how" data-step="how" @click="open = false"><b aria-hidden="true">1</b><span>Cómo funciona</span></a></li>
+        <li><a href="#practice" data-step="practice" @click="open = false"><b aria-hidden="true">2</b><span>Pista de práctica</span></a></li>
+        <li><a href="#extension" data-step="extension" @click="open = false"><b aria-hidden="true">3</b><span>Extensión</span></a></li>
+        <li><a href="#download" data-step="download" @click="open = false"><b aria-hidden="true">4</b><span>Descarga</span></a></li>
+        <li><a href="#limits" data-step="limits" @click="open = false"><b aria-hidden="true">5</b><span>Límites honestos</span></a></li>
+        <li><a href="#faq" data-step="faq" @click="open = false"><b aria-hidden="true">6</b><span>Preguntas</span></a></li>
+      </ol>
+    </nav>
+    <div class="tg-tools">
+      <v-select id="tg-lang" class="tg-lang" size="sm" aria-label="Idioma" options="[{&quot;value&quot;:&quot;../&quot;,&quot;label&quot;:&quot;English&quot;},{&quot;value&quot;:&quot;../pt/&quot;,&quot;label&quot;:&quot;Português&quot;},{&quot;value&quot;:&quot;../es/&quot;,&quot;label&quot;:&quot;Español&quot;},{&quot;value&quot;:&quot;../ja/&quot;,&quot;label&quot;:&quot;日本語&quot;}]" value="../es/"></v-select>
+      <button class="tg-iconbtn tg-theme" type="button" v-theme-toggle aria-label="Tema claro u oscuro" title="Tema claro u oscuro"><svg class="tg-ic tg-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg><svg class="tg-ic tg-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg></button>
+      <a class="tg-btn tg-btn-sm tg-open" href="../app/">Abrir la aplicación</a>
+      <button class="tg-iconbtn tg-menu" type="button" @click="open = !open" :aria-expanded="open ? 'true' : 'false'" aria-controls="tg-nav" aria-label="Menú" title="Menú"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="tg-hero" aria-labelledby="hero-title">
+  <div class="tg-hero-copy">
+    <p class="tg-kicker tg-kicker-hero">Un manual paso a paso para navegar entre varios</p>
+    <h1 id="hero-title" class="tg-h1"><span class="tg-h1-a">Navega una pestaña</span> <em class="tg-h1-b">en compañía.</em></h1>
+    <p class="tg-lead">Comparte una pestaña del navegador. Hasta cuatro amigos la ven en vivo con su sonido, hablan contigo y señalan en ella con sus propios cursores. Sin cuenta, sin instalar nada, sin servidor nuestro.</p>
+    <div class="tg-cta">
+      <a class="tg-btn tg-btn-lg" href="../app/"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-share"/></svg> Crear una sala</a>
+      <a class="tg-btn tg-btn-lg tg-btn-line" href="../app/"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-key"/></svg> Entrar con seis palabras</a>
+    </div>
+    <p class="tg-note">Gratis y de código abierto. Funciona en navegadores de escritorio; tus amigos pueden entrar desde el móvil.</p>
+  </div>
+  <figure class="tg-plate tg-hero-plate" v-data="{ paused: false }">
+    <div class="tg-frame">
+      <div class="tg-chrome" aria-hidden="true"><i></i><i></i><i></i><span>la pestaña que compartes</span></div>
+      <div class="tg-floor" id="tg-floor" data-you="Tú" aria-hidden="true"></div>
+      <button class="tg-pause" type="button" @click="paused = !paused; $dispatch('tg-motion', { paused: paused })" :aria-pressed="paused ? 'true' : 'false'">
+        <span class="tg-pause-ic" aria-hidden="true"><span v-show="!paused"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-pause"/></svg></span><span v-show="paused"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-play"/></svg></span></span>
+        <span v-show="!paused">Pausar la animación</span><span v-show="paused">Reproducir la animación</span>
+      </button>
+    </div>
+    <img class="tg-birds tg-only-light" src="../assets/brand/parakeets-light.svg" width="300" height="197" alt="Lino y Lua, dos periquitos, bailan tango" fetchpriority="high"><img class="tg-birds tg-only-dark" src="../assets/brand/parakeets.svg" width="300" height="197" alt="">
+    <figcaption><b>Lámina I.</b> La pista es la pestaña que compartes. Pasa el puntero por ella y tú también dejas huellas.</figcaption>
+    <p class="tg-sr">Lino y Lua, dos periquitos, bailan tango junto a una pestaña compartida mientras tres cursores de colores dejan huellas en ella</p>
+  </figure>
+</section>
+
+<section id="how" class="tg-sec" aria-labelledby="how-title">
+  <header class="tg-sechead">
+    <p class="tg-kicker reveal">Tres figuras</p>
+    <h2 id="how-title" class="tg-h2 reveal">De una pestaña a cinco personas en menos de un minuto</h2>
+  </header>
+  <ol class="tg-figs">
+    <li class="tg-fig reveal">
+      <div class="tg-fig-num" aria-hidden="true"><small>Figura</small><b>1</b></div>
+      <figure class="tg-plate tg-fig-plate"><img class="tg-only-light" src="../assets/illustrations/share-tab.svg" width="640" height="400" alt="Comparte una pestaña: tus amigos la ven en vivo, con su sonido" loading="lazy" decoding="async"><img class="tg-only-dark" src="../assets/illustrations/share-tab-dark.svg" width="640" height="400" alt="" loading="lazy" decoding="async"></figure>
+      <div class="tg-fig-copy"><h3>Comparte una pestaña</h3><p>Crea una sala y elige la pestaña que quieres mostrar. Su sonido va incluido. La pestaña sigue funcionando con normalidad para ti.</p></div>
+    </li>
+    <li class="tg-fig reveal">
+      <div class="tg-fig-num" aria-hidden="true"><small>Figura</small><b>2</b></div>
+      <figure class="tg-plate tg-fig-plate"><img class="tg-only-light" src="../assets/illustrations/six-words.svg" width="640" height="400" alt="Invitación con seis palabras, un código QR o un enlace, y luego seis palabras de confirmación" loading="lazy" decoding="async"><img class="tg-only-dark" src="../assets/illustrations/six-words-dark.svg" width="640" height="400" alt="" loading="lazy" decoding="async"></figure>
+      <div class="tg-fig-copy"><h3>Tus amigos entran de tres formas</h3><p>Un botón muestra seis palabras, un código QR y un enlace de invitación, todos con las mismas palabras. Tus amigos escriben las palabras, escanean el código o abren el enlace. Los dos comparan seis palabras de confirmación y tú los dejas entrar.</p></div>
+    </li>
+    <li class="tg-fig reveal">
+      <div class="tg-fig-num" aria-hidden="true"><small>Figura</small><b>3</b></div>
+      <figure class="tg-plate tg-fig-plate"><img class="tg-only-light" src="../assets/illustrations/pointer-layer.svg" width="640" height="400" alt="Todos ven el cursor de color de todos, las ondas de los clics y un puntero láser" loading="lazy" decoding="async"><img class="tg-only-dark" src="../assets/illustrations/pointer-layer-dark.svg" width="640" height="400" alt="" loading="lazy" decoding="async"></figure>
+      <div class="tg-fig-copy"><h3>Señalen, hablen y sigan</h3><p>Todos ven el cursor de color de todos, las ondas de los clics y un puntero láser sobre la transmisión. Habla con supresión de ruido fuerte, activa las cámaras, chatea, comparte una ventana o la pantalla y envía la página en la que estás para que tus amigos la abran.</p></div>
+    </li>
+  </ol>
+</section>
+
+<section id="practice" class="tg-sec tg-prac" aria-labelledby="practice-title">
+  <header class="tg-sechead">
+    <p class="tg-kicker reveal">Pista de práctica</p>
+    <h2 id="practice-title" class="tg-h2 reveal">Prueba la capa de punteros aquí mismo</h2>
+  </header>
+  <p class="tg-sublead reveal">Tres invitados bailan por una pestaña compartida de mentira. Pasa el puntero por ella, elige una herramienta y un color, y decide con qué suavidad llegan sus cursores.</p>
+  <div class="tg-prac-grid" id="tg-practice" v-data="{ tool: 'pointer', names: true, seat: 'rose', smooth: 6 }" :data-tool="tool" :data-names="names ? 'on' : 'off'" :data-seat="seat" :data-smooth="smooth">
+    <div class="tg-controls reveal">
+      <div class="tg-ctl">
+        <span class="tg-ctl-label" id="tg-tools-label">Herramienta de puntero</span>
+        <div class="tg-seg" role="radiogroup" aria-labelledby="tg-tools-label">
+          <button class="tg-seg-b" type="button" role="radio" data-tool="pointer" :aria-checked="tool === 'pointer' ? 'true' : 'false'" :tabindex="tool === 'pointer' ? 0 : -1" :class="{ 'is-on': tool === 'pointer' }" @click="tool = 'pointer'"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-cursor"/></svg><span>Puntero</span></button>
+          <button class="tg-seg-b" type="button" role="radio" data-tool="laser" :aria-checked="tool === 'laser' ? 'true' : 'false'" :tabindex="tool === 'laser' ? 0 : -1" :class="{ 'is-on': tool === 'laser' }" @click="tool = 'laser'"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-laser"/></svg><span>Láser</span></button>
+          <button class="tg-seg-b" type="button" role="radio" data-tool="hidden" :aria-checked="tool === 'hidden' ? 'true' : 'false'" :tabindex="tool === 'hidden' ? 0 : -1" :class="{ 'is-on': tool === 'hidden' }" @click="tool = 'hidden'"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-hide"/></svg><span>Ocultar mi puntero</span></button>
+        </div>
+      </div>
+      <div class="tg-ctl">
+        <v-switch class="tg-switch" label="Mostrar nombres" checked @change="names = typeof $detail === 'boolean' ? $detail : names"></v-switch>
+      </div>
+      <div class="tg-ctl">
+        <span class="tg-ctl-label">Tu color</span>
+        <v-select id="tg-seat" class="tg-select" size="sm" aria-label="Tu color" options="[{&quot;value&quot;:&quot;rose&quot;,&quot;label&quot;:&quot;Rosa&quot;},{&quot;value&quot;:&quot;green&quot;,&quot;label&quot;:&quot;Verde&quot;},{&quot;value&quot;:&quot;blue&quot;,&quot;label&quot;:&quot;Azul&quot;},{&quot;value&quot;:&quot;butter&quot;,&quot;label&quot;:&quot;Mantequilla&quot;}]" value="rose" @change="seat = $detail"></v-select>
+      </div>
+      <div class="tg-ctl">
+        <span class="tg-ctl-label" id="tg-smooth-label">Suavizado de cursores</span>
+        <tg-slider :min="0" :max="10" :step="1" :value="6" label="Suavizado de cursores" @slide="smooth = $detail"></tg-slider>
+        <span class="tg-ctl-ends"><span>Bajo</span><span>Alto</span></span>
+        <span class="tg-ctl-hint">Bajo: los cursores saltan con cada paquete. Alto: se deslizan.</span>
+      </div>
+    </div>
+    <figure class="tg-plate tg-stage-plate reveal">
+      <div class="tg-frame">
+        <div class="tg-chrome" aria-hidden="true"><i></i><i></i><i></i><span>la pestaña que compartes</span></div>
+        <div class="tg-stage" id="tg-stage" tabindex="0" role="group" aria-label="Una pestaña compartida de mentira con los cursores de tres invitados" aria-describedby="tg-stage-help" data-names="Ana,Bia,Caio" data-you="Tú" data-status="Tu cursor es %s. Herramienta: %s." data-tool-names="Puntero|Láser|Ocultar mi puntero">
+          <div class="tg-page" aria-hidden="true"><i class="tg-pg-bar"></i><i class="tg-pg-h"></i><i class="tg-pg-l"></i><i class="tg-pg-l tg-pg-l2"></i><i class="tg-pg-c1"></i><i class="tg-pg-c2"></i><i class="tg-pg-c3"></i></div>
+          <svg class="tg-laser" id="tg-laser" aria-hidden="true"></svg>
+          <div class="tg-cursors" id="tg-cursors" aria-hidden="true"></div>
+        </div>
+      </div>
+      <figcaption><b>Lámina II.</b> <span id="tg-stage-help">Pasa el puntero por la página, o enfócala y usa las flechas. Pulsa Intro o Espacio para hacer clic.</span></figcaption>
+    </figure>
+  </div>
+  <p class="tg-sr" id="tg-status" role="status" aria-live="polite"></p>
+</section>
+
+<section id="extension" class="tg-sec" aria-labelledby="ext-title">
+  <header class="tg-sechead">
+    <p class="tg-kicker reveal">Extensión opcional</p>
+    <h2 id="ext-title" class="tg-h2 reveal">La aplicación funciona sola. La extensión pone los cursores en la pestaña real.</h2>
+  </header>
+  <p class="tg-sublead reveal">Una página web no puede ver ni dibujar en otra pestaña, así que sin la extensión los cursores de tus amigos aparecen en la aplicación, sobre la transmisión. Con la pequeña extensión instalada en tu navegador, aparecen también en la propia pestaña que compartes.</p>
+  <div class="tg-ledger reveal">
+    <div class="tg-ledger-col">
+      <h3><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-cursor"/></svg> Solo la aplicación</h3>
+      <ul><li>Compartir una pestaña con su sonido, o una ventana o la pantalla</li><li>Invitaciones con seis palabras, código QR o enlace, y palabras de confirmación</li><li>Capa de punteros en la aplicación: cursores, ondas, láser</li><li>Voz con supresión de ruido, cámaras y chat de texto</li><li>Enviar a mano la dirección de una página a los invitados</li></ul>
+    </div>
+    <div class="tg-ledger-col tg-ledger-ext">
+      <h3><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-puzzle"/></svg> Con la extensión</h3>
+      <ul><li>Todo lo que hace la aplicación</li><li>Cursores y ondas de clic de los invitados dibujados sobre la pestaña compartida real</li><li>Sígueme: se ofrece la dirección de la pestaña compartida para enviarla mientras navegas</li><li>Una comprobación de que la capa está en la pestaña que de verdad compartes</li></ul>
+    </div>
+  </div>
+  <div class="tg-pair">
+    <figure class="tg-plate reveal"><img class="tg-only-light" src="../assets/illustrations/extension.svg" width="640" height="400" alt="La extensión dibuja los cursores de los invitados en la pestaña compartida real" loading="lazy" decoding="async"><img class="tg-only-dark" src="../assets/illustrations/extension-dark.svg" width="640" height="400" alt="" loading="lazy" decoding="async"></figure>
+    <figure class="tg-plate reveal"><img class="tg-only-light" src="../assets/illustrations/follow-me.svg" width="640" height="400" alt="Sígueme: la dirección de la página en la que estás llega a tus invitados" loading="lazy" decoding="async"><img class="tg-only-dark" src="../assets/illustrations/follow-me-dark.svg" width="640" height="400" alt="" loading="lazy" decoding="async"></figure>
+  </div>
+</section>
+
+<section id="download" class="tg-sec" aria-labelledby="dl-title">
+  <header class="tg-sechead">
+    <p class="tg-kicker reveal">Descarga</p>
+    <h2 id="dl-title" class="tg-h2 reveal">La extensión de tabtango</h2>
+  </header>
+  <div class="tg-card-wrap reveal">
+    <div class="tg-dcard">
+      <span class="tg-dcard-label">Carné de baile</span>
+      <p class="tg-sublead tg-dcard-lead">Una carpeta pequeña. La instalas a mano, porque no está en ninguna tienda de extensiones, y puedes leer cada archivo antes de hacerlo.</p>
+      <a class="tg-btn tg-btn-lg" href="../extension/tabtango-extension-0.2.0.zip" download><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-download"/></svg> Descargar la extensión</a>
+      <dl class="tg-leaders">
+        <div><dt>Versión</dt><dd>0.2.0</dd></div>
+        <div><dt>Tamaño</dt><dd>68.4 kB</dd></div>
+        <div><dt>Archivo</dt><dd><code>tabtango-extension-0.2.0.zip</code></dd></div>
+      </dl>
+      <div class="tg-sum">
+        <span>SHA‑256</span>
+        <code data-sha256>e50c0d7385ad0499166feb154b4f4edf7b8425e8a319851c2418b3b8f602aa6e</code>
+        <button class="tg-copy" type="button" data-copy="e50c0d7385ad0499166feb154b4f4edf7b8425e8a319851c2418b3b8f602aa6e" data-copied="Copiado" aria-label="Copiar la suma de comprobación" title="Copiar la suma de comprobación"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg><span class="tg-copy-ok" aria-hidden="true"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span></button>
+      </div>
+      <p class="tg-muted tg-small">Compáralo con el archivo que descargaste, por ejemplo con sha256sum o certutil -hashfile.</p>
+    </div>
+    <div class="tg-cancan">
+      <h3><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg> Lo que puede hacer</h3>
+      <ul class="tg-can"><li>Dibujar los cursores, los nombres y las ondas de clic de tus invitados en la pestaña que compartes</li><li>Ofrecer la dirección de esa pestaña para que puedas enviarla a los invitados</li><li>Comprobar que está en la misma pestaña que compartes</li></ul>
+      <h3><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg> Lo que no puede hacer</h3>
+      <ul class="tg-cannot"><li>Hacer clic, escribir o desplazarse por nadie: los invitados nunca controlan tu navegador</li><li>Leer el contenido de tus páginas ni de tus otras pestañas</li><li>Enviar nada a ningún sitio salvo a la aplicación tabtango de tu propio navegador</li></ul>
+      <p class="tg-muted tg-small">Funciona en navegadores de escritorio que cargan desde una carpeta una extensión Manifest V3 sin empaquetar. Los navegadores que solo aceptan extensiones firmadas aún no son compatibles.</p>
+    </div>
+  </div>
+  <h3 class="tg-h3 reveal">Instálala en tres pasos</h3>
+  <ol class="tg-install">
+    <li class="reveal"><figure class="tg-plate"><img class="tg-only-light" src="../assets/illustrations/install-unzip.svg" width="640" height="400" alt="Descomprime la descarga en una carpeta" loading="lazy" decoding="async"><img class="tg-only-dark" src="../assets/illustrations/install-unzip-dark.svg" width="640" height="400" alt="" loading="lazy" decoding="async"></figure><div class="tg-install-copy"><span class="tg-step-n" aria-hidden="true">1</span><h4>Descomprime</h4><p>Descomprime la descarga en una carpeta que vayas a conservar. El navegador carga la extensión desde esa carpeta.</p></div></li>
+    <li class="reveal"><figure class="tg-plate"><img class="tg-only-light" src="../assets/illustrations/install-devmode.svg" width="640" height="400" alt="Activa el modo de desarrollador en la página de extensiones" loading="lazy" decoding="async"><img class="tg-only-dark" src="../assets/illustrations/install-devmode-dark.svg" width="640" height="400" alt="" loading="lazy" decoding="async"></figure><div class="tg-install-copy"><span class="tg-step-n" aria-hidden="true">2</span><h4>Activa el modo de desarrollador</h4><p>Abre la página de extensiones de tu navegador desde su menú y activa el modo de desarrollador.</p></div></li>
+    <li class="reveal"><figure class="tg-plate"><img class="tg-only-light" src="../assets/illustrations/install-load.svg" width="640" height="400" alt="Carga la carpeta descomprimida" loading="lazy" decoding="async"><img class="tg-only-dark" src="../assets/illustrations/install-load-dark.svg" width="640" height="400" alt="" loading="lazy" decoding="async"></figure><div class="tg-install-copy"><span class="tg-step-n" aria-hidden="true">3</span><h4>Carga la carpeta</h4><p>Elige Cargar descomprimida y selecciona la carpeta <code>tabtango-extension</code>. Después, en una sala, pulsa el botón de tabtango en la pestaña que compartes.</p></div></li>
+  </ol>
+  <p class="tg-muted tg-small reveal">Las imágenes son dibujos de los pasos; las palabras de la página de tu navegador pueden variar un poco.</p>
+  <div class="tg-program reveal">
+    <h3 class="tg-h3">Cada permiso y para qué sirve</h3>
+    <dl><div><dt><span aria-hidden="true">1</span><code>activeTab</code></dt><dd>Permite a la extensión dibujar en una pestaña solo después de que pulses su botón en esa pestaña. No tiene acceso a tus otras pestañas.</dd></div><div><dt><span aria-hidden="true">2</span><code>scripting</code></dt><dd>Coloca el script de la capa en esa única pestaña, cuando lo pides.</dd></div><div><dt><span aria-hidden="true">3</span><code>storage</code></dt><dd>Recuerda qué pestaña muestra la capa mientras el navegador está abierto, para que la extensión siga funcionando si se reinicia. No se guarda nada cuando cierras el navegador.</dd></div><div><dt><span aria-hidden="true">4</span><code>Acceso solo a la aplicación tabtango</code></dt><dd>Un pequeño script puente se ejecuta en las páginas de la aplicación tabtango para que esta entregue las posiciones de los cursores a la extensión. No se ejecuta en ningún otro sitio.</dd></div><div><dt><span aria-hidden="true">5</span><code>Opcional: acceso a sitios</code></dt><dd>Se pide solo si activas Sígueme entre páginas. Permite que la capa vuelva cuando la pestaña compartida carga una página nueva. Puedes desactivarlo en la extensión cuando quieras.</dd></div></dl>
+  </div>
+  <aside class="tg-stamp reveal" aria-labelledby="nc-title"><span class="tg-seal" aria-hidden="true"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg></span><div><h3 id="nc-title">Sin control remoto, a propósito</h3><p>Los invitados pueden señalar, pero nadie puede hacer clic, escribir ni desplazarse en tu navegador, con o sin la extensión. Dejar que otras personas manejen tu navegador con tus sesiones iniciadas pondría tus cuentas en riesgo, así que tabtango no lo hace.</p></div></aside>
+</section>
+
+<section id="limits" class="tg-sec" aria-labelledby="limits-title">
+  <header class="tg-sechead">
+    <p class="tg-kicker reveal">Límites honestos</p>
+    <h2 id="limits-title" class="tg-h2 reveal">Lo que permite un navegador, dicho sin rodeos</h2>
+  </header>
+  <ol class="tg-rules">
+    <li class="reveal"><span class="tg-rule-n" aria-hidden="true">1</span><div><h3>Una página web no puede tocar otras pestañas</h3><p>tabtango ve la pestaña compartida solo como vídeo. No puede leer ni cambiar la página. Es el navegador que te protege.</p></div></li>
+    <li class="reveal"><span class="tg-rule-n" aria-hidden="true">2</span><div><h3>Organizar requiere un navegador de escritorio</h3><p>Compartir una pestaña funciona en navegadores de escritorio. Los móviles y las tabletas entran como invitados, y la vista de invitado está hecha para ellos.</p></div></li>
+    <li class="reveal"><span class="tg-rule-n" aria-hidden="true">3</span><div><h3>El sonido de la pestaña necesita una marca</h3><p>Al elegir la pestaña, deja activada la opción de compartir también su audio, o tus amigos solo oirán tu voz.</p></div></li>
+    <li class="reveal"><span class="tg-rule-n" aria-hidden="true">4</span><div><h3>Algunas redes necesitan un servidor TURN</h3><p>La mayoría de las conexiones van directas entre navegadores. Unas pocas redes estrictas lo bloquean; añade tu propio servidor TURN en los ajustes.</p></div></li>
+    <li class="reveal"><span class="tg-rule-n" aria-hidden="true">5</span><div><h3>El anfitrión carga con la sala</h3><p>El vídeo va del anfitrión a cada invitado, así que su subida importa. Cinco personas es el máximo de una sala.</p></div></li>
+    <li class="reveal"><span class="tg-rule-n" aria-hidden="true">6</span><div><h3>Los puntos de encuentro son relés públicos</h3><p>Para encontrarse, los dos lados pasan un saludo cifrado por relés MQTT públicos. Solo ven un tema aleatorio y datos cifrados, y se dejan atrás en cuanto se conectan.</p></div></li>
+  </ol>
+</section>
+
+<section class="tg-sec tg-privacy" aria-labelledby="privacy-title">
+  <header class="tg-sechead">
+    <p class="tg-kicker reveal">Privado por diseño</p>
+    <h2 id="privacy-title" class="tg-h2 reveal">Directo entre navegadores</h2>
+  </header>
+  <ul class="tg-seals">
+    <li class="reveal"><span class="tg-seal" aria-hidden="true"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-wifi"/></svg></span><h3>Ningún servidor nuestro</h3><p>El sitio son archivos estáticos. El vídeo, la voz, el chat y los cursores van directos entre navegadores por WebRTC.</p></li>
+    <li class="reveal"><span class="tg-seal" aria-hidden="true"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg></span><h3>Cifrado de extremo a extremo</h3><p>Toda conexión está cifrada con DTLS. Las seis palabras de confirmación salen de los certificados de ambos extremos, así que un desconocido no puede colarse sin que se note.</p></li>
+    <li class="reveal"><span class="tg-seal" aria-hidden="true"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-users"/></svg></span><h3>Sin cuenta, sin rastreo</h3><p>Elige un nombre y listo. Sin registro, sin analítica, sin anuncios. Tu nombre y tus ajustes se quedan en tu navegador.</p></li>
+  </ul>
+</section>
+
+<section id="faq" class="tg-sec" aria-labelledby="faq-title">
+  <header class="tg-sechead">
+    <p class="tg-kicker reveal">Preguntas</p>
+    <h2 id="faq-title" class="tg-h2 reveal">Lo que se pregunta antes del primer baile</h2>
+  </header>
+  <div class="tg-faq">
+    <div class="tg-qa reveal" v-data="{ open: false }">
+      <h3><button class="tg-q" type="button" id="faq-q-0" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-0" @click="open = !open"><span>¿tabtango es gratis?</span><svg class="tg-ic tg-chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button></h3>
+      <div class="tg-a" id="faq-a-0" role="region" aria-labelledby="faq-q-0" v-show="open"><p>Sí. Es gratis y de código abierto, con licencia MIT.</p></div>
+    </div>
+    <div class="tg-qa reveal" v-data="{ open: false }">
+      <h3><button class="tg-q" type="button" id="faq-q-1" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-1" @click="open = !open"><span>¿Cómo comparto una pestaña con sonido?</span><svg class="tg-ic tg-chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button></h3>
+      <div class="tg-a" id="faq-a-1" role="region" aria-labelledby="faq-q-1" v-show="open"><p>Crea una sala, pulsa Compartir una pestaña, elige la pestaña en el selector del navegador y deja activada la opción de compartir también su audio. Tus amigos oyen la pestaña y tu voz.</p></div>
+    </div>
+    <div class="tg-qa reveal" v-data="{ open: false }">
+      <h3><button class="tg-q" type="button" id="faq-q-2" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-2" @click="open = !open"><span>¿Cuántas personas caben en una sala?</span><svg class="tg-ic tg-chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button></h3>
+      <div class="tg-a" id="faq-a-2" role="region" aria-labelledby="faq-q-2" v-show="open"><p>Cinco: tú y cuatro amigos.</p></div>
+    </div>
+    <div class="tg-qa reveal" v-data="{ open: false }">
+      <h3><button class="tg-q" type="button" id="faq-q-3" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-3" @click="open = !open"><span>¿Pueden entrar mis amigos sin instalar nada?</span><svg class="tg-ic tg-chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button></h3>
+      <div class="tg-a" id="faq-a-3" role="region" aria-labelledby="faq-q-3" v-show="open"><p>Sí. Abren el enlace de invitación, escriben las seis palabras o escanean el código QR, y ya están en la puerta. No se instala nada. La extensión es opcional y solo para quien organiza.</p></div>
+    </div>
+    <div class="tg-qa reveal" v-data="{ open: false }">
+      <h3><button class="tg-q" type="button" id="faq-q-4" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-4" @click="open = !open"><span>¿Pueden mis amigos hacer clic en mi pestaña?</span><svg class="tg-ic tg-chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button></h3>
+      <div class="tg-a" id="faq-a-4" role="region" aria-labelledby="faq-q-4" v-show="open"><p>No. Pueden señalar, hacer ondas y usar el láser, y tú lo ves, pero no pueden hacer clic, escribir ni desplazarse en tu navegador. Es a propósito.</p></div>
+    </div>
+    <div class="tg-qa reveal" v-data="{ open: false }">
+      <h3><button class="tg-q" type="button" id="faq-q-5" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-5" @click="open = !open"><span>¿Necesito la extensión?</span><svg class="tg-ic tg-chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button></h3>
+      <div class="tg-a" id="faq-a-5" role="region" aria-labelledby="faq-q-5" v-show="open"><p>No. Sin ella, los cursores aparecen en la aplicación sobre la transmisión. La extensión los añade a la pestaña real y ofrece la página en la que estás para enviarla a los invitados.</p></div>
+    </div>
+    <div class="tg-qa reveal" v-data="{ open: false }">
+      <h3><button class="tg-q" type="button" id="faq-q-6" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-6" @click="open = !open"><span>¿Cómo entran mis amigos?</span><svg class="tg-ic tg-chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button></h3>
+      <div class="tg-a" id="faq-a-6" role="region" aria-labelledby="faq-q-6" v-show="open"><p>De tres formas, todas con las mismas seis palabras: escribirlas, escanear el código QR con la cámara del móvil o abrir el enlace de invitación. El enlace guarda las palabras después del #, una parte que los navegadores nunca envían a ningún servidor. Las palabras duran diez minutos, y ambos lados comparan seis palabras de confirmación antes de que dejes entrar a nadie.</p></div>
+    </div>
+    <div class="tg-qa reveal" v-data="{ open: false }">
+      <h3><button class="tg-q" type="button" id="faq-q-7" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-7" @click="open = !open"><span>¿Podemos hablar y vernos?</span><svg class="tg-ic tg-chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button></h3>
+      <div class="tg-a" id="faq-a-7" role="region" aria-labelledby="faq-q-7" v-show="open"><p>Sí. La voz pasa por un supresor de ruido fuerte que funciona dentro de tu navegador, con prueba de micrófono. Las cámaras se ven como cuadros pequeños, y puedes elegir micrófono, cámara y, donde el navegador lo permite, altavoz.</p></div>
+    </div>
+    <div class="tg-qa reveal" v-data="{ open: false }">
+      <h3><button class="tg-q" type="button" id="faq-q-8" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-8" @click="open = !open"><span>¿Qué navegadores funcionan?</span><svg class="tg-ic tg-chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button></h3>
+      <div class="tg-a" id="faq-a-8" role="region" aria-labelledby="faq-q-8" v-show="open"><p>Organizar funciona en navegadores de escritorio que pueden compartir una pestaña. Los invitados pueden usar cualquier navegador actual, también en el móvil. La extensión necesita un navegador que cargue extensiones Manifest V3 sin empaquetar.</p></div>
+    </div>
+    <div class="tg-qa reveal" v-data="{ open: false }">
+      <h3><button class="tg-q" type="button" id="faq-q-9" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-9" @click="open = !open"><span>¿Funciona sin conexión?</span><svg class="tg-ic tg-chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button></h3>
+      <div class="tg-a" id="faq-a-9" role="region" aria-labelledby="faq-q-9" v-show="open"><p>La aplicación se instala y se abre sin conexión, pero una sala necesita internet para conectarse.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tg-cta-band reveal" aria-labelledby="cta-title">
+  <img class="tg-only-light" src="../assets/brand/head.svg" width="236" height="168" alt="" loading="lazy">
+  <img class="tg-only-dark" src="../assets/brand/head-dark.svg" width="236" height="168" alt="" loading="lazy">
+  <h2 id="cta-title">Elige una pestaña. Trae a cuatro amigos.</h2>
+  <div class="tg-cta"><a class="tg-btn tg-btn-lg" href="../app/"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-share"/></svg> Crear una sala</a><a class="tg-btn tg-btn-lg tg-btn-line" href="../app/"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-key"/></svg> Entrar en una sala</a></div>
+</section>
+</main>
+
+<footer class="tg-foot">
+  <div class="tg-foot-grid">
+    <div class="tg-foot-brand">
+      <a class="tg-brand" href="../es/"><img src="../assets/brand/mark.svg" width="34" height="34" alt=""><span>tabtango</span></a>
+      <p>Hecho por Alexandre Kohler: <a href="https://github.com/kwy404" rel="me noopener">GitHub</a> y <a href="https://www.linkedin.com/in/alexandre-silva-173687256/" rel="me noopener">LinkedIn</a>.</p>
+      <p class="tg-built">Hecho con <a href="https://kwy404.github.io/monsoon/" rel="noopener">Monsoon</a>, <a href="https://kwy404.github.io/Voodoo.js/" rel="noopener">Voodoo.js</a> y <a href="https://kwy404.github.io/glyphfox/" rel="noopener">glyphfox</a>.</p>
+      <p class="tg-muted">Licencia MIT. Gratis, sin anuncios, sin rastreo. Versión 0.2.0.</p>
+    </div>
+    <nav aria-labelledby="foot-page">
+      <h2 class="tg-foot-title" id="foot-page">En esta página</h2>
+      <ul><li><a href="#how">Cómo funciona</a></li><li><a href="#practice">Pista de práctica</a></li><li><a href="#extension">Extensión</a></li><li><a href="#download">Descarga</a></li><li><a href="#limits">Límites honestos</a></li><li><a href="#faq">Preguntas</a></li></ul>
+      <h2 class="tg-foot-title" id="foot-lang">Idiomas</h2>
+      <ul class="tg-langs"><li><a href="../" hreflang="en" lang="en">English</a></li><li><a href="../pt/" hreflang="pt-BR" lang="pt-BR">Português</a></li><li><a href="../es/" hreflang="es" lang="es" aria-current="page">Español</a></li><li><a href="../ja/" hreflang="ja" lang="ja">日本語</a></li></ul>
+    </nav>
+    <nav aria-labelledby="foot-more">
+      <h2 class="tg-foot-title" id="foot-more">Más de kwy404</h2>
+      <ul class="tg-more"><li><a href="https://kwy404.github.io/monsoon/" rel="noopener">Monsoon</a><small>CSS utilitario sin paso de compilación</small></li><li><a href="https://kwy404.github.io/Voodoo.js/" rel="noopener">Voodoo.js</a><small>Atributos reactivos para HTML sencillo</small></li><li><a href="https://kwy404.github.io/glyphfox/" rel="noopener">glyphfox</a><small>Iconos que combinan con cualquier texto</small></li><li><a href="https://kwy404.github.io/fontsketch/" rel="noopener">fontsketch</a><small>Convierte tu letra a mano en una fuente</small></li><li><a href="https://kwy404.github.io/filefinch/" rel="noopener">filefinch</a><small>Envía archivos directo entre dispositivos</small></li><li><a href="https://kwy404.github.io/howlden/" rel="noopener">howlden</a><small>Chat de grupo, voz y vídeo directos</small></li><li><a href="https://kwy404.github.io/installkite/" rel="noopener">installkite</a><small>Haz instalable cualquier sitio web</small></li><li><a href="https://kwy404.github.io/kastor/" rel="noopener">kastor</a><small>ORM de TypeScript para muchas bases de datos</small></li><li><a href="https://kwy404.github.io/a11ymedic/" rel="noopener">a11ymedic</a><small>Pruebas de accesibilidad con arreglos exactos</small></li><li><a href="https://kwy404.github.io/cookieowl/" rel="noopener">cookieowl</a><small>Consentimiento de cookies para LGPD y GDPR</small></li></ul>
+      <ul class="tg-src"><li><a href="https://github.com/kwy404/tabtango" rel="noopener"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-github"/></svg> Código fuente</a></li><li><a href="https://github.com/kwy404/tabtango/blob/main/CHANGELOG.md" rel="noopener"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-history"/></svg> Historial de cambios</a></li></ul>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>/*scheme*/(function(){var r=document.documentElement,q=matchMedia('(prefers-color-scheme: light)');function t(){var a=r.getAttribute('data-theme');if(a==='light'||a==='dark')return a;return q.matches?'light':'dark'}function p(){var c='only '+t(),m=document.querySelectorAll('meta[name=color-scheme]'),i;if(r.style.colorScheme!==c)r.style.colorScheme=c;if(!m.length&&document.head){var n=document.createElement('meta');n.name='color-scheme';document.head.appendChild(n);m=[n]}for(i=0;i<m.length;i++)if(m[i].content!==c)m[i].content=c}try{var s=localStorage.getItem('voodoo:theme');if(s&&s.charAt(0)==='"')s=JSON.parse(s);if(s==='light'||s==='dark')r.setAttribute('data-theme',s)}catch(e){}p();new MutationObserver(p).observe(r,{attributes:true,attributeFilter:['data-theme','style']});if(q.addEventListener)q.addEventListener('change',p);document.addEventListener('DOMContentLoaded',p)})();</script>
+<title>tabtango: ブラウザーのタブをいっしょに見る、P2Pで直接</title>
+<meta name="description" content="ブラウザーのタブを最大4人の友だちと共有。ブラウザー同士で直接つながり、音つきで見て、話して、チャットして、カーソルで指させます。登録不要。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://kwy404.github.io/tabtango/ja/">
+<link rel="alternate" hreflang="en" href="https://kwy404.github.io/tabtango/">
+<link rel="alternate" hreflang="pt-BR" href="https://kwy404.github.io/tabtango/pt/">
+<link rel="alternate" hreflang="es" href="https://kwy404.github.io/tabtango/es/">
+<link rel="alternate" hreflang="ja" href="https://kwy404.github.io/tabtango/ja/">
+<link rel="alternate" hreflang="x-default" href="https://kwy404.github.io/tabtango/">
+<meta name="author" content="Alexandre Kohler">
+<meta name="theme-color" content="#f7ece3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#100d26" media="(prefers-color-scheme: dark)">
+<script>(function(){var r=document.documentElement,m=document.querySelectorAll('meta[name="theme-color"]'),c=[],d,l,i;for(i=0;i<m.length;i++){c.push(m[i].content);var q=m[i].media||"";if(/dark/.test(q))d=m[i].content;else if(/light/.test(q))l=m[i].content}function s(){var t=r.getAttribute("data-theme");for(var j=0;j<m.length;j++)m[j].content=t==="dark"&&d?d:t==="light"&&l?l:c[j]}s();new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"]})})();</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="tabtango">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:title" content="tabtango: ブラウザーのタブをいっしょに見る、P2Pで直接">
+<meta property="og:description" content="ブラウザーのタブを最大4人の友だちと共有。ブラウザー同士で直接つながり、音つきで見て、話して、チャットして、カーソルで指させます。登録不要。">
+<meta property="og:url" content="https://kwy404.github.io/tabtango/ja/">
+<meta property="og:image" content="https://kwy404.github.io/tabtango/og/ja.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="インコのリノとルアがタンゴを踊る、tabtango、一つのタブをいっしょに見る">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="tabtango: ブラウザーのタブをいっしょに見る、P2Pで直接">
+<meta name="twitter:description" content="ブラウザーのタブを最大4人の友だちと共有。ブラウザー同士で直接つながり、音つきで見て、話して、チャットして、カーソルで指させます。登録不要。">
+<meta name="twitter:image" content="https://kwy404.github.io/tabtango/og/ja.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700&amp;family=Geist+Mono:wght@400..600&amp;family=Mynerve&amp;family=Zen+Antique&amp;family=Zen+Maru+Gothic:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.1/dist/monsoon.min.css">
+<link rel="stylesheet" href="../site.css">
+<script src="https://cdn.jsdelivr.net/npm/voodoojs@1.1.1/dist/voodoo.full.min.js" data-manual defer></script>
+<script type="module" src="../site.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "tabtango",
+  "url": "https://kwy404.github.io/tabtango/",
+  "description": "ブラウザーのタブを WebRTC で最大4人の友だちと共有。色つきのライブカーソル、ノイズ抑制つきの通話、チャット、6つの言葉・QRコード・リンクでの招待。",
+  "applicationCategory": "CommunicationApplication",
+  "operatingSystem": "Any desktop or mobile web browser",
+  "browserRequirements": "Requires WebRTC and JavaScript",
+  "softwareVersion": "0.2.0",
+  "inLanguage": [
+    "en",
+    "pt-BR",
+    "es",
+    "ja"
+  ],
+  "isAccessibleForFree": true,
+  "license": "https://opensource.org/licenses/MIT",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Alexandre Kohler",
+    "url": "https://github.com/kwy404"
+  },
+  "sameAs": [
+    "https://github.com/kwy404/tabtango"
+  ],
+  "downloadUrl": "https://kwy404.github.io/tabtango/extension/tabtango-extension-0.2.0.zip",
+  "image": "https://kwy404.github.io/tabtango/og/ja.png"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ja",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "tabtango は無料ですか?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。無料で、MIT ライセンスのオープンソースです。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "タブを音つきで共有するには?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ルームをつくり、「タブを共有」を押して、ブラウザーの選択画面でタブを選び、タブの音声も共有するオプションをオンのままにします。友だちにはタブの音とあなたの声が聞こえます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ルームには何人入れますか?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "5人です。あなたと4人の友だちです。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "友だちは何もインストールせずに参加できますか?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。招待リンクを開くか、6つの言葉を入力するか、QRコードを読み取れば、もう入口です。何もインストールしません。拡張機能は任意で、ホストだけが使います。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "友だちは私のタブをクリックできますか?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "いいえ。指さし、波紋、レーザーはでき、あなたにはそれが見えますが、あなたのブラウザーをクリック、入力、スクロールすることはできません。意図した仕様です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "拡張機能は必要ですか?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "いいえ。なくても、カーソルはアプリの中、配信の上に表示されます。拡張機能を入れると、実際のタブにも表示され、いま開いているページをゲストに送れるようになります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "友だちはどうやって参加しますか?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "3通りで、どれも同じ6つの言葉です。入力する、スマートフォンのカメラでQRコードを読み取る、または招待リンクを開く。リンクは言葉を # のあとに持っていて、この部分はブラウザーがどのサーバーにも送りません。言葉の有効期間は10分で、入室を許可する前に双方が6つの確認の言葉を見比べます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "話したり、顔を見たりできますか?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。声は、ブラウザーの中で動く強力なノイズ抑制を通ります。マイクテストもあります。カメラは小さなタイルで表示され、マイク、カメラ、そしてブラウザーが許す場合はスピーカーも選べます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "どのブラウザーで動きますか?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ホストは、タブを共有できるパソコンのブラウザーで動きます。ゲストは、スマートフォンを含め、現行のどのブラウザーでも参加できます。拡張機能には、パッケージ化されていない Manifest V3 拡張機能を読み込めるブラウザーが必要です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "オフラインでも動きますか?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "アプリはインストールしてオフラインでも開けますが、ルームに接続するにはインターネットが必要です。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="tg">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4"/><path d="M8 21h8"/></symbol><symbol id="i-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M15 15h.01"/><path d="M19 15h.01"/><path d="M15 19h.01"/><path d="M19 19h.01"/></symbol><symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.4 10.23L4.58 13.06A4.5 4.5 0 0 0 10.94 19.42L13.77 16.6"/><path d="M10.23 7.4L13.06 4.58A4.5 4.5 0 0 1 19.42 10.94L16.6 13.77"/><path d="M9.17 14.83L14.83 9.17"/></symbol><symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 21a7 5.5 0 0 1 14 0Z"/><path d="M14.78 4.05A3 3 0 0 1 19.5 6.5A3 3 0 0 1 15.85 9.43"/><path d="M17.4 15.57A5.5 5.5 0 0 1 22 21"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6.5c0 4.8-3.3 8.6-8 10.5-4.7-1.9-8-5.7-8-10.5V5Z"/><path d="M8.5 12l2.5 2.5 5-5"/></symbol><symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect class="gf-secondary" x="4" y="11" width="16" height="10" rx="2" fill="currentColor" stroke="none" opacity="0.3"/><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><path d="M11 15.5a1 1 0 1 0 2 0a1 1 0 1 0-2 0Zm1 0h.01"/><path d="M12 15.5v2"/></symbol><symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle class="gf-secondary" cx="12" cy="12" r="4" fill="currentColor" stroke="none" opacity="0.3"/><circle cx="12" cy="12" r="4"/><path d="M12 4.5L12 2"/><path d="M19.5 12L22 12"/><path d="M12 19.5L12 22"/><path d="M4.5 12L2 12"/><path d="M17.66 6.34L18.72 5.28"/><path d="M17.66 17.66L18.72 18.72"/><path d="M6.34 17.66L5.28 18.72"/><path d="M6.34 6.34L5.28 5.28"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="gf-secondary" d="M11.44 3.5A9 9 0 1 0 20.46 13.34A7 7 0 0 1 11.44 3.5Z" fill="currentColor" stroke="none" opacity="0.3"/><path d="M11.44 3.5A9 9 0 1 0 20.46 13.34A7 7 0 0 1 11.44 3.5Z"/><path d="M17 4.5Q17.3 6.7 19.5 7Q17.3 7.3 17 9.5Q16.7 7.3 14.5 7Q16.7 6.7 17 4.5Z"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol><symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 21.5v-3c0-1.2 .3-2 .9-2.6A6.3 6.3 0 0 1 5 10a5.9 5.9 0 0 1 1.3-3.6V2.6l3.2 1.9a10.5 10.5 0 0 1 5 0l3.2-1.9v3.8A5.9 5.9 0 0 1 19 10a6.3 6.3 0 0 1-5.4 5.9c.6 .6 .9 1.4 .9 2.6v3"/><path d="M9.5 19.4c-2.7 .7-4.2-.3-5.2-1.6-.6-.8-1.2-1.2-2-1.3"/></symbol><symbol id="i-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect class="gf-secondary" x="2" y="2" width="20" height="20" rx="3" fill="currentColor" stroke="none" opacity="0.3"/><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 7h.01M7 10.5V17"/><path d="M11.5 10.5V17m0-3.75a2.75 2.75 0 0 1 5.5 0V17"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="M14 6l6 6-6 6"/></symbol><symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l12-8Z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></symbol><symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/></symbol><symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 19.29A9 9 0 1 0 4.05 15.73L3 21Z"/></symbol><symbol id="i-hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.74 5.08C11.15 5.03 11.57 5 12 5C16 5 19.5 7.33 22 12C21.47 12.98 20.9 13.86 20.29 14.64"/><path d="M13.26 18.92C12.85 18.97 12.43 19 12 19C8 19 4.5 16.67 2 12C2.53 11.02 3.1 10.14 3.71 9.36"/><path d="M3 3l18 18"/></symbol><symbol id="i-cursor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 3.5l7 17 2.5-7.5 7.5-2.5Z"/></symbol><symbol id="i-laser" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2L4 14h7l-1.5 8L20 10h-7Z"/></symbol><symbol id="i-puzzle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h3.5a2.5 2.5 0 1 1 4 0H16a1 1 0 0 1 1 1v3.5a2.5 2.5 0 1 1 0 4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol><symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="16.5" r="4.5"/><path d="M10.68 13.32L20 4"/><path d="M18 6l2.5 2.5"/><path d="M15 9l2 2"/></symbol><symbol id="i-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="gf-secondary" d="M12 2l9 5-9 5-9-5Z" fill="currentColor" stroke="none" opacity="0.3"/><path d="M12 2l9 5v10l-9 5-9-5V7Z"/><path d="M3 7l9 5 9-5"/><path d="M12 12v10"/><path d="M7.5 4.5l9 5"/></symbol><symbol id="i-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.11 17.79A9 9 0 1 0 3.84 8.2"/><path d="M8.33 7.8L3.84 8.2L3.45 3.71"/><path d="M12 7.5V12l3 2"/></symbol><symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/><path d="M11 13l9-9"/><path d="M14 4h6v6"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></symbol><symbol id="i-radio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M7 7l11-4.5"/><circle cx="8.5" cy="14" r="3"/><path d="M15.5 11.5h2.5"/><path d="M15.5 16.5h2.5"/></symbol><symbol id="i-door" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><path d="M15 12h.01"/></symbol><symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></symbol><symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.82 15.32A4.5 4.5 0 0 1 15.18 15.32"/><path d="M5.99 12.49A8.5 8.5 0 0 1 18.01 12.49"/><path d="M3.16 9.66A12.5 12.5 0 0 1 20.84 9.66"/><path d="M12 18.5h.01"/></symbol><symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2" width="18" height="8" rx="2"/><rect x="3" y="14" width="18" height="8" rx="2"/><path d="M7 6h.01"/><path d="M7 18h.01"/></symbol><symbol id="tg-foot" viewBox="0 0 24 28" fill="currentColor"><path d="M12 1c3.6 0 5.8 3.2 5.4 7.4-.3 3-1.6 4.6-2.2 6.6H8.8c-.6-2-1.9-3.6-2.2-6.6C6.2 4.2 8.4 1 12 1z"/><path d="M9.2 22.5c0-1.6 1.2-2.5 2.8-2.5s2.8.9 2.8 2.5c0 2-1.1 3.5-2.8 3.5s-2.8-1.5-2.8-3.5z"/></symbol></svg>
+<a class="tg-skip" href="#main">本文へ移動</a>
+<header class="tg-top" v-data="{ open: false }" @keydown.escape="open = false">
+  <div class="tg-top-in">
+    <a class="tg-brand" href="../ja/" aria-label="tabtango のトップ"><img src="../assets/brand/mark.svg" width="34" height="34" alt=""><span>tabtango</span></a>
+    <nav class="tg-steps" id="tg-nav" :class="{ 'is-open': open }" aria-label="このページの目次">
+      <ol>
+        <li><a href="#how" data-step="how" @click="open = false"><b aria-hidden="true">1</b><span>使い方</span></a></li>
+        <li><a href="#practice" data-step="practice" @click="open = false"><b aria-hidden="true">2</b><span>練習フロア</span></a></li>
+        <li><a href="#extension" data-step="extension" @click="open = false"><b aria-hidden="true">3</b><span>拡張機能</span></a></li>
+        <li><a href="#download" data-step="download" @click="open = false"><b aria-hidden="true">4</b><span>ダウンロード</span></a></li>
+        <li><a href="#limits" data-step="limits" @click="open = false"><b aria-hidden="true">5</b><span>正直な制限</span></a></li>
+        <li><a href="#faq" data-step="faq" @click="open = false"><b aria-hidden="true">6</b><span>よくある質問</span></a></li>
+      </ol>
+    </nav>
+    <div class="tg-tools">
+      <v-select id="tg-lang" class="tg-lang" size="sm" aria-label="言語" options="[{&quot;value&quot;:&quot;../&quot;,&quot;label&quot;:&quot;English&quot;},{&quot;value&quot;:&quot;../pt/&quot;,&quot;label&quot;:&quot;Português&quot;},{&quot;value&quot;:&quot;../es/&quot;,&quot;label&quot;:&quot;Español&quot;},{&quot;value&quot;:&quot;../ja/&quot;,&quot;label&quot;:&quot;日本語&quot;}]" value="../ja/"></v-select>
+      <button class="tg-iconbtn tg-theme" type="button" v-theme-toggle aria-label="ライトとダークのテーマ" title="ライトとダークのテーマ"><svg class="tg-ic tg-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg><svg class="tg-ic tg-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg></button>
+      <a class="tg-btn tg-btn-sm tg-open" href="../app/">アプリを開く</a>
+      <button class="tg-iconbtn tg-menu" type="button" @click="open = !open" :aria-expanded="open ? 'true' : 'false'" aria-controls="tg-nav" aria-label="メニュー" title="メニュー"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="tg-hero" aria-labelledby="hero-title">
+  <div class="tg-hero-copy">
+    <p class="tg-kicker tg-kicker-hero">みんなで一つのタブを見るための、ステップ解説書</p>
+    <h1 id="hero-title" class="tg-h1"><span class="tg-h1-a">一つのタブを、</span> <em class="tg-h1-b">いっしょに。</em></h1>
+    <p class="tg-lead">ブラウザーのタブを共有します。最大4人の友だちが、音つきでライブで見て、あなたと話し、それぞれのカーソルでタブを指させます。アカウントもインストールも、当方のサーバーも不要です。</p>
+    <div class="tg-cta">
+      <a class="tg-btn tg-btn-lg" href="../app/"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-share"/></svg> ルームをつくる</a>
+      <a class="tg-btn tg-btn-lg tg-btn-line" href="../app/"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-key"/></svg> 6つの言葉で参加</a>
+    </div>
+    <p class="tg-note">無料でオープンソース。パソコンのブラウザーで使え、友だちはスマートフォンからも参加できます。</p>
+  </div>
+  <figure class="tg-plate tg-hero-plate" v-data="{ paused: false }">
+    <div class="tg-frame">
+      <div class="tg-chrome" aria-hidden="true"><i></i><i></i><i></i><span>あなたが共有するタブ</span></div>
+      <div class="tg-floor" id="tg-floor" data-you="あなた" aria-hidden="true"></div>
+      <button class="tg-pause" type="button" @click="paused = !paused; $dispatch('tg-motion', { paused: paused })" :aria-pressed="paused ? 'true' : 'false'">
+        <span class="tg-pause-ic" aria-hidden="true"><span v-show="!paused"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-pause"/></svg></span><span v-show="paused"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-play"/></svg></span></span>
+        <span v-show="!paused">アニメーションを止める</span><span v-show="paused">アニメーションを再生</span>
+      </button>
+    </div>
+    <img class="tg-birds tg-only-light" src="../assets/brand/parakeets-light.svg" width="300" height="197" alt="インコのリノとルアがタンゴを踊っている" fetchpriority="high"><img class="tg-birds tg-only-dark" src="../assets/brand/parakeets.svg" width="300" height="197" alt="">
+    <figcaption><b>図版 I.</b> フロアは、あなたが共有するタブです。ポインターを動かすと、あなたも足あとを残します。</figcaption>
+    <p class="tg-sr">インコのリノとルアが共有タブのそばでタンゴを踊り、3色のカーソルがタブの上に足あとを残していく様子</p>
+  </figure>
+</section>
+
+<section id="how" class="tg-sec" aria-labelledby="how-title">
+  <header class="tg-sechead">
+    <p class="tg-kicker reveal">3つの図</p>
+    <h2 id="how-title" class="tg-h2 reveal">一つのタブから5人へ、1分もかかりません</h2>
+  </header>
+  <ol class="tg-figs">
+    <li class="tg-fig reveal">
+      <div class="tg-fig-num" aria-hidden="true"><small>図</small><b>1</b></div>
+      <figure class="tg-plate tg-fig-plate"><img class="tg-only-light" src="../assets/illustrations/share-tab.svg" width="640" height="400" alt="ブラウザーのタブを一つ共有: 友だちは音つきでライブで見られる" loading="lazy" decoding="async"><img class="tg-only-dark" src="../assets/illustrations/share-tab-dark.svg" width="640" height="400" alt="" loading="lazy" decoding="async"></figure>
+      <div class="tg-fig-copy"><h3>タブを共有</h3><p>ルームをつくって、見せたいタブを選びます。音もいっしょに流れます。あなたの側では、タブはいつもどおり使えます。</p></div>
+    </li>
+    <li class="tg-fig reveal">
+      <div class="tg-fig-num" aria-hidden="true"><small>図</small><b>2</b></div>
+      <figure class="tg-plate tg-fig-plate"><img class="tg-only-light" src="../assets/illustrations/six-words.svg" width="640" height="400" alt="6つの言葉、QRコード、リンクで招待し、そのあと6つの確認の言葉を見比べる" loading="lazy" decoding="async"><img class="tg-only-dark" src="../assets/illustrations/six-words-dark.svg" width="640" height="400" alt="" loading="lazy" decoding="async"></figure>
+      <div class="tg-fig-copy"><h3>友だちは3通りで参加</h3><p>ボタン一つで、6つの言葉、QRコード、招待リンクが表示されます。どれも同じ言葉を運びます。友だちは言葉を入力するか、コードを読み取るか、リンクを開きます。お互いに6つの確認の言葉を見比べて、あなたが入室を許可します。</p></div>
+    </li>
+    <li class="tg-fig reveal">
+      <div class="tg-fig-num" aria-hidden="true"><small>図</small><b>3</b></div>
+      <figure class="tg-plate tg-fig-plate"><img class="tg-only-light" src="../assets/illustrations/pointer-layer.svg" width="640" height="400" alt="全員の色つきカーソル、クリックの波紋、レーザーポインターがみんなに見える" loading="lazy" decoding="async"><img class="tg-only-dark" src="../assets/illustrations/pointer-layer-dark.svg" width="640" height="400" alt="" loading="lazy" decoding="async"></figure>
+      <div class="tg-fig-copy"><h3>指さして、話して、ついていく</h3><p>配信の上に、全員の色つきカーソル、クリックの波紋、レーザーポインターが表示されます。強力なノイズ抑制で話し、カメラをつけ、チャットし、ウィンドウや画面を共有することもできます。いまのページを送れば、友だちは自分で開けます。</p></div>
+    </li>
+  </ol>
+</section>
+
+<section id="practice" class="tg-sec tg-prac" aria-labelledby="practice-title">
+  <header class="tg-sechead">
+    <p class="tg-kicker reveal">練習フロア</p>
+    <h2 id="practice-title" class="tg-h2 reveal">ポインターレイヤーをここで試す</h2>
+  </header>
+  <p class="tg-sublead reveal">3人のゲストが、架空の共有タブの上で踊っています。ポインターを動かし、道具と色を選んで、相手のカーソルがどれだけなめらかに届くかを決めてみてください。</p>
+  <div class="tg-prac-grid" id="tg-practice" v-data="{ tool: 'pointer', names: true, seat: 'rose', smooth: 6 }" :data-tool="tool" :data-names="names ? 'on' : 'off'" :data-seat="seat" :data-smooth="smooth">
+    <div class="tg-controls reveal">
+      <div class="tg-ctl">
+        <span class="tg-ctl-label" id="tg-tools-label">ポインターの道具</span>
+        <div class="tg-seg" role="radiogroup" aria-labelledby="tg-tools-label">
+          <button class="tg-seg-b" type="button" role="radio" data-tool="pointer" :aria-checked="tool === 'pointer' ? 'true' : 'false'" :tabindex="tool === 'pointer' ? 0 : -1" :class="{ 'is-on': tool === 'pointer' }" @click="tool = 'pointer'"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-cursor"/></svg><span>ポインター</span></button>
+          <button class="tg-seg-b" type="button" role="radio" data-tool="laser" :aria-checked="tool === 'laser' ? 'true' : 'false'" :tabindex="tool === 'laser' ? 0 : -1" :class="{ 'is-on': tool === 'laser' }" @click="tool = 'laser'"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-laser"/></svg><span>レーザー</span></button>
+          <button class="tg-seg-b" type="button" role="radio" data-tool="hidden" :aria-checked="tool === 'hidden' ? 'true' : 'false'" :tabindex="tool === 'hidden' ? 0 : -1" :class="{ 'is-on': tool === 'hidden' }" @click="tool = 'hidden'"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-hide"/></svg><span>自分のポインターを隠す</span></button>
+        </div>
+      </div>
+      <div class="tg-ctl">
+        <v-switch class="tg-switch" label="名前を表示" checked @change="names = typeof $detail === 'boolean' ? $detail : names"></v-switch>
+      </div>
+      <div class="tg-ctl">
+        <span class="tg-ctl-label">あなたの席の色</span>
+        <v-select id="tg-seat" class="tg-select" size="sm" aria-label="あなたの席の色" options="[{&quot;value&quot;:&quot;rose&quot;,&quot;label&quot;:&quot;ローズ&quot;},{&quot;value&quot;:&quot;green&quot;,&quot;label&quot;:&quot;グリーン&quot;},{&quot;value&quot;:&quot;blue&quot;,&quot;label&quot;:&quot;ブルー&quot;},{&quot;value&quot;:&quot;butter&quot;,&quot;label&quot;:&quot;バター&quot;}]" value="rose" @change="seat = $detail"></v-select>
+      </div>
+      <div class="tg-ctl">
+        <span class="tg-ctl-label" id="tg-smooth-label">カーソルのなめらかさ</span>
+        <tg-slider :min="0" :max="10" :step="1" :value="6" label="カーソルのなめらかさ" @slide="smooth = $detail"></tg-slider>
+        <span class="tg-ctl-ends"><span>低</span><span>高</span></span>
+        <span class="tg-ctl-hint">低: カーソルは受信のたびにジャンプします。高: なめらかに滑ります。</span>
+      </div>
+    </div>
+    <figure class="tg-plate tg-stage-plate reveal">
+      <div class="tg-frame">
+        <div class="tg-chrome" aria-hidden="true"><i></i><i></i><i></i><span>あなたが共有するタブ</span></div>
+        <div class="tg-stage" id="tg-stage" tabindex="0" role="group" aria-label="3人のゲストのカーソルが動く、架空の共有タブ" aria-describedby="tg-stage-help" data-names="Ana,Bia,Caio" data-you="あなた" data-status="あなたのカーソルは%sです。道具: %s。" data-tool-names="ポインター|レーザー|自分のポインターを隠す">
+          <div class="tg-page" aria-hidden="true"><i class="tg-pg-bar"></i><i class="tg-pg-h"></i><i class="tg-pg-l"></i><i class="tg-pg-l tg-pg-l2"></i><i class="tg-pg-c1"></i><i class="tg-pg-c2"></i><i class="tg-pg-c3"></i></div>
+          <svg class="tg-laser" id="tg-laser" aria-hidden="true"></svg>
+          <div class="tg-cursors" id="tg-cursors" aria-hidden="true"></div>
+        </div>
+      </div>
+      <figcaption><b>図版 II.</b> <span id="tg-stage-help">ページの上でポインターを動かすか、フォーカスして矢印キーを使います。Enter か Space でクリックします。</span></figcaption>
+    </figure>
+  </div>
+  <p class="tg-sr" id="tg-status" role="status" aria-live="polite"></p>
+</section>
+
+<section id="extension" class="tg-sec" aria-labelledby="ext-title">
+  <header class="tg-sechead">
+    <p class="tg-kicker reveal">任意の拡張機能</p>
+    <h2 id="ext-title" class="tg-h2 reveal">アプリだけでも使えます。拡張機能は、実際のタブにカーソルを出します。</h2>
+  </header>
+  <p class="tg-sublead reveal">ウェブページは別のタブを見たり描いたりできないため、拡張機能がないと、友だちのカーソルはアプリの中、配信の上に表示されます。ブラウザーに小さな拡張機能を入れると、共有しているタブそのものにも表示されます。</p>
+  <div class="tg-ledger reveal">
+    <div class="tg-ledger-col">
+      <h3><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-cursor"/></svg> アプリだけ</h3>
+      <ul><li>タブを音つきで共有、またはウィンドウや画面を共有</li><li>6つの言葉、QRコード、リンクでの招待と、確認の言葉</li><li>アプリ内のポインターレイヤー: カーソル、波紋、レーザー</li><li>ノイズ抑制つきの通話、カメラ、テキストチャット</li><li>ページのアドレスを手で送る</li></ul>
+    </div>
+    <div class="tg-ledger-col tg-ledger-ext">
+      <h3><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-puzzle"/></svg> 拡張機能あり</h3>
+      <ul><li>アプリでできることはすべて</li><li>ゲストのカーソルとクリックの波紋が、実際の共有タブの上に描かれる</li><li>ついてきて: 閲覧にあわせて共有タブのアドレスを送れる</li><li>共有中のタブにレイヤーが載っているかの確認</li></ul>
+    </div>
+  </div>
+  <div class="tg-pair">
+    <figure class="tg-plate reveal"><img class="tg-only-light" src="../assets/illustrations/extension.svg" width="640" height="400" alt="拡張機能が、実際の共有タブの上にゲストのカーソルを描く" loading="lazy" decoding="async"><img class="tg-only-dark" src="../assets/illustrations/extension-dark.svg" width="640" height="400" alt="" loading="lazy" decoding="async"></figure>
+    <figure class="tg-plate reveal"><img class="tg-only-light" src="../assets/illustrations/follow-me.svg" width="640" height="400" alt="ついてきて: いま開いているページのアドレスがゲストに届く" loading="lazy" decoding="async"><img class="tg-only-dark" src="../assets/illustrations/follow-me-dark.svg" width="640" height="400" alt="" loading="lazy" decoding="async"></figure>
+  </div>
+</section>
+
+<section id="download" class="tg-sec" aria-labelledby="dl-title">
+  <header class="tg-sechead">
+    <p class="tg-kicker reveal">ダウンロード</p>
+    <h2 id="dl-title" class="tg-h2 reveal">tabtango の拡張機能</h2>
+  </header>
+  <div class="tg-card-wrap reveal">
+    <div class="tg-dcard">
+      <span class="tg-dcard-label">ダンスカード</span>
+      <p class="tg-sublead tg-dcard-lead">小さなフォルダー一つです。どの拡張機能ストアにもないため手作業でインストールしますが、その前にすべてのファイルを読めます。</p>
+      <a class="tg-btn tg-btn-lg" href="../extension/tabtango-extension-0.2.0.zip" download><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-download"/></svg> 拡張機能をダウンロード</a>
+      <dl class="tg-leaders">
+        <div><dt>バージョン</dt><dd>0.2.0</dd></div>
+        <div><dt>サイズ</dt><dd>68.4 kB</dd></div>
+        <div><dt>ファイル</dt><dd><code>tabtango-extension-0.2.0.zip</code></dd></div>
+      </dl>
+      <div class="tg-sum">
+        <span>SHA‑256</span>
+        <code data-sha256>e50c0d7385ad0499166feb154b4f4edf7b8425e8a319851c2418b3b8f602aa6e</code>
+        <button class="tg-copy" type="button" data-copy="e50c0d7385ad0499166feb154b4f4edf7b8425e8a319851c2418b3b8f602aa6e" data-copied="コピーしました" aria-label="チェックサムをコピー" title="チェックサムをコピー"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg><span class="tg-copy-ok" aria-hidden="true"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span></button>
+      </div>
+      <p class="tg-muted tg-small">ダウンロードしたファイルと見比べてください。たとえば sha256sum や certutil -hashfile を使います。</p>
+    </div>
+    <div class="tg-cancan">
+      <h3><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg> できること</h3>
+      <ul class="tg-can"><li>共有しているタブに、ゲストのカーソル、名前、クリックの波紋を描く</li><li>そのタブのアドレスを示し、ゲストに送れるようにする</li><li>共有しているタブと同じタブに載っているかを確認する</li></ul>
+      <h3><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg> できないこと</h3>
+      <ul class="tg-cannot"><li>誰かの代わりにクリック、入力、スクロールをすること: ゲストがあなたのブラウザーを操作することはありません</li><li>あなたのページや、ほかのタブの内容を読むこと</li><li>あなた自身のブラウザー内の tabtango アプリ以外へ、何かを送ること</li></ul>
+      <p class="tg-muted tg-small">フォルダーからパッケージ化されていない Manifest V3 拡張機能を読み込める、パソコンのブラウザーで動きます。署名つきの拡張機能しか受け付けないブラウザーには、まだ対応していません。</p>
+    </div>
+  </div>
+  <h3 class="tg-h3 reveal">3ステップでインストール</h3>
+  <ol class="tg-install">
+    <li class="reveal"><figure class="tg-plate"><img class="tg-only-light" src="../assets/illustrations/install-unzip.svg" width="640" height="400" alt="ダウンロードしたファイルをフォルダーに展開する" loading="lazy" decoding="async"><img class="tg-only-dark" src="../assets/illustrations/install-unzip-dark.svg" width="640" height="400" alt="" loading="lazy" decoding="async"></figure><div class="tg-install-copy"><span class="tg-step-n" aria-hidden="true">1</span><h4>展開する</h4><p>ダウンロードしたファイルを、ずっと置いておくフォルダーに展開します。ブラウザーはそのフォルダーから拡張機能を読み込みます。</p></div></li>
+    <li class="reveal"><figure class="tg-plate"><img class="tg-only-light" src="../assets/illustrations/install-devmode.svg" width="640" height="400" alt="拡張機能のページでデベロッパーモードをオンにする" loading="lazy" decoding="async"><img class="tg-only-dark" src="../assets/illustrations/install-devmode-dark.svg" width="640" height="400" alt="" loading="lazy" decoding="async"></figure><div class="tg-install-copy"><span class="tg-step-n" aria-hidden="true">2</span><h4>デベロッパーモードをオンにする</h4><p>ブラウザーのメニューから拡張機能のページを開き、デベロッパーモードをオンにします。</p></div></li>
+    <li class="reveal"><figure class="tg-plate"><img class="tg-only-light" src="../assets/illustrations/install-load.svg" width="640" height="400" alt="展開したフォルダーを読み込む" loading="lazy" decoding="async"><img class="tg-only-dark" src="../assets/illustrations/install-load-dark.svg" width="640" height="400" alt="" loading="lazy" decoding="async"></figure><div class="tg-install-copy"><span class="tg-step-n" aria-hidden="true">3</span><h4>展開したフォルダーを読み込む</h4><p>「パッケージ化されていない拡張機能を読み込む」を選び、<code>tabtango-extension</code> フォルダーを指定します。そのあと、ルームの中で、共有しているタブの tabtango ボタンを押します。</p></div></li>
+  </ol>
+  <p class="tg-muted tg-small reveal">図は手順のイラストです。ブラウザーのページの文言とは少し違うことがあります。</p>
+  <div class="tg-program reveal">
+    <h3 class="tg-h3">すべての権限と、その理由</h3>
+    <dl><div><dt><span aria-hidden="true">1</span><code>activeTab</code></dt><dd>そのタブで拡張機能のボタンを押したあとにだけ、そのタブへ描画できます。ほかのタブにはアクセスできません。</dd></div><div><dt><span aria-hidden="true">2</span><code>scripting</code></dt><dd>あなたが頼んだときに、その1つのタブへレイヤーのスクリプトを置きます。</dd></div><div><dt><span aria-hidden="true">3</span><code>storage</code></dt><dd>ブラウザーが開いているあいだ、どのタブにレイヤーを出しているかを覚え、拡張機能が再起動しても動き続けるようにします。ブラウザーを閉じたあとは何も残りません。</dd></div><div><dt><span aria-hidden="true">4</span><code>tabtango アプリのページだけへのアクセス</code></dt><dd>tabtango アプリのページで小さな橋渡しスクリプトが動き、アプリがカーソル位置を拡張機能に渡せるようにします。ほかの場所では動きません。</dd></div><div><dt><span aria-hidden="true">5</span><code>任意: サイトへのアクセス</code></dt><dd>「ページをまたいでついてきて」をオンにしたときだけ求められます。共有タブが新しいページを読み込んだあとに、レイヤーを戻すためのものです。拡張機能でいつでもオフにできます。</dd></div></dl>
+  </div>
+  <aside class="tg-stamp reveal" aria-labelledby="nc-title"><span class="tg-seal" aria-hidden="true"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg></span><div><h3 id="nc-title">リモート操作はしません。意図した仕様です</h3><p>ゲストは指さしできますが、拡張機能があってもなくても、あなたのブラウザーをクリック、入力、スクロールできる人はいません。ログイン中のブラウザーを他人に操作させると、あなたのアカウントが危険にさらされるため、tabtango はそれを行いません。</p></div></aside>
+</section>
+
+<section id="limits" class="tg-sec" aria-labelledby="limits-title">
+  <header class="tg-sechead">
+    <p class="tg-kicker reveal">正直な制限</p>
+    <h2 id="limits-title" class="tg-h2 reveal">ブラウザーが許すことを、そのままお伝えします</h2>
+  </header>
+  <ol class="tg-rules">
+    <li class="reveal"><span class="tg-rule-n" aria-hidden="true">1</span><div><h3>ウェブページは、ほかのタブに触れません</h3><p>tabtango は共有タブを映像としてしか見られません。ページを読むことも変えることもできません。ブラウザーがあなたを守っているのです。</p></div></li>
+    <li class="reveal"><span class="tg-rule-n" aria-hidden="true">2</span><div><h3>ホストにはパソコンのブラウザーが必要です</h3><p>タブの共有は、パソコンのブラウザーで動きます。スマートフォンやタブレットはゲストとして参加でき、ゲスト画面はそのために作られています。</p></div></li>
+    <li class="reveal"><span class="tg-rule-n" aria-hidden="true">3</span><div><h3>タブの音にはチェックが必要です</h3><p>タブを選ぶときに、音声も共有するオプションをオンのままにしてください。そうしないと、友だちにはあなたの声しか聞こえません。</p></div></li>
+    <li class="reveal"><span class="tg-rule-n" aria-hidden="true">4</span><div><h3>TURN サーバーが必要なネットワークもあります</h3><p>ほとんどの接続は、ブラウザー同士で直接つながります。厳しいネットワークの一部はそれを遮るため、設定で自分の TURN サーバーを追加してください。</p></div></li>
+    <li class="reveal"><span class="tg-rule-n" aria-hidden="true">5</span><div><h3>ルームはホストが支えます</h3><p>映像はホストから各ゲストへ流れるため、ホストの上り回線が効いてきます。1つのルームは5人までです。</p></div></li>
+    <li class="reveal"><span class="tg-rule-n" aria-hidden="true">6</span><div><h3>待ち合わせ場所は公開リレーです</h3><p>お互いを見つけるために、双方が暗号化されたあいさつを公開 MQTT リレー経由で一度やりとりします。リレーに見えるのはランダムなトピックと暗号文だけで、つながったらすぐに離れます。</p></div></li>
+  </ol>
+</section>
+
+<section class="tg-sec tg-privacy" aria-labelledby="privacy-title">
+  <header class="tg-sechead">
+    <p class="tg-kicker reveal">設計からプライベート</p>
+    <h2 id="privacy-title" class="tg-h2 reveal">ブラウザー同士で、直接</h2>
+  </header>
+  <ul class="tg-seals">
+    <li class="reveal"><span class="tg-seal" aria-hidden="true"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-wifi"/></svg></span><h3>当方のサーバーはありません</h3><p>サイトは静的なファイルだけです。映像、声、チャット、カーソルは WebRTC でブラウザー同士を直接流れます。</p></li>
+    <li class="reveal"><span class="tg-seal" aria-hidden="true"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg></span><h3>端から端まで暗号化</h3><p>すべての接続は DTLS で暗号化されます。6つの確認の言葉は両端の証明書から作られるため、知らない人が気づかれずに入り込むことはできません。</p></li>
+    <li class="reveal"><span class="tg-seal" aria-hidden="true"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-users"/></svg></span><h3>アカウントなし、追跡なし</h3><p>名前を決めてすぐ始められます。登録も、アクセス解析も、広告もありません。名前と設定はあなたのブラウザーにだけ残ります。</p></li>
+  </ul>
+</section>
+
+<section id="faq" class="tg-sec" aria-labelledby="faq-title">
+  <header class="tg-sechead">
+    <p class="tg-kicker reveal">よくある質問</p>
+    <h2 id="faq-title" class="tg-h2 reveal">最初のダンスの前によく聞かれること</h2>
+  </header>
+  <div class="tg-faq">
+    <div class="tg-qa reveal" v-data="{ open: false }">
+      <h3><button class="tg-q" type="button" id="faq-q-0" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-0" @click="open = !open"><span>tabtango は無料ですか?</span><svg class="tg-ic tg-chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button></h3>
+      <div class="tg-a" id="faq-a-0" role="region" aria-labelledby="faq-q-0" v-show="open"><p>はい。無料で、MIT ライセンスのオープンソースです。</p></div>
+    </div>
+    <div class="tg-qa reveal" v-data="{ open: false }">
+      <h3><button class="tg-q" type="button" id="faq-q-1" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-1" @click="open = !open"><span>タブを音つきで共有するには?</span><svg class="tg-ic tg-chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button></h3>
+      <div class="tg-a" id="faq-a-1" role="region" aria-labelledby="faq-q-1" v-show="open"><p>ルームをつくり、「タブを共有」を押して、ブラウザーの選択画面でタブを選び、タブの音声も共有するオプションをオンのままにします。友だちにはタブの音とあなたの声が聞こえます。</p></div>
+    </div>
+    <div class="tg-qa reveal" v-data="{ open: false }">
+      <h3><button class="tg-q" type="button" id="faq-q-2" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-2" @click="open = !open"><span>ルームには何人入れますか?</span><svg class="tg-ic tg-chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button></h3>
+      <div class="tg-a" id="faq-a-2" role="region" aria-labelledby="faq-q-2" v-show="open"><p>5人です。あなたと4人の友だちです。</p></div>
+    </div>
+    <div class="tg-qa reveal" v-data="{ open: false }">
+      <h3><button class="tg-q" type="button" id="faq-q-3" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-3" @click="open = !open"><span>友だちは何もインストールせずに参加できますか?</span><svg class="tg-ic tg-chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button></h3>
+      <div class="tg-a" id="faq-a-3" role="region" aria-labelledby="faq-q-3" v-show="open"><p>はい。招待リンクを開くか、6つの言葉を入力するか、QRコードを読み取れば、もう入口です。何もインストールしません。拡張機能は任意で、ホストだけが使います。</p></div>
+    </div>
+    <div class="tg-qa reveal" v-data="{ open: false }">
+      <h3><button class="tg-q" type="button" id="faq-q-4" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-4" @click="open = !open"><span>友だちは私のタブをクリックできますか?</span><svg class="tg-ic tg-chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button></h3>
+      <div class="tg-a" id="faq-a-4" role="region" aria-labelledby="faq-q-4" v-show="open"><p>いいえ。指さし、波紋、レーザーはでき、あなたにはそれが見えますが、あなたのブラウザーをクリック、入力、スクロールすることはできません。意図した仕様です。</p></div>
+    </div>
+    <div class="tg-qa reveal" v-data="{ open: false }">
+      <h3><button class="tg-q" type="button" id="faq-q-5" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-5" @click="open = !open"><span>拡張機能は必要ですか?</span><svg class="tg-ic tg-chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button></h3>
+      <div class="tg-a" id="faq-a-5" role="region" aria-labelledby="faq-q-5" v-show="open"><p>いいえ。なくても、カーソルはアプリの中、配信の上に表示されます。拡張機能を入れると、実際のタブにも表示され、いま開いているページをゲストに送れるようになります。</p></div>
+    </div>
+    <div class="tg-qa reveal" v-data="{ open: false }">
+      <h3><button class="tg-q" type="button" id="faq-q-6" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-6" @click="open = !open"><span>友だちはどうやって参加しますか?</span><svg class="tg-ic tg-chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button></h3>
+      <div class="tg-a" id="faq-a-6" role="region" aria-labelledby="faq-q-6" v-show="open"><p>3通りで、どれも同じ6つの言葉です。入力する、スマートフォンのカメラでQRコードを読み取る、または招待リンクを開く。リンクは言葉を # のあとに持っていて、この部分はブラウザーがどのサーバーにも送りません。言葉の有効期間は10分で、入室を許可する前に双方が6つの確認の言葉を見比べます。</p></div>
+    </div>
+    <div class="tg-qa reveal" v-data="{ open: false }">
+      <h3><button class="tg-q" type="button" id="faq-q-7" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-7" @click="open = !open"><span>話したり、顔を見たりできますか?</span><svg class="tg-ic tg-chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button></h3>
+      <div class="tg-a" id="faq-a-7" role="region" aria-labelledby="faq-q-7" v-show="open"><p>はい。声は、ブラウザーの中で動く強力なノイズ抑制を通ります。マイクテストもあります。カメラは小さなタイルで表示され、マイク、カメラ、そしてブラウザーが許す場合はスピーカーも選べます。</p></div>
+    </div>
+    <div class="tg-qa reveal" v-data="{ open: false }">
+      <h3><button class="tg-q" type="button" id="faq-q-8" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-8" @click="open = !open"><span>どのブラウザーで動きますか?</span><svg class="tg-ic tg-chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button></h3>
+      <div class="tg-a" id="faq-a-8" role="region" aria-labelledby="faq-q-8" v-show="open"><p>ホストは、タブを共有できるパソコンのブラウザーで動きます。ゲストは、スマートフォンを含め、現行のどのブラウザーでも参加できます。拡張機能には、パッケージ化されていない Manifest V3 拡張機能を読み込めるブラウザーが必要です。</p></div>
+    </div>
+    <div class="tg-qa reveal" v-data="{ open: false }">
+      <h3><button class="tg-q" type="button" id="faq-q-9" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-9" @click="open = !open"><span>オフラインでも動きますか?</span><svg class="tg-ic tg-chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button></h3>
+      <div class="tg-a" id="faq-a-9" role="region" aria-labelledby="faq-q-9" v-show="open"><p>アプリはインストールしてオフラインでも開けますが、ルームに接続するにはインターネットが必要です。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tg-cta-band reveal" aria-labelledby="cta-title">
+  <img class="tg-only-light" src="../assets/brand/head.svg" width="236" height="168" alt="" loading="lazy">
+  <img class="tg-only-dark" src="../assets/brand/head-dark.svg" width="236" height="168" alt="" loading="lazy">
+  <h2 id="cta-title">タブを一つ選んで、友だちを4人呼ぼう。</h2>
+  <div class="tg-cta"><a class="tg-btn tg-btn-lg" href="../app/"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-share"/></svg> ルームをつくる</a><a class="tg-btn tg-btn-lg tg-btn-line" href="../app/"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-key"/></svg> ルームに参加</a></div>
+</section>
+</main>
+
+<footer class="tg-foot">
+  <div class="tg-foot-grid">
+    <div class="tg-foot-brand">
+      <a class="tg-brand" href="../ja/"><img src="../assets/brand/mark.svg" width="34" height="34" alt=""><span>tabtango</span></a>
+      <p>作者 Alexandre Kohler: <a href="https://github.com/kwy404" rel="me noopener">GitHub</a>、<a href="https://www.linkedin.com/in/alexandre-silva-173687256/" rel="me noopener">LinkedIn</a>.</p>
+      <p class="tg-built">使用ライブラリ <a href="https://kwy404.github.io/monsoon/" rel="noopener">Monsoon</a>、<a href="https://kwy404.github.io/Voodoo.js/" rel="noopener">Voodoo.js</a>、<a href="https://kwy404.github.io/glyphfox/" rel="noopener">glyphfox</a>.</p>
+      <p class="tg-muted">MIT ライセンス。無料、広告なし、追跡なし。 バージョン 0.2.0.</p>
+    </div>
+    <nav aria-labelledby="foot-page">
+      <h2 class="tg-foot-title" id="foot-page">このページ</h2>
+      <ul><li><a href="#how">使い方</a></li><li><a href="#practice">練習フロア</a></li><li><a href="#extension">拡張機能</a></li><li><a href="#download">ダウンロード</a></li><li><a href="#limits">正直な制限</a></li><li><a href="#faq">よくある質問</a></li></ul>
+      <h2 class="tg-foot-title" id="foot-lang">言語</h2>
+      <ul class="tg-langs"><li><a href="../" hreflang="en" lang="en">English</a></li><li><a href="../pt/" hreflang="pt-BR" lang="pt-BR">Português</a></li><li><a href="../es/" hreflang="es" lang="es">Español</a></li><li><a href="../ja/" hreflang="ja" lang="ja" aria-current="page">日本語</a></li></ul>
+    </nav>
+    <nav aria-labelledby="foot-more">
+      <h2 class="tg-foot-title" id="foot-more">kwy404 のほかのプロジェクト</h2>
+      <ul class="tg-more"><li><a href="https://kwy404.github.io/monsoon/" rel="noopener">Monsoon</a><small>ビルド不要のユーティリティファースト CSS</small></li><li><a href="https://kwy404.github.io/Voodoo.js/" rel="noopener">Voodoo.js</a><small>素の HTML に使えるリアクティブ属性</small></li><li><a href="https://kwy404.github.io/glyphfox/" rel="noopener">glyphfox</a><small>どんな文字にもなじむアイコン</small></li><li><a href="https://kwy404.github.io/fontsketch/" rel="noopener">fontsketch</a><small>手書き文字をフォントにする</small></li><li><a href="https://kwy404.github.io/filefinch/" rel="noopener">filefinch</a><small>ファイルを端末間で直接送る</small></li><li><a href="https://kwy404.github.io/howlden/" rel="noopener">howlden</a><small>グループチャット、通話、ビデオを直接</small></li><li><a href="https://kwy404.github.io/installkite/" rel="noopener">installkite</a><small>どんなサイトもインストール可能に</small></li><li><a href="https://kwy404.github.io/kastor/" rel="noopener">kastor</a><small>多くのデータベースに対応する TypeScript ORM</small></li><li><a href="https://kwy404.github.io/a11ymedic/" rel="noopener">a11ymedic</a><small>具体的な修正つきのアクセシビリティ検査</small></li><li><a href="https://kwy404.github.io/cookieowl/" rel="noopener">cookieowl</a><small>LGPD と GDPR のための Cookie 同意</small></li></ul>
+      <ul class="tg-src"><li><a href="https://github.com/kwy404/tabtango" rel="noopener"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-github"/></svg> ソースコード</a></li><li><a href="https://github.com/kwy404/tabtango/blob/main/CHANGELOG.md" rel="noopener"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-history"/></svg> 変更履歴</a></li></ul>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
