@@ -30,7 +30,9 @@ function page(c, root) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(c.title)}</title>
 <meta name="description" content="${esc(c.description)}">
-<meta name="theme-color" content="#05070b">
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#05070b" media="(prefers-color-scheme: dark)">
+<script>(function(){var r=document.documentElement,m=document.querySelectorAll('meta[name="theme-color"]'),c=[],d,l,i;for(i=0;i<m.length;i++){c.push(m[i].content);var q=m[i].media||"";if(/dark/.test(q))d=m[i].content;else if(/light/.test(q))l=m[i].content}function s(){var t=r.getAttribute("data-theme");for(var j=0;j<m.length;j++)m[j].content=t==="dark"&&d?d:t==="light"&&l?l:c[j]}s();new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"]})})();</script>
 <meta name="color-scheme" content="dark light">
 <link rel="canonical" href="${SITE}${c.lang === 'en' ? '' : 'pt/'}">
 <link rel="alternate" hreflang="en" href="${SITE}">
@@ -45,7 +47,7 @@ function page(c, root) {
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..700&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.0/dist/monsoon.min.css">
 <link rel="stylesheet" href="${root}site.css">
-<script>(function(){try{var t=localStorage.getItem('voodoo:theme');if(t&&t.charAt(0)==='"')t=JSON.parse(t);var r=document.documentElement;r.setAttribute('data-theme',t==='light'?'light':'dark');r.style.colorScheme=t==='light'?'light':'dark'}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem('voodoo:theme');if(t&&t.charAt(0)==='"')t=JSON.parse(t);var r=document.documentElement;if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';r.setAttribute('data-theme',t);r.style.colorScheme=t}catch(e){}})();</script>
 <script src="https://cdn.jsdelivr.net/npm/voodoojs@1.0.0/dist/voodoo.full.min.js" data-manual defer></script>
 <script type="module" src="${root}site.js"></script>
 </head>
@@ -237,8 +239,13 @@ function notFound() {
   return `<!doctype html>
 <html lang="en" data-theme="dark">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Not found: tabtango</title>
+<meta name="color-scheme" content="dark light">
+<script>(function(){try{var t=localStorage.getItem('voodoo:theme');if(t&&t.charAt(0)==='"')t=JSON.parse(t);if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';var r=document.documentElement;r.setAttribute('data-theme',t);r.style.colorScheme=t}catch(e){}})();</script>
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#05070b" media="(prefers-color-scheme: dark)">
+<script>(function(){var r=document.documentElement,m=document.querySelectorAll('meta[name="theme-color"]'),c=[],d,l,i;for(i=0;i<m.length;i++){c.push(m[i].content);var q=m[i].media||"";if(/dark/.test(q))d=m[i].content;else if(/light/.test(q))l=m[i].content}function s(){var t=r.getAttribute("data-theme");for(var j=0;j<m.length;j++)m[j].content=t==="dark"&&d?d:t==="light"&&l?l:c[j]}s();new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"]})})();</script>
 <link rel="icon" href="/tabtango/favicon.svg" type="image/svg+xml">
-<style>html{background:#05070b;color:#e6ebf1;font:16px/1.5 ui-sans-serif,system-ui,sans-serif}body{min-height:100vh;margin:0;display:grid;place-items:center;text-align:center;padding:24px}a{color:#86b5b0}img{width:200px;height:auto}</style></head>
+<style>html{background:#05070b;color:#e6ebf1;font:16px/1.5 ui-sans-serif,system-ui,sans-serif}html[data-theme='light']{background:#f3f4f6;color:#10151d}body{min-height:100vh;margin:0;display:grid;place-items:center;text-align:center;padding:24px}a{color:#86b5b0}html[data-theme='light'] a{color:#0f6b66}img{width:200px;height:auto}</style></head>
 <body><main><img src="/tabtango/assets/brand/parakeets-head.svg" alt=""><h1>This page missed a step</h1><p><a href="/tabtango/">Back to the dance floor</a> or <a href="/tabtango/app/">open the app</a>.</p></main></body>
 </html>
 `;
