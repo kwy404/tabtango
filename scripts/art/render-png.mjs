@@ -32,15 +32,15 @@ async function render(svgPath, out, w, h, { bg = 'transparent', wait = 150 } = {
 for (const size of [192, 512]) await render('assets/brand/mark.svg', `docs/app/icons/icon-${size}.png`, size, size);
 await render('docs/app/icons/maskable.svg', 'docs/app/icons/maskable-512.png', 512, 512);
 for (const size of [16, 32, 48, 128]) await render('assets/brand/mark.svg', `extension/icons/icon-${size}.png`, size, size);
-await render('assets/banner-dark.svg', 'assets/social-preview.png', 1280, 420, { bg: '#05070b', wait: 2600 });
+await render('assets/banner-dark.svg', 'assets/social-preview.png', 1280, 420, { bg: '#100d26', wait: 2600 });
 
 if (args.has('--previews')) {
   mkdirSync('assets/preview', { recursive: true });
-  await render('assets/brand/mascot-dark.svg', 'assets/preview/mascot-dark.png', 1160, 760, { bg: '#05070b' });
-  await render('assets/brand/mascot.svg', 'assets/preview/mascot-light.png', 1160, 760, { bg: '#ffffff' });
+  await render('assets/brand/mascot-dark.svg', 'assets/preview/mascot-dark.png', 1160, 760, { bg: '#100d26' });
+  await render('assets/brand/mascot.svg', 'assets/preview/mascot-light.png', 1160, 760, { bg: '#f7ece3' });
   await render('assets/brand/character-sheet.svg', 'assets/preview/character-sheet.png', 1600, 1420);
-  await render('assets/banner-dark.svg', 'assets/preview/banner-dark.png', 1280, 420, { bg: '#05070b', wait: 2600 });
-  await render('assets/banner.svg', 'assets/preview/banner-light.png', 1280, 420, { bg: '#ffffff', wait: 2600 });
+  await render('assets/banner-dark.svg', 'assets/preview/banner-dark.png', 1280, 420, { bg: '#100d26', wait: 2600 });
+  await render('assets/banner.svg', 'assets/preview/banner-light.png', 1280, 420, { bg: '#f7ece3', wait: 2600 });
 }
 
 if (args.has('--hero')) {

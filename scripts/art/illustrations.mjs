@@ -1,12 +1,12 @@
-// Illustrations in the midnight ballroom style: hairline browser frames, crossing spotlights,
-// cursors that dance. Each one is animated with CSS inside the SVG (so it also moves in a README
+// Illustrations as plates of a dance manual: a ruled frame with corner marks, browser frames,
+// crossing spotlights and cursors that dance. Each one is animated with CSS inside the SVG (so it also moves in a README
 // image) and holds still for people who prefer reduced motion.
 
 import { SEAT_COLORS } from '../../src/cursor.js';
 
 export const THEMES = {
-  dark: { bg: '#0a0d14', card: '#0e131c', line: '#2a3343', soft: '#1a2130', text: '#c4cbd4', mute: '#7f8a99', teal: '#86b5b0', beam: '#dfe8ee', ink: '#05070b' },
-  light: { bg: '#f6f7f9', card: '#ffffff', line: '#cfd5dd', soft: '#e7ebf0', text: '#2b3542', mute: '#6b7684', teal: '#3f6d69', beam: '#6f8796', ink: '#ffffff' },
+  dark: { bg: '#14102f', card: '#1d1847', line: '#4a4380', soft: '#2a2460', text: '#f4e7da', mute: '#b2a9d2', teal: '#ff6c9f', beam: '#ffd36b', ink: '#100d26' },
+  light: { bg: '#f7ece3', card: '#fffaf4', line: '#cdbcae', soft: '#ecdccd', text: '#1e1b45', mute: '#58557a', teal: '#b81d57', beam: '#d4a02a', ink: '#ffffff' },
 };
 
 const FONT = "font-family=\"ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif\"";
@@ -20,11 +20,12 @@ ${css}
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 </style>
 <defs>${defs}
-  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="${T.line}" stroke-opacity=".35" stroke-width=".6"/></pattern>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M12 0 24 12 12 24 0 12Z" fill="none" stroke="${T.line}" stroke-opacity=".3" stroke-width=".6"/></pattern>
   <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${T.beam}" stop-opacity=".22"/><stop offset="1" stop-color="${T.beam}" stop-opacity="0"/></linearGradient>
 </defs>
 <rect x=".5" y=".5" width="${w - 1}" height="${h - 1}" rx="18" fill="${T.bg}" stroke="${T.line}"/>
 <rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="18" fill="url(#grid)"/>
+<rect x="7" y="7" width="${w - 14}" height="${h - 14}" rx="13" fill="none" stroke="${T.teal}" stroke-opacity=".55" stroke-width="1" stroke-dasharray="2 5" stroke-linecap="round"/>
 ${body}
 </svg>
 `;

@@ -1,18 +1,18 @@
 // The midnight ballroom palette. Muted, never saturated: ink navy, black, silver, dusty teal.
 
 export const INK = {
-  night: '#05070b',
+  night: '#100d26',
   deep: '#080b12',
   navy: '#0c111b',
   panel: '#111723',
   line: '#1c2433',
-  silver: '#c4cbd4',
-  mist: '#8d97a5',
-  teal: '#86b5b0',
-  tealDeep: '#4f7d7a',
-  light: '#f3f4f6',
+  silver: '#f4e7da',
+  mist: '#b2a9d2',
+  teal: '#ff6c9f',
+  tealDeep: '#b81d57',
+  light: '#f7ece3',
   paper: '#ffffff',
-  inkText: '#10151d',
+  inkText: '#1e1b45',
 };
 
 // Lino leads: sage green with a cream face. Lua follows: dusty blue with a silver face.

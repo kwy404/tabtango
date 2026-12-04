@@ -21,7 +21,7 @@ export function spotlights(prefix, { w = 640, h = 560, opacity = 0.16, animate =
     animate ? `<animateTransform attributeName="transform" type="rotate" values="${rot};${rot + (rot > 0 ? -8 : 8)};${rot}" dur="14s" begin="${delay}s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>` : ''
   }</path></g>`;
   return {
-    defs: `<linearGradient id="${prefix}-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe8ee" stop-opacity="${opacity * 1.6}"/><stop offset=".7" stop-color="#dfe8ee" stop-opacity="${opacity * 0.5}"/><stop offset="1" stop-color="#dfe8ee" stop-opacity="0"/></linearGradient>`,
+    defs: `<linearGradient id="${prefix}-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6a8" stop-opacity="${opacity * 1.6}"/><stop offset=".7" stop-color="#ffe6a8" stop-opacity="${opacity * 0.5}"/><stop offset="1" stop-color="#ffe6a8" stop-opacity="0"/></linearGradient>`,
     svg: `<g style="mix-blend-mode:screen">${beam('l', w * 0.12, -22, 0)}${beam('r', w * 0.88, 22, -7)}</g>`,
   };
 }
@@ -31,12 +31,12 @@ export function floor(prefix, { cx = 320, y = 470, rx = 270, ry = 46, reflect = 
   const lines = [];
   for (let i = -8; i <= 8; i++) lines.push(`M${cx + i * 14} ${y}L${cx + i * 60} ${y + ry * 2}`);
   return {
-    defs: `<radialGradient id="${prefix}-pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${light ? '#9fb4bd' : '#9fb8c4'}" stop-opacity="${light ? 0.32 : 0.2}"/><stop offset="1" stop-color="#9fb8c4" stop-opacity="0"/></radialGradient>
+    defs: `<radialGradient id="${prefix}-pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${light ? '#e0b04a' : '#ffd36b'}" stop-opacity="${light ? 0.32 : 0.2}"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient>
       <linearGradient id="${prefix}-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
       <mask id="${prefix}-refmask"><rect x="0" y="${y}" width="${cx * 2}" height="200" fill="url(#${prefix}-fade)"/></mask>
       <clipPath id="${prefix}-floorclip"><ellipse cx="${cx}" cy="${y + 4}" rx="${rx}" ry="${ry}"/></clipPath>`,
     svg: `<ellipse cx="${cx}" cy="${y + 4}" rx="${rx}" ry="${ry}" fill="url(#${prefix}-pool)"/>
-      <path d="${lines.join('')}" stroke="${light ? '#5a6b78' : '#c4cbd4'}" stroke-opacity="${light ? 0.12 : 0.06}" stroke-width="1" clip-path="url(#${prefix}-floorclip)"/>
+      <path d="${lines.join('')}" stroke="${light ? '#7a5a3a' : '#f4e7da'}" stroke-opacity="${light ? 0.12 : 0.06}" stroke-width="1" clip-path="url(#${prefix}-floorclip)"/>
       ${reflect ? `<g mask="url(#${prefix}-refmask)" opacity="${light ? 0.35 : 0.5}"><g transform="translate(0 ${y * 2}) scale(1 -1)">${reflect}</g></g>` : ''}
       <ellipse cx="${cx}" cy="${y + 2}" rx="${rx * 0.42}" ry="7" fill="#000" fill-opacity="${light ? 0.18 : 0.4}"/>`,
   };

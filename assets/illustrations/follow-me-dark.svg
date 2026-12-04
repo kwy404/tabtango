@@ -11,38 +11,39 @@
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 </style>
 <defs>
-  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#2a3343" stroke-opacity=".35" stroke-width=".6"/></pattern>
-  <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe8ee" stop-opacity=".22"/><stop offset="1" stop-color="#dfe8ee" stop-opacity="0"/></linearGradient>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M12 0 24 12 12 24 0 12Z" fill="none" stroke="#4a4380" stroke-opacity=".3" stroke-width=".6"/></pattern>
+  <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd36b" stop-opacity=".22"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></linearGradient>
 </defs>
-<rect x=".5" y=".5" width="639" height="399" rx="18" fill="#0a0d14" stroke="#2a3343"/>
+<rect x=".5" y=".5" width="639" height="399" rx="18" fill="#14102f" stroke="#4a4380"/>
 <rect x="1" y="1" width="638" height="398" rx="18" fill="url(#grid)"/>
+<rect x="7" y="7" width="626" height="386" rx="13" fill="none" stroke="#ff6c9f" stroke-opacity=".55" stroke-width="1" stroke-dasharray="2 5" stroke-linecap="round"/>
 <g transform="translate(30 70)">
-  <rect width="250" height="190" rx="12" fill="#0e131c" stroke="#2a3343" stroke-width="1.5"/>
-  <path d="M0 30H250" stroke="#2a3343" stroke-width="1.5"/>
-  <circle cx="16" cy="15" r="3.5" fill="#2a3343"/><circle cx="28" cy="15" r="3.5" fill="#2a3343"/><circle cx="40" cy="15" r="3.5" fill="#2a3343"/>
-  <rect x="56" y="8" width="174" height="14" rx="7" fill="#1a2130"/>
-  <text x="66" y="18.5" font-size="9.5" fill="#7f8a99" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">docs.example.com/guide</text>
-  <rect x="18" y="46" width="105" height="12" rx="4" fill="#1a2130"/>
-  <rect x="18" y="66" width="150" height="7" rx="3.5" fill="#1a2130"/>
-  <rect x="18" y="80" width="130" height="7" rx="3.5" fill="#1a2130"/>
-  <rect x="18" y="100" width="100" height="70" rx="8" fill="#1a2130" opacity=".7"/>
-  <rect x="112.5" y="100" width="125" height="31" rx="8" fill="#1a2130" opacity=".5"/>
-  <rect x="112.5" y="139" width="125" height="31" rx="8" fill="#1a2130" opacity=".5"/>
+  <rect width="250" height="190" rx="12" fill="#1d1847" stroke="#4a4380" stroke-width="1.5"/>
+  <path d="M0 30H250" stroke="#4a4380" stroke-width="1.5"/>
+  <circle cx="16" cy="15" r="3.5" fill="#4a4380"/><circle cx="28" cy="15" r="3.5" fill="#4a4380"/><circle cx="40" cy="15" r="3.5" fill="#4a4380"/>
+  <rect x="56" y="8" width="174" height="14" rx="7" fill="#2a2460"/>
+  <text x="66" y="18.5" font-size="9.5" fill="#b2a9d2" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">docs.example.com/guide</text>
+  <rect x="18" y="46" width="105" height="12" rx="4" fill="#2a2460"/>
+  <rect x="18" y="66" width="150" height="7" rx="3.5" fill="#2a2460"/>
+  <rect x="18" y="80" width="130" height="7" rx="3.5" fill="#2a2460"/>
+  <rect x="18" y="100" width="100" height="70" rx="8" fill="#2a2460" opacity=".7"/>
+  <rect x="112.5" y="100" width="125" height="31" rx="8" fill="#2a2460" opacity=".5"/>
+  <rect x="112.5" y="139" width="125" height="31" rx="8" fill="#2a2460" opacity=".5"/>
 </g>
 <g transform="translate(360 140)">
-  <rect width="250" height="190" rx="12" fill="#0e131c" stroke="#2a3343" stroke-width="1.5"/>
-  <path d="M0 30H250" stroke="#2a3343" stroke-width="1.5"/>
-  <circle cx="16" cy="15" r="3.5" fill="#2a3343"/><circle cx="28" cy="15" r="3.5" fill="#2a3343"/><circle cx="40" cy="15" r="3.5" fill="#2a3343"/>
-  <rect x="56" y="8" width="174" height="14" rx="7" fill="#1a2130"/>
-  <text x="66" y="18.5" font-size="9.5" fill="#7f8a99" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">docs.example.com/guide</text>
-  <rect x="18" y="46" width="105" height="12" rx="4" fill="#1a2130"/>
-  <rect x="18" y="66" width="150" height="7" rx="3.5" fill="#1a2130"/>
-  <rect x="18" y="80" width="130" height="7" rx="3.5" fill="#1a2130"/>
-  <rect x="18" y="100" width="100" height="70" rx="8" fill="#1a2130" opacity=".7"/>
-  <rect x="112.5" y="100" width="125" height="31" rx="8" fill="#1a2130" opacity=".5"/>
-  <rect x="112.5" y="139" width="125" height="31" rx="8" fill="#1a2130" opacity=".5"/>
+  <rect width="250" height="190" rx="12" fill="#1d1847" stroke="#4a4380" stroke-width="1.5"/>
+  <path d="M0 30H250" stroke="#4a4380" stroke-width="1.5"/>
+  <circle cx="16" cy="15" r="3.5" fill="#4a4380"/><circle cx="28" cy="15" r="3.5" fill="#4a4380"/><circle cx="40" cy="15" r="3.5" fill="#4a4380"/>
+  <rect x="56" y="8" width="174" height="14" rx="7" fill="#2a2460"/>
+  <text x="66" y="18.5" font-size="9.5" fill="#b2a9d2" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">docs.example.com/guide</text>
+  <rect x="18" y="46" width="105" height="12" rx="4" fill="#2a2460"/>
+  <rect x="18" y="66" width="150" height="7" rx="3.5" fill="#2a2460"/>
+  <rect x="18" y="80" width="130" height="7" rx="3.5" fill="#2a2460"/>
+  <rect x="18" y="100" width="100" height="70" rx="8" fill="#2a2460" opacity=".7"/>
+  <rect x="112.5" y="100" width="125" height="31" rx="8" fill="#2a2460" opacity=".5"/>
+  <rect x="112.5" y="139" width="125" height="31" rx="8" fill="#2a2460" opacity=".5"/>
 </g>
 <g class="s0" transform="translate(222 250) rotate(-10)" fill="none" stroke="#9fb8c8" stroke-width="2.2" stroke-linecap="round"><path d="M0 0l10 -3M0 0l9 4M0 0l-8 1M0 0l-3 7"/></g><g class="s1" transform="translate(254 226) rotate(14)" fill="none" stroke="#7fb2a8" stroke-width="2.2" stroke-linecap="round"><path d="M0 0l10 -3M0 0l9 4M0 0l-8 1M0 0l-3 7"/></g><g class="s2" transform="translate(290 246) rotate(-8)" fill="none" stroke="#9fb8c8" stroke-width="2.2" stroke-linecap="round"><path d="M0 0l10 -3M0 0l9 4M0 0l-8 1M0 0l-3 7"/></g><g class="s3" transform="translate(324 220) rotate(16)" fill="none" stroke="#7fb2a8" stroke-width="2.2" stroke-linecap="round"><path d="M0 0l10 -3M0 0l9 4M0 0l-8 1M0 0l-3 7"/></g><g class="s4" transform="translate(360 240) rotate(-6)" fill="none" stroke="#9fb8c8" stroke-width="2.2" stroke-linecap="round"><path d="M0 0l10 -3M0 0l9 4M0 0l-8 1M0 0l-3 7"/></g><g class="s5" transform="translate(394 214) rotate(12)" fill="none" stroke="#7fb2a8" stroke-width="2.2" stroke-linecap="round"><path d="M0 0l10 -3M0 0l9 4M0 0l-8 1M0 0l-3 7"/></g>
-<text x="30" y="50" font-size="13" font-weight="650" fill="#c4cbd4" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Host</text>
-<text x="610" y="360" text-anchor="end" font-size="13" font-weight="650" fill="#c4cbd4" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Guest, in their own browser</text>
+<text x="30" y="50" font-size="13" font-weight="650" fill="#f4e7da" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Host</text>
+<text x="610" y="360" text-anchor="end" font-size="13" font-weight="650" fill="#f4e7da" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Guest, in their own browser</text>
 </svg>

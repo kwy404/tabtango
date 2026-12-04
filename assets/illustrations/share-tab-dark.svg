@@ -10,28 +10,29 @@
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 </style>
 <defs>
-  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#2a3343" stroke-opacity=".35" stroke-width=".6"/></pattern>
-  <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe8ee" stop-opacity=".22"/><stop offset="1" stop-color="#dfe8ee" stop-opacity="0"/></linearGradient>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M12 0 24 12 12 24 0 12Z" fill="none" stroke="#4a4380" stroke-opacity=".3" stroke-width=".6"/></pattern>
+  <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd36b" stop-opacity=".22"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></linearGradient>
 </defs>
-<rect x=".5" y=".5" width="639" height="399" rx="18" fill="#0a0d14" stroke="#2a3343"/>
+<rect x=".5" y=".5" width="639" height="399" rx="18" fill="#14102f" stroke="#4a4380"/>
 <rect x="1" y="1" width="638" height="398" rx="18" fill="url(#grid)"/>
+<rect x="7" y="7" width="626" height="386" rx="13" fill="none" stroke="#ff6c9f" stroke-opacity=".55" stroke-width="1" stroke-dasharray="2 5" stroke-linecap="round"/>
 <path class="sweep-a" d="M130 -20h20L300 400H40Z" fill="url(#beam)"/><path class="sweep-b" d="M490 -20h20L580 400H330Z" fill="url(#beam)"/>
 <g transform="translate(40 70)">
-  <rect width="384" height="260" rx="12" fill="#0e131c" stroke="#2a3343" stroke-width="1.5"/>
-  <path d="M0 30H384" stroke="#2a3343" stroke-width="1.5"/>
-  <circle cx="16" cy="15" r="3.5" fill="#2a3343"/><circle cx="28" cy="15" r="3.5" fill="#2a3343"/><circle cx="40" cy="15" r="3.5" fill="#2a3343"/>
-  <rect x="56" y="8" width="220" height="14" rx="7" fill="#1a2130"/>
-  <text x="66" y="18.5" font-size="9.5" fill="#7f8a99" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">the tab you share</text>
-  <rect x="18" y="46" width="161.28" height="12" rx="4" fill="#1a2130"/>
-  <rect x="18" y="66" width="230.39999999999998" height="7" rx="3.5" fill="#1a2130"/>
-  <rect x="18" y="80" width="199.68" height="7" rx="3.5" fill="#1a2130"/>
-  <rect x="18" y="100" width="153.60000000000002" height="140" rx="8" fill="#1a2130" opacity=".7"/>
-  <rect x="172.8" y="100" width="192" height="66" rx="8" fill="#1a2130" opacity=".5"/>
-  <rect x="172.8" y="174" width="192" height="66" rx="8" fill="#1a2130" opacity=".5"/>
+  <rect width="384" height="260" rx="12" fill="#1d1847" stroke="#4a4380" stroke-width="1.5"/>
+  <path d="M0 30H384" stroke="#4a4380" stroke-width="1.5"/>
+  <circle cx="16" cy="15" r="3.5" fill="#4a4380"/><circle cx="28" cy="15" r="3.5" fill="#4a4380"/><circle cx="40" cy="15" r="3.5" fill="#4a4380"/>
+  <rect x="56" y="8" width="220" height="14" rx="7" fill="#2a2460"/>
+  <text x="66" y="18.5" font-size="9.5" fill="#b2a9d2" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">the tab you share</text>
+  <rect x="18" y="46" width="161.28" height="12" rx="4" fill="#2a2460"/>
+  <rect x="18" y="66" width="230.39999999999998" height="7" rx="3.5" fill="#2a2460"/>
+  <rect x="18" y="80" width="199.68" height="7" rx="3.5" fill="#2a2460"/>
+  <rect x="18" y="100" width="153.60000000000002" height="140" rx="8" fill="#2a2460" opacity=".7"/>
+  <rect x="172.8" y="100" width="192" height="66" rx="8" fill="#2a2460" opacity=".5"/>
+  <rect x="172.8" y="174" width="192" height="66" rx="8" fill="#2a2460" opacity=".5"/>
 </g>
-<g transform="translate(330 56)"><rect width="74" height="24" rx="12" fill="#05070b" stroke="#2a3343"/><circle class="live" cx="16" cy="12" r="4.5" fill="#86b5b0"/><text x="28" y="16.5" font-size="11" font-weight="700" fill="#c4cbd4" letter-spacing=".08em" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">LIVE</text></g>
-<g transform="translate(482 86)"><rect width="118" height="76" rx="9" fill="#0e131c" stroke="#2a3343" stroke-width="1.5"/><rect x="8" y="8" width="102" height="52" rx="5" fill="#1a2130"/><rect x="14" y="14" width="40" height="6" rx="3" fill="#2a3343"/><circle cx="102" cy="68" r="3" fill="#7fb2a8"/></g>
-<path class="flow" d="M424 200 C450 200 450 124 482 124" fill="none" stroke="#86b5b0" stroke-width="1.5"/><g transform="translate(482 182)"><rect width="118" height="76" rx="9" fill="#0e131c" stroke="#2a3343" stroke-width="1.5"/><rect x="8" y="8" width="102" height="52" rx="5" fill="#1a2130"/><rect x="14" y="14" width="40" height="6" rx="3" fill="#2a3343"/><circle cx="102" cy="68" r="3" fill="#c7a0a8"/></g>
-<path class="flow" d="M424 200 C450 200 450 220 482 220" fill="none" stroke="#86b5b0" stroke-width="1.5"/><g transform="translate(482 278)"><rect width="118" height="76" rx="9" fill="#0e131c" stroke="#2a3343" stroke-width="1.5"/><rect x="8" y="8" width="102" height="52" rx="5" fill="#1a2130"/><rect x="14" y="14" width="40" height="6" rx="3" fill="#2a3343"/><circle cx="102" cy="68" r="3" fill="#b8ad8a"/></g>
-<path class="flow" d="M424 200 C450 200 450 316 482 316" fill="none" stroke="#86b5b0" stroke-width="1.5"/>
+<g transform="translate(330 56)"><rect width="74" height="24" rx="12" fill="#100d26" stroke="#4a4380"/><circle class="live" cx="16" cy="12" r="4.5" fill="#ff6c9f"/><text x="28" y="16.5" font-size="11" font-weight="700" fill="#f4e7da" letter-spacing=".08em" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">LIVE</text></g>
+<g transform="translate(482 86)"><rect width="118" height="76" rx="9" fill="#1d1847" stroke="#4a4380" stroke-width="1.5"/><rect x="8" y="8" width="102" height="52" rx="5" fill="#2a2460"/><rect x="14" y="14" width="40" height="6" rx="3" fill="#4a4380"/><circle cx="102" cy="68" r="3" fill="#7fb2a8"/></g>
+<path class="flow" d="M424 200 C450 200 450 124 482 124" fill="none" stroke="#ff6c9f" stroke-width="1.5"/><g transform="translate(482 182)"><rect width="118" height="76" rx="9" fill="#1d1847" stroke="#4a4380" stroke-width="1.5"/><rect x="8" y="8" width="102" height="52" rx="5" fill="#2a2460"/><rect x="14" y="14" width="40" height="6" rx="3" fill="#4a4380"/><circle cx="102" cy="68" r="3" fill="#c7a0a8"/></g>
+<path class="flow" d="M424 200 C450 200 450 220 482 220" fill="none" stroke="#ff6c9f" stroke-width="1.5"/><g transform="translate(482 278)"><rect width="118" height="76" rx="9" fill="#1d1847" stroke="#4a4380" stroke-width="1.5"/><rect x="8" y="8" width="102" height="52" rx="5" fill="#2a2460"/><rect x="14" y="14" width="40" height="6" rx="3" fill="#4a4380"/><circle cx="102" cy="68" r="3" fill="#b8ad8a"/></g>
+<path class="flow" d="M424 200 C450 200 450 316 482 316" fill="none" stroke="#ff6c9f" stroke-width="1.5"/>
 </svg>

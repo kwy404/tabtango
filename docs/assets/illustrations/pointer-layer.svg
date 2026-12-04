@@ -11,23 +11,24 @@
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 </style>
 <defs>
-  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#cfd5dd" stroke-opacity=".35" stroke-width=".6"/></pattern>
-  <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f8796" stop-opacity=".22"/><stop offset="1" stop-color="#6f8796" stop-opacity="0"/></linearGradient>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M12 0 24 12 12 24 0 12Z" fill="none" stroke="#cdbcae" stroke-opacity=".3" stroke-width=".6"/></pattern>
+  <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4a02a" stop-opacity=".22"/><stop offset="1" stop-color="#d4a02a" stop-opacity="0"/></linearGradient>
 </defs>
-<rect x=".5" y=".5" width="639" height="399" rx="18" fill="#f6f7f9" stroke="#cfd5dd"/>
+<rect x=".5" y=".5" width="639" height="399" rx="18" fill="#f7ece3" stroke="#cdbcae"/>
 <rect x="1" y="1" width="638" height="398" rx="18" fill="url(#grid)"/>
+<rect x="7" y="7" width="626" height="386" rx="13" fill="none" stroke="#b81d57" stroke-opacity=".55" stroke-width="1" stroke-dasharray="2 5" stroke-linecap="round"/>
 <g transform="translate(40 40)">
-  <rect width="560" height="320" rx="12" fill="#ffffff" stroke="#cfd5dd" stroke-width="1.5"/>
-  <path d="M0 30H560" stroke="#cfd5dd" stroke-width="1.5"/>
-  <circle cx="16" cy="15" r="3.5" fill="#cfd5dd"/><circle cx="28" cy="15" r="3.5" fill="#cfd5dd"/><circle cx="40" cy="15" r="3.5" fill="#cfd5dd"/>
-  <rect x="56" y="8" width="220" height="14" rx="7" fill="#e7ebf0"/>
-  <text x="66" y="18.5" font-size="9.5" fill="#6b7684" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">pointer layer</text>
-  <rect x="18" y="46" width="235.2" height="12" rx="4" fill="#e7ebf0"/>
-  <rect x="18" y="66" width="336" height="7" rx="3.5" fill="#e7ebf0"/>
-  <rect x="18" y="80" width="291.2" height="7" rx="3.5" fill="#e7ebf0"/>
-  <rect x="18" y="100" width="224" height="200" rx="8" fill="#e7ebf0" opacity=".7"/>
-  <rect x="252" y="100" width="280" height="96" rx="8" fill="#e7ebf0" opacity=".5"/>
-  <rect x="252" y="204" width="280" height="96" rx="8" fill="#e7ebf0" opacity=".5"/>
+  <rect width="560" height="320" rx="12" fill="#fffaf4" stroke="#cdbcae" stroke-width="1.5"/>
+  <path d="M0 30H560" stroke="#cdbcae" stroke-width="1.5"/>
+  <circle cx="16" cy="15" r="3.5" fill="#cdbcae"/><circle cx="28" cy="15" r="3.5" fill="#cdbcae"/><circle cx="40" cy="15" r="3.5" fill="#cdbcae"/>
+  <rect x="56" y="8" width="220" height="14" rx="7" fill="#ecdccd"/>
+  <text x="66" y="18.5" font-size="9.5" fill="#58557a" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">pointer layer</text>
+  <rect x="18" y="46" width="235.2" height="12" rx="4" fill="#ecdccd"/>
+  <rect x="18" y="66" width="336" height="7" rx="3.5" fill="#ecdccd"/>
+  <rect x="18" y="80" width="291.2" height="7" rx="3.5" fill="#ecdccd"/>
+  <rect x="18" y="100" width="224" height="200" rx="8" fill="#ecdccd" opacity=".7"/>
+  <rect x="252" y="100" width="280" height="96" rx="8" fill="#ecdccd" opacity=".5"/>
+  <rect x="252" y="204" width="280" height="96" rx="8" fill="#ecdccd" opacity=".5"/>
 </g>
 <path class="laser" d="M330 300C380 260 420 300 470 250S520 180 560 200" fill="none" stroke="#b8ad8a" stroke-width="3.5" stroke-linecap="round"/>
 <circle class="rip" cx="262" cy="148" r="14" fill="none" stroke="#7fb2a8" stroke-width="2"/>

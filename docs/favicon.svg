@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img">
 <title>tabtango</title>
-<defs><radialGradient id="spot" cx=".5" cy=".38" r=".6"><stop offset="0" stop-color="#2a3a48"/><stop offset="1" stop-color="#0c111b"/></radialGradient></defs>
+<defs><radialGradient id="spot" cx=".5" cy=".38" r=".6"><stop offset="0" stop-color="#3a2f78"/><stop offset="1" stop-color="#14102f"/></radialGradient></defs>
 <rect width="64" height="64" rx="15" fill="url(#spot)"/>
 <g transform="translate(0 0) scale(1)">
-  <path d="M6 49c8-4 16-5 26-5s18 1 26 5" fill="none" stroke="#86b5b0" stroke-opacity=".5" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M6 49c8-4 16-5 26-5s18 1 26 5" fill="none" stroke="#ff6c9f" stroke-opacity=".7" stroke-width="1.5" stroke-linecap="round"/>
   <circle cx="24" cy="27" r="13" fill="#7c9c8c"/>
   <path d="M25 14c7 0 12 6 12 13 0 5-2 8-5 10-3-2-5-6-5-11 0-5-1-9-2-12z" fill="#d9d3b9"/>
   <circle cx="31" cy="25" r="2.4" fill="#0f1319"/><circle cx="31.8" cy="24.2" r=".8" fill="#fff"/>

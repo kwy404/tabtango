@@ -59,33 +59,33 @@
     <clipPath id="bl-lua-wclip"><path d="M-12 -6C10 2 22 46 18 96C16 122 12 142 6 162C2 152 -1 148 -4 156C-6 144 -9 140 -13 146C-14 132 -17 128 -21 132C-21 118 -24 112 -28 114C-28 98 -31 90 -34 90C-38 56 -32 18 -12 -6Z"/></clipPath>
     <filter id="bl-lua-dim"><feColorMatrix type="matrix" values=".7 0 0 0 0  0 .7 0 0 0  0 0 .74 0 0  0 0 0 1 0"/></filter>
     <filter id="bl-lua-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.5"/></filter>
-    <radialGradient id="bl-pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#9fb4bd" stop-opacity="0.32"/><stop offset="1" stop-color="#9fb8c4" stop-opacity="0"/></radialGradient>
+    <radialGradient id="bl-pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e0b04a" stop-opacity="0.32"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient>
       <linearGradient id="bl-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
       <mask id="bl-refmask"><rect x="0" y="470" width="656" height="200" fill="url(#bl-fade)"/></mask>
       <clipPath id="bl-floorclip"><ellipse cx="328" cy="474" rx="270" ry="46"/></clipPath>
-<linearGradient id="bl-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f8fa"/><stop offset="1" stop-color="#eceff3"/></linearGradient>
-<linearGradient id="bl-bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f8796" stop-opacity="0.14"/><stop offset="1" stop-color="#6f8796" stop-opacity="0"/></linearGradient>
-<pattern id="bl-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#cfd5dd" stroke-opacity=".35" stroke-width=".6"/></pattern>
+<linearGradient id="bl-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9efe6"/><stop offset="1" stop-color="#f1e1d3"/></linearGradient>
+<linearGradient id="bl-bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4a02a" stop-opacity="0.14"/><stop offset="1" stop-color="#d4a02a" stop-opacity="0"/></linearGradient>
+<pattern id="bl-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M16 0 32 16 16 32 0 16Z" fill="none" stroke="#cdbcae" stroke-opacity=".35" stroke-width=".6"/></pattern>
 <clipPath id="bl-clip"><rect width="1280" height="420" rx="22"/></clipPath></defs>
 <g clip-path="url(#bl-clip)">
 <rect width="1280" height="420" fill="url(#bl-bg)"/><rect width="1280" height="420" fill="url(#bl-grid)"/>
 <path class="beam-a" d="M815 -40h30L1010 460H640Z" fill="url(#bl-bm)"/>
 <path class="beam-b" d="M1165 -40h30L1360 460H990Z" fill="url(#bl-bm)"/>
-<text x="64" y="104" font-size="58" font-weight="700" letter-spacing="-.03em" fill="#10151d" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">tabtango</text>
-<text x="66" y="142" font-size="20" fill="#6b7684" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Browse a tab together. Live cursors, voice and chat, peer to peer.</text>
+<text x="64" y="104" font-size="62" letter-spacing="-.01em" fill="#1e1b45" font-family="'Rozha One', 'DM Serif Display', Georgia, serif" font-weight="400">tabtango</text>
+<text x="66" y="142" font-size="20" fill="#58557a" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Browse a tab together. Live cursors, voice and chat, peer to peer.</text>
 <g transform="translate(64 176) scale(.72)"><g transform="translate(0 0)">
-  <rect width="540" height="300" rx="12" fill="#ffffff" stroke="#cfd5dd" stroke-width="1.5"/>
-  <path d="M0 30H540" stroke="#cfd5dd" stroke-width="1.5"/>
-  <circle cx="16" cy="15" r="3.5" fill="#cfd5dd"/><circle cx="28" cy="15" r="3.5" fill="#cfd5dd"/><circle cx="40" cy="15" r="3.5" fill="#cfd5dd"/>
-  <rect x="56" y="8" width="220" height="14" rx="7" fill="#e7ebf0"/>
-  <text x="66" y="18.5" font-size="9.5" fill="#6b7684" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">a tab you share</text>
-  <rect x="18" y="48" width="200" height="14" rx="5" fill="#e7ebf0"/><rect x="18" y="72" width="300" height="8" rx="4" fill="#e7ebf0"/><rect x="18" y="88" width="260" height="8" rx="4" fill="#e7ebf0"/><rect x="18" y="112" width="230" height="168" rx="10" fill="#e7ebf0" opacity=".6"/><rect x="262" y="112" width="260" height="78" rx="10" fill="#e7ebf0" opacity=".45"/><rect x="262" y="202" width="260" height="78" rx="10" fill="#e7ebf0" opacity=".45"/><path class="trail" style="animation-delay:0s" d="M60 300C140 230 220 330 300 250S420 200 470 240" fill="none" stroke="#7fb2a8" stroke-width="2.5" stroke-linecap="round"/><g class="cur" style="offset-path: path('M60 300C140 230 220 330 300 250S420 200 470 240'); animation-delay:0s"><path d="M0 0 13 8l-5.5 1.3L5 15z" fill="#7fb2a8" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>
+  <rect width="540" height="300" rx="12" fill="#fffaf4" stroke="#cdbcae" stroke-width="1.5"/>
+  <path d="M0 30H540" stroke="#cdbcae" stroke-width="1.5"/>
+  <circle cx="16" cy="15" r="3.5" fill="#cdbcae"/><circle cx="28" cy="15" r="3.5" fill="#cdbcae"/><circle cx="40" cy="15" r="3.5" fill="#cdbcae"/>
+  <rect x="56" y="8" width="220" height="14" rx="7" fill="#ecdccd"/>
+  <text x="66" y="18.5" font-size="9.5" fill="#58557a" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">a tab you share</text>
+  <rect x="18" y="48" width="200" height="14" rx="5" fill="#ecdccd"/><rect x="18" y="72" width="300" height="8" rx="4" fill="#ecdccd"/><rect x="18" y="88" width="260" height="8" rx="4" fill="#ecdccd"/><rect x="18" y="112" width="230" height="168" rx="10" fill="#ecdccd" opacity=".6"/><rect x="262" y="112" width="260" height="78" rx="10" fill="#ecdccd" opacity=".45"/><rect x="262" y="202" width="260" height="78" rx="10" fill="#ecdccd" opacity=".45"/><path class="trail" style="animation-delay:0s" d="M60 300C140 230 220 330 300 250S420 200 470 240" fill="none" stroke="#7fb2a8" stroke-width="2.5" stroke-linecap="round"/><g class="cur" style="offset-path: path('M60 300C140 230 220 330 300 250S420 200 470 240'); animation-delay:0s"><path d="M0 0 13 8l-5.5 1.3L5 15z" fill="#7fb2a8" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>
   <rect x="12" y="12" width="29.200000000000003" height="17" rx="8.5" fill="#7fb2a8"/><text x="26.6" y="24" text-anchor="middle" font-size="10" font-weight="600" fill="#05070b" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Bia</text></g><path class="trail" style="animation-delay:1.6s" d="M80 200C160 260 240 160 320 210S420 300 480 280" fill="none" stroke="#c7a0a8" stroke-width="2.5" stroke-linecap="round"/><g class="cur" style="offset-path: path('M80 200C160 260 240 160 320 210S420 300 480 280'); animation-delay:1.6s"><path d="M0 0 13 8l-5.5 1.3L5 15z" fill="#c7a0a8" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>
   <rect x="12" y="12" width="35.6" height="17" rx="8.5" fill="#c7a0a8"/><text x="29.8" y="24" text-anchor="middle" font-size="10" font-weight="600" fill="#05070b" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Caio</text></g><path class="trail" style="animation-delay:3.2s" d="M70 250C150 170 260 200 330 160S430 170 460 200" fill="none" stroke="#9fb8c8" stroke-width="2.5" stroke-linecap="round"/><g class="cur" style="offset-path: path('M70 250C150 170 260 200 330 160S430 170 460 200'); animation-delay:3.2s"><path d="M0 0 13 8l-5.5 1.3L5 15z" fill="#9fb8c8" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>
   <rect x="12" y="12" width="29.200000000000003" height="17" rx="8.5" fill="#9fb8c8"/><text x="26.6" y="24" text-anchor="middle" font-size="10" font-weight="600" fill="#05070b" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Ana</text></g>
 </g></g>
 <g transform="translate(650 -108) scale(1.04)"><ellipse cx="328" cy="474" rx="270" ry="46" fill="url(#bl-pool)"/>
-      <path d="M216 470L-152 562M230 470L-92 562M244 470L-32 562M258 470L28 562M272 470L88 562M286 470L148 562M300 470L208 562M314 470L268 562M328 470L328 562M342 470L388 562M356 470L448 562M370 470L508 562M384 470L568 562M398 470L628 562M412 470L688 562M426 470L748 562M440 470L808 562" stroke="#5a6b78" stroke-opacity="0.12" stroke-width="1" clip-path="url(#bl-floorclip)"/>
+      <path d="M216 470L-152 562M230 470L-92 562M244 470L-32 562M258 470L28 562M272 470L88 562M286 470L148 562M300 470L208 562M314 470L268 562M328 470L328 562M342 470L388 562M356 470L448 562M370 470L508 562M384 470L568 562M398 470L628 562M412 470L688 562M426 470L748 562M440 470L808 562" stroke="#7a5a3a" stroke-opacity="0.12" stroke-width="1" clip-path="url(#bl-floorclip)"/>
       
       <ellipse cx="328" cy="472" rx="113.39999999999999" ry="7" fill="#000" fill-opacity="0.18"/><g transform="translate(26 0)">
     <g transform="translate(258 466) scale(1.1)"><g transform="rotate(2 0 0)">
@@ -175,5 +175,5 @@
     </g>
   </g></g></g></g></g>
 </g>
-<rect x=".5" y=".5" width="1279" height="419" rx="22" fill="none" stroke="#cfd5dd"/>
+<rect x=".5" y=".5" width="1279" height="419" rx="22" fill="none" stroke="#cdbcae"/>
 </svg>

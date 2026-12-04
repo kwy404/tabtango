@@ -48,15 +48,15 @@ ${t.svg}
 }
 
 // A flat mark for favicons and app icons: two parakeet heads in a round spotlight.
-function mark({ maskable = false, bg = '#0c111b' } = {}) {
+function mark({ maskable = false, bg = '#14102f' } = {}) {
   const pad = maskable ? 10 : 0;
   const s = maskable ? 0.8 : 1;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img">
 <title>tabtango</title>
-<defs><radialGradient id="spot" cx=".5" cy=".38" r=".6"><stop offset="0" stop-color="#2a3a48"/><stop offset="1" stop-color="${bg}"/></radialGradient></defs>
+<defs><radialGradient id="spot" cx=".5" cy=".38" r=".6"><stop offset="0" stop-color="#3a2f78"/><stop offset="1" stop-color="${bg}"/></radialGradient></defs>
 <rect width="64" height="64" rx="${maskable ? 0 : 15}" fill="url(#spot)"/>
 <g transform="translate(${pad * 0.6} ${pad * 0.6}) scale(${s})">
-  <path d="M6 49c8-4 16-5 26-5s18 1 26 5" fill="none" stroke="#86b5b0" stroke-opacity=".5" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M6 49c8-4 16-5 26-5s18 1 26 5" fill="none" stroke="#ff6c9f" stroke-opacity=".7" stroke-width="1.5" stroke-linecap="round"/>
   <circle cx="24" cy="27" r="13" fill="${LINO.base}"/>
   <path d="M25 14c7 0 12 6 12 13 0 5-2 8-5 10-3-2-5-6-5-11 0-5-1-9-2-12z" fill="${LINO.face}"/>
   <circle cx="31" cy="25" r="2.4" fill="${SHARED.iris}"/><circle cx="31.8" cy="24.2" r=".8" fill="#fff"/>
@@ -82,7 +82,7 @@ function characterSheet() {
     defs.push(b.defs);
     parts.push(`<g transform="translate(${x} ${y}) scale(${flip ? -scale : scale} ${scale})">${b.svg}${b.wing}</g>`);
   };
-  const label = (x, y, text, sub) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="15" font-weight="600" fill="#c4cbd4" ${FONT}>${text}</text>${sub ? `<text x="${x}" y="${y + 20}" text-anchor="middle" font-size="12" fill="#7f8a99" ${FONT}>${sub}</text>` : ''}`;
+  const label = (x, y, text, sub) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="15" font-weight="600" fill="#f4e7da" ${FONT}>${text}</text>${sub ? `<text x="${x}" y="${y + 20}" text-anchor="middle" font-size="12" fill="#b2a9d2" ${FONT}>${sub}</text>` : ''}`;
   const labels = [];
   // Row 1: Lino. Row 2: Lua. Four views each, far enough apart for the long tails.
   const xs = [190, 560, 930, 1300];
@@ -117,7 +117,7 @@ function characterSheet() {
       defs.push(b.defs);
       const x = 80 + i * 186;
       const y = 900 + row * 170;
-      heads.push(`<g transform="translate(${x} ${y})"><rect width="160" height="150" rx="16" fill="#0e131c" stroke="#232c3b"/><svg x="0" y="0" width="160" height="128" viewBox="-42 -262 124 108">${b.svg}</svg>${row === 1 ? `<text x="80" y="170" text-anchor="middle" font-size="13" fill="#7f8a99" ${FONT}>${name}</text>` : ''}</g>`);
+      heads.push(`<g transform="translate(${x} ${y})"><rect width="160" height="150" rx="16" fill="#1d1847" stroke="#3a3470"/><svg x="0" y="0" width="160" height="128" viewBox="-42 -262 124 108">${b.svg}</svg>${row === 1 ? `<text x="80" y="170" text-anchor="middle" font-size="13" fill="#b2a9d2" ${FONT}>${name}</text>` : ''}</g>`);
     }
   });
   // Palette
@@ -126,23 +126,23 @@ function characterSheet() {
     ['Lua', LUA.base], ['Lua light', LUA.light], ['Lua shade', LUA.shade], ['Lua mask', LUA.face],
     ['Beak', SHARED.beak], ['Cheek', SHARED.cheek], ['Rose', SHARED.rose], ['Rim light', SHARED.rim],
   ]
-    .map(([n, c], i) => `<g transform="translate(${80 + i * 124} 1300)"><rect width="104" height="40" rx="10" fill="${c}" stroke="#232c3b"/><text x="0" y="60" font-size="12" fill="#c4cbd4" ${FONT}>${n}</text><text x="0" y="76" font-size="11" fill="#7f8a99" font-family="ui-monospace, Menlo, Consolas, monospace">${c}</text></g>`)
+    .map(([n, c], i) => `<g transform="translate(${80 + i * 124} 1300)"><rect width="104" height="40" rx="10" fill="${c}" stroke="#3a3470"/><text x="0" y="60" font-size="12" fill="#f4e7da" ${FONT}>${n}</text><text x="0" y="76" font-size="11" fill="#b2a9d2" font-family="ui-monospace, Menlo, Consolas, monospace">${c}</text></g>`)
     .join('');
   const sp = spotlights('cs', { w: W, h: 820, opacity: 0.045 });
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img">
 <title>Character sheet: Lino and Lua, the tabtango parakeets, in profile, in four poses each, with eight expressions and their palette</title>
 <defs>${defs.join('')}${sp.defs}
-<pattern id="cs-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#c4cbd4" stroke-opacity=".035"/></pattern></defs>
-<rect width="${W}" height="${H}" fill="#06080d"/><rect width="${W}" height="${H}" fill="url(#cs-grid)"/>
+<pattern id="cs-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#f4e7da" stroke-opacity=".04"/></pattern></defs>
+<rect width="${W}" height="${H}" fill="#100d26"/><rect width="${W}" height="${H}" fill="url(#cs-grid)"/>
 ${sp.svg}
-<text x="80" y="76" font-size="34" font-weight="650" fill="#e6ebf1" letter-spacing="-.02em" ${FONT}>Lino and Lua</text>
-<text x="80" y="104" font-size="15" fill="#7f8a99" ${FONT}>tabtango character sheet. Two parakeets in a midnight ballroom: rim light from two crossing spotlights, barred crowns, soft feather scallops.</text>
+<text x="80" y="76" font-size="34" font-weight="650" fill="#f4e7da" letter-spacing="-.02em" ${FONT}>Lino and Lua</text>
+<text x="80" y="104" font-size="15" fill="#b2a9d2" ${FONT}>tabtango character sheet. Two parakeets in a midnight milonga: rim light from two crossing spotlights, barred crowns, soft feather scallops.</text>
 <path d="M80 390H${W - 80}M80 770H${W - 80}" stroke="#c4cbd4" stroke-opacity=".12"/>
 ${parts.join('\n')}
 ${labels.join('')}
-<text x="80" y="885" font-size="13" font-weight="600" fill="#c4cbd4" letter-spacing=".12em" ${FONT}>EXPRESSIONS</text>
+<text x="80" y="885" font-size="13" font-weight="600" fill="#f4e7da" letter-spacing=".12em" ${FONT}>EXPRESSIONS</text>
 ${heads.join('\n')}
-<text x="80" y="1285" font-size="13" font-weight="600" fill="#c4cbd4" letter-spacing=".12em" ${FONT}>PALETTE</text>
+<text x="80" y="1285" font-size="13" font-weight="600" fill="#f4e7da" letter-spacing=".12em" ${FONT}>PALETTE</text>
 ${swatches}
 </svg>
 `;
@@ -180,15 +180,15 @@ function banner(dark) {
 <title>tabtango: browse a tab together. Two parakeets dance tango while friends' cursors dance across a shared tab</title>
 <style>${css}</style>
 <defs>${t.defs}${fl.defs}
-<linearGradient id="${p}-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${dark ? '#0b101a' : '#f7f8fa'}"/><stop offset="1" stop-color="${dark ? '#05070b' : '#eceff3'}"/></linearGradient>
+<linearGradient id="${p}-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${dark ? '#1a1540' : '#f9efe6'}"/><stop offset="1" stop-color="${dark ? '#100d26' : '#f1e1d3'}"/></linearGradient>
 <linearGradient id="${p}-bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${T.beam}" stop-opacity="${dark ? 0.16 : 0.14}"/><stop offset="1" stop-color="${T.beam}" stop-opacity="0"/></linearGradient>
-<pattern id="${p}-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="${T.line}" stroke-opacity=".35" stroke-width=".6"/></pattern>
+<pattern id="${p}-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M16 0 32 16 16 32 0 16Z" fill="none" stroke="${T.line}" stroke-opacity=".35" stroke-width=".6"/></pattern>
 <clipPath id="${p}-clip"><rect width="${W}" height="${H}" rx="22"/></clipPath></defs>
 <g clip-path="url(#${p}-clip)">
 <rect width="${W}" height="${H}" fill="url(#${p}-bg)"/><rect width="${W}" height="${H}" fill="url(#${p}-grid)"/>
 <path class="beam-a" d="M815 -40h30L1010 ${H + 40}H640Z" fill="url(#${p}-bm)"/>
 <path class="beam-b" d="M1165 -40h30L1360 ${H + 40}H990Z" fill="url(#${p}-bm)"/>
-<text x="64" y="104" font-size="58" font-weight="700" letter-spacing="-.03em" fill="${dark ? '#e6ebf1' : '#10151d'}" ${FONT}>tabtango</text>
+<text x="64" y="104" font-size="62" letter-spacing="-.01em" fill="${dark ? '#f4e7da' : '#1e1b45'}" font-family="'Rozha One', 'DM Serif Display', Georgia, serif" font-weight="400">tabtango</text>
 <text x="66" y="142" font-size="20" fill="${T.mute}" ${FONT}>Browse a tab together. Live cursors, voice and chat, peer to peer.</text>
 <g transform="translate(64 176) scale(.72)">${frame}</g>
 <g transform="translate(650 -108) scale(1.04)">${fl.svg}${t.svg}</g>
@@ -205,7 +205,7 @@ function dancing(dark) {
   const base = mascot(dark, { beams: false });
   const open = base.indexOf('</defs>') + '</defs>'.length;
   const close = base.lastIndexOf('</svg>');
-  const spot = dark ? '#c4d6e2' : '#7f9fb5';
+  const spot = dark ? '#ffd36b' : '#c98a1c';
   const css = `.dance { transform-origin: 320px 500px; animation: sway 3.2s ease-in-out infinite; }
 .spot { transform-origin: 320px 505px; animation: glow 3.2s ease-in-out infinite; }
 .note { animation: rise 3.2s ease-out infinite; opacity: 0; }
@@ -239,8 +239,8 @@ both('assets/brand/dance{}.svg', dancing(true), dancing(false));
 const ill = { 'share-tab': shareTab, 'six-words': sixWords, 'pointer-layer': pointerLayer, extension, 'follow-me': followMe, 'install-unzip': installUnzip, 'install-devmode': installDevMode, 'install-load': installLoad };
 for (const [name, fn] of Object.entries(ill)) both(`assets/illustrations/${name}{}.svg`, fn(THEMES.dark), fn(THEMES.light));
 for (const icon of ICONS) {
-  out(`assets/icons/light/${icon[0]}.svg`, iconSvg(icon, { stroke: '#2b3542', accentColor: '#3f6d69' }));
-  out(`assets/icons/dark/${icon[0]}.svg`, iconSvg(icon, { stroke: '#c4cbd4', accentColor: '#86b5b0' }));
+  out(`assets/icons/light/${icon[0]}.svg`, iconSvg(icon, { stroke: '#1e1b45', accentColor: '#b81d57' }));
+  out(`assets/icons/dark/${icon[0]}.svg`, iconSvg(icon, { stroke: '#f4e7da', accentColor: '#ff6c9f' }));
 }
 
 // The site and the app use the same files.

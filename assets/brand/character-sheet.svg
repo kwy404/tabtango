@@ -600,12 +600,12 @@
     <clipPath id="cs-e-lu-7-wclip"><path d="M-12 -6C10 2 22 46 18 96C16 122 12 142 6 162C2 152 -1 148 -4 156C-6 144 -9 140 -13 146C-14 132 -17 128 -21 132C-21 118 -24 112 -28 114C-28 98 -31 90 -34 90C-38 56 -32 18 -12 -6Z"/></clipPath>
     <filter id="cs-e-lu-7-dim"><feColorMatrix type="matrix" values=".7 0 0 0 0  0 .7 0 0 0  0 0 .74 0 0  0 0 0 1 0"/></filter>
     <filter id="cs-e-lu-7-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.5"/></filter>
-    <linearGradient id="cs-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe8ee" stop-opacity="0.072"/><stop offset=".7" stop-color="#dfe8ee" stop-opacity="0.0225"/><stop offset="1" stop-color="#dfe8ee" stop-opacity="0"/></linearGradient>
-<pattern id="cs-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#c4cbd4" stroke-opacity=".035"/></pattern></defs>
-<rect width="1600" height="1420" fill="#06080d"/><rect width="1600" height="1420" fill="url(#cs-grid)"/>
+    <linearGradient id="cs-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6a8" stop-opacity="0.072"/><stop offset=".7" stop-color="#ffe6a8" stop-opacity="0.0225"/><stop offset="1" stop-color="#ffe6a8" stop-opacity="0"/></linearGradient>
+<pattern id="cs-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#f4e7da" stroke-opacity=".04"/></pattern></defs>
+<rect width="1600" height="1420" fill="#100d26"/><rect width="1600" height="1420" fill="url(#cs-grid)"/>
 <g style="mix-blend-mode:screen"><g transform="translate(192 -40)"><path d="M-26 0L26 0L170 880L-170 880Z" fill="url(#cs-beam)" transform="rotate(-22)"></path></g><g transform="translate(1408 -40)"><path d="M-26 0L26 0L170 880L-170 880Z" fill="url(#cs-beam)" transform="rotate(22)"></path></g></g>
-<text x="80" y="76" font-size="34" font-weight="650" fill="#e6ebf1" letter-spacing="-.02em" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Lino and Lua</text>
-<text x="80" y="104" font-size="15" fill="#7f8a99" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">tabtango character sheet. Two parakeets in a midnight ballroom: rim light from two crossing spotlights, barred crowns, soft feather scallops.</text>
+<text x="80" y="76" font-size="34" font-weight="650" fill="#f4e7da" letter-spacing="-.02em" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Lino and Lua</text>
+<text x="80" y="104" font-size="15" fill="#b2a9d2" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">tabtango character sheet. Two parakeets in a midnight milonga: rim light from two crossing spotlights, barred crowns, soft feather scallops.</text>
 <path d="M80 390H1520M80 770H1520" stroke="#c4cbd4" stroke-opacity=".12"/>
 <g transform="translate(190 380) scale(1 1)"><g transform="rotate(0 0 0)">
     
@@ -911,9 +911,9 @@
     <path d="M-10 -4C10 4 20 40 18 80" fill="none" stroke="#b3c4d6" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round"/>
     <path d="M-12 -6C10 2 22 46 18 96C16 122 12 142 6 162C2 152 -1 148 -4 156C-6 144 -9 140 -13 146C-14 132 -17 128 -21 132C-21 118 -24 112 -28 114C-28 98 -31 90 -34 90C-38 56 -32 18 -12 -6Z" fill="none" stroke="url(#cs-a4-rimwing)" stroke-width="3" clip-path="url(#cs-a4-wclip)"/></g>
   </g></g>
-<text x="200" y="424" text-anchor="middle" font-size="15" font-weight="600" fill="#c4cbd4" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Lino, profile</text><text x="200" y="444" text-anchor="middle" font-size="12" fill="#7f8a99" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">he leads the dance</text><text x="550" y="424" text-anchor="middle" font-size="15" font-weight="600" fill="#c4cbd4" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Lino, turned</text><text x="940" y="424" text-anchor="middle" font-size="15" font-weight="600" fill="#c4cbd4" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Lino, the lead</text><text x="1310" y="424" text-anchor="middle" font-size="15" font-weight="600" fill="#c4cbd4" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Lino, the bow</text><text x="200" y="804" text-anchor="middle" font-size="15" font-weight="600" fill="#c4cbd4" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Lua, profile</text><text x="200" y="824" text-anchor="middle" font-size="12" fill="#7f8a99" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">she follows, and steals the show</text><text x="550" y="804" text-anchor="middle" font-size="15" font-weight="600" fill="#c4cbd4" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Lua, turned</text><text x="940" y="804" text-anchor="middle" font-size="15" font-weight="600" fill="#c4cbd4" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Lua, the reach</text><text x="1310" y="804" text-anchor="middle" font-size="15" font-weight="600" fill="#c4cbd4" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Lua, the dip</text>
-<text x="80" y="885" font-size="13" font-weight="600" fill="#c4cbd4" letter-spacing=".12em" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">EXPRESSIONS</text>
-<g transform="translate(80 900)"><rect width="160" height="150" rx="16" fill="#0e131c" stroke="#232c3b"/><svg x="0" y="0" width="160" height="128" viewBox="-42 -262 124 108"><g transform="rotate(0 0 0)">
+<text x="200" y="424" text-anchor="middle" font-size="15" font-weight="600" fill="#f4e7da" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Lino, profile</text><text x="200" y="444" text-anchor="middle" font-size="12" fill="#b2a9d2" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">he leads the dance</text><text x="550" y="424" text-anchor="middle" font-size="15" font-weight="600" fill="#f4e7da" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Lino, turned</text><text x="940" y="424" text-anchor="middle" font-size="15" font-weight="600" fill="#f4e7da" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Lino, the lead</text><text x="1310" y="424" text-anchor="middle" font-size="15" font-weight="600" fill="#f4e7da" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Lino, the bow</text><text x="200" y="804" text-anchor="middle" font-size="15" font-weight="600" fill="#f4e7da" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Lua, profile</text><text x="200" y="824" text-anchor="middle" font-size="12" fill="#b2a9d2" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">she follows, and steals the show</text><text x="550" y="804" text-anchor="middle" font-size="15" font-weight="600" fill="#f4e7da" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Lua, turned</text><text x="940" y="804" text-anchor="middle" font-size="15" font-weight="600" fill="#f4e7da" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Lua, the reach</text><text x="1310" y="804" text-anchor="middle" font-size="15" font-weight="600" fill="#f4e7da" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Lua, the dip</text>
+<text x="80" y="885" font-size="13" font-weight="600" fill="#f4e7da" letter-spacing=".12em" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">EXPRESSIONS</text>
+<g transform="translate(80 900)"><rect width="160" height="150" rx="16" fill="#1d1847" stroke="#3a3470"/><svg x="0" y="0" width="160" height="128" viewBox="-42 -262 124 108"><g transform="rotate(0 0 0)">
     
     <g transform="translate(-34 -52) rotate(22)">
     <g transform="translate(-3 0) rotate(16)"><path d="M-8 0C-10 33.6 -7.2 87.36 0 112C7.2 87.36 10 33.6 8 0Z" fill="#33463d"/><path d="M0 5V105" stroke="#6d8b97" stroke-opacity=".4" stroke-width="1"/></g>
@@ -951,7 +951,7 @@
     <path d="M53 -197C59 -195 62 -190 60 -186C56 -188 53 -192 52 -196Z" fill="#ae9b78"/>
     
   </g></svg></g>
-<g transform="translate(80 1070)"><rect width="160" height="150" rx="16" fill="#0e131c" stroke="#232c3b"/><svg x="0" y="0" width="160" height="128" viewBox="-42 -262 124 108"><g transform="rotate(0 0 0)">
+<g transform="translate(80 1070)"><rect width="160" height="150" rx="16" fill="#1d1847" stroke="#3a3470"/><svg x="0" y="0" width="160" height="128" viewBox="-42 -262 124 108"><g transform="rotate(0 0 0)">
     
     <g transform="translate(-34 -52) rotate(22)">
     <g transform="translate(-3 0) rotate(16)"><path d="M-8 0C-10 33.6 -7.2 87.36 0 112C7.2 87.36 10 33.6 8 0Z" fill="#38475b"/><path d="M0 5V105" stroke="#7085a6" stroke-opacity=".4" stroke-width="1"/></g>
@@ -988,8 +988,8 @@
     <path d="M67 -205C71 -199 71 -191 67 -185" fill="none" stroke="#ae9b78" stroke-width="1.6" stroke-linecap="round"/>
     <path d="M53 -197C59 -195 62 -190 60 -186C56 -188 53 -192 52 -196Z" fill="#ae9b78"/>
     
-  </g></svg><text x="80" y="170" text-anchor="middle" font-size="13" fill="#7f8a99" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">calm</text></g>
-<g transform="translate(266 900)"><rect width="160" height="150" rx="16" fill="#0e131c" stroke="#232c3b"/><svg x="0" y="0" width="160" height="128" viewBox="-42 -262 124 108"><g transform="rotate(0 0 0)">
+  </g></svg><text x="80" y="170" text-anchor="middle" font-size="13" fill="#b2a9d2" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">calm</text></g>
+<g transform="translate(266 900)"><rect width="160" height="150" rx="16" fill="#1d1847" stroke="#3a3470"/><svg x="0" y="0" width="160" height="128" viewBox="-42 -262 124 108"><g transform="rotate(0 0 0)">
     
     <g transform="translate(-34 -52) rotate(22)">
     <g transform="translate(-3 0) rotate(16)"><path d="M-8 0C-10 33.6 -7.2 87.36 0 112C7.2 87.36 10 33.6 8 0Z" fill="#33463d"/><path d="M0 5V105" stroke="#6d8b97" stroke-opacity=".4" stroke-width="1"/></g>
@@ -1027,7 +1027,7 @@
     <path d="M53 -197C59 -195 62 -190 60 -186C56 -188 53 -192 52 -196Z" fill="#ae9b78"/>
     
   </g></svg></g>
-<g transform="translate(266 1070)"><rect width="160" height="150" rx="16" fill="#0e131c" stroke="#232c3b"/><svg x="0" y="0" width="160" height="128" viewBox="-42 -262 124 108"><g transform="rotate(0 0 0)">
+<g transform="translate(266 1070)"><rect width="160" height="150" rx="16" fill="#1d1847" stroke="#3a3470"/><svg x="0" y="0" width="160" height="128" viewBox="-42 -262 124 108"><g transform="rotate(0 0 0)">
     
     <g transform="translate(-34 -52) rotate(22)">
     <g transform="translate(-3 0) rotate(16)"><path d="M-8 0C-10 33.6 -7.2 87.36 0 112C7.2 87.36 10 33.6 8 0Z" fill="#38475b"/><path d="M0 5V105" stroke="#7085a6" stroke-opacity=".4" stroke-width="1"/></g>
@@ -1064,8 +1064,8 @@
     <path d="M67 -205C71 -199 71 -191 67 -185" fill="none" stroke="#ae9b78" stroke-width="1.6" stroke-linecap="round"/>
     <path d="M53 -197C59 -195 62 -190 60 -186C56 -188 53 -192 52 -196Z" fill="#ae9b78"/>
     
-  </g></svg><text x="80" y="170" text-anchor="middle" font-size="13" fill="#7f8a99" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">leading</text></g>
-<g transform="translate(452 900)"><rect width="160" height="150" rx="16" fill="#0e131c" stroke="#232c3b"/><svg x="0" y="0" width="160" height="128" viewBox="-42 -262 124 108"><g transform="rotate(0 0 0)">
+  </g></svg><text x="80" y="170" text-anchor="middle" font-size="13" fill="#b2a9d2" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">leading</text></g>
+<g transform="translate(452 900)"><rect width="160" height="150" rx="16" fill="#1d1847" stroke="#3a3470"/><svg x="0" y="0" width="160" height="128" viewBox="-42 -262 124 108"><g transform="rotate(0 0 0)">
     
     <g transform="translate(-34 -52) rotate(22)">
     <g transform="translate(-3 0) rotate(16)"><path d="M-8 0C-10 33.6 -7.2 87.36 0 112C7.2 87.36 10 33.6 8 0Z" fill="#33463d"/><path d="M0 5V105" stroke="#6d8b97" stroke-opacity=".4" stroke-width="1"/></g>
@@ -1103,7 +1103,7 @@
     <path d="M53 -197C59 -195 62 -190 60 -186C56 -188 53 -192 52 -196Z" fill="#ae9b78"/>
     
   </g></svg></g>
-<g transform="translate(452 1070)"><rect width="160" height="150" rx="16" fill="#0e131c" stroke="#232c3b"/><svg x="0" y="0" width="160" height="128" viewBox="-42 -262 124 108"><g transform="rotate(0 0 0)">
+<g transform="translate(452 1070)"><rect width="160" height="150" rx="16" fill="#1d1847" stroke="#3a3470"/><svg x="0" y="0" width="160" height="128" viewBox="-42 -262 124 108"><g transform="rotate(0 0 0)">
     
     <g transform="translate(-34 -52) rotate(22)">
     <g transform="translate(-3 0) rotate(16)"><path d="M-8 0C-10 33.6 -7.2 87.36 0 112C7.2 87.36 10 33.6 8 0Z" fill="#38475b"/><path d="M0 5V105" stroke="#7085a6" stroke-opacity=".4" stroke-width="1"/></g>
@@ -1140,8 +1140,8 @@
     <path d="M67 -205C71 -199 71 -191 67 -185" fill="none" stroke="#ae9b78" stroke-width="1.6" stroke-linecap="round"/>
     <path d="M53 -197C59 -195 62 -190 60 -186C56 -188 53 -192 52 -196Z" fill="#ae9b78"/>
     
-  </g></svg><text x="80" y="170" text-anchor="middle" font-size="13" fill="#7f8a99" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">smug</text></g>
-<g transform="translate(638 900)"><rect width="160" height="150" rx="16" fill="#0e131c" stroke="#232c3b"/><svg x="0" y="0" width="160" height="128" viewBox="-42 -262 124 108"><g transform="rotate(0 0 0)">
+  </g></svg><text x="80" y="170" text-anchor="middle" font-size="13" fill="#b2a9d2" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">smug</text></g>
+<g transform="translate(638 900)"><rect width="160" height="150" rx="16" fill="#1d1847" stroke="#3a3470"/><svg x="0" y="0" width="160" height="128" viewBox="-42 -262 124 108"><g transform="rotate(0 0 0)">
     
     <g transform="translate(-34 -52) rotate(22)">
     <g transform="translate(-3 0) rotate(16)"><path d="M-8 0C-10 33.6 -7.2 87.36 0 112C7.2 87.36 10 33.6 8 0Z" fill="#33463d"/><path d="M0 5V105" stroke="#6d8b97" stroke-opacity=".4" stroke-width="1"/></g>
@@ -1179,7 +1179,7 @@
     <path d="M53 -196C59 -193 62 -187 59 -181C55 -184 52 -189 51 -195Z" fill="#ae9b78"/><path d="M55 -193C58 -190 59 -187 58 -184" stroke="#8a6f74" stroke-width="2" stroke-linecap="round"/>
     
   </g></svg></g>
-<g transform="translate(638 1070)"><rect width="160" height="150" rx="16" fill="#0e131c" stroke="#232c3b"/><svg x="0" y="0" width="160" height="128" viewBox="-42 -262 124 108"><g transform="rotate(0 0 0)">
+<g transform="translate(638 1070)"><rect width="160" height="150" rx="16" fill="#1d1847" stroke="#3a3470"/><svg x="0" y="0" width="160" height="128" viewBox="-42 -262 124 108"><g transform="rotate(0 0 0)">
     
     <g transform="translate(-34 -52) rotate(22)">
     <g transform="translate(-3 0) rotate(16)"><path d="M-8 0C-10 33.6 -7.2 87.36 0 112C7.2 87.36 10 33.6 8 0Z" fill="#38475b"/><path d="M0 5V105" stroke="#7085a6" stroke-opacity=".4" stroke-width="1"/></g>
@@ -1216,8 +1216,8 @@
     <path d="M67 -205C71 -199 71 -191 67 -185" fill="none" stroke="#ae9b78" stroke-width="1.6" stroke-linecap="round"/>
     <path d="M53 -196C59 -193 62 -187 59 -181C55 -184 52 -189 51 -195Z" fill="#ae9b78"/><path d="M55 -193C58 -190 59 -187 58 -184" stroke="#8a6f74" stroke-width="2" stroke-linecap="round"/>
     
-  </g></svg><text x="80" y="170" text-anchor="middle" font-size="13" fill="#7f8a99" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">delight</text></g>
-<g transform="translate(824 900)"><rect width="160" height="150" rx="16" fill="#0e131c" stroke="#232c3b"/><svg x="0" y="0" width="160" height="128" viewBox="-42 -262 124 108"><g transform="rotate(0 0 0)">
+  </g></svg><text x="80" y="170" text-anchor="middle" font-size="13" fill="#b2a9d2" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">delight</text></g>
+<g transform="translate(824 900)"><rect width="160" height="150" rx="16" fill="#1d1847" stroke="#3a3470"/><svg x="0" y="0" width="160" height="128" viewBox="-42 -262 124 108"><g transform="rotate(0 0 0)">
     
     <g transform="translate(-34 -52) rotate(22)">
     <g transform="translate(-3 0) rotate(16)"><path d="M-8 0C-10 33.6 -7.2 87.36 0 112C7.2 87.36 10 33.6 8 0Z" fill="#33463d"/><path d="M0 5V105" stroke="#6d8b97" stroke-opacity=".4" stroke-width="1"/></g>
@@ -1255,7 +1255,7 @@
     <path d="M53 -197C59 -195 62 -190 60 -186C56 -188 53 -192 52 -196Z" fill="#ae9b78"/>
     
   </g></svg></g>
-<g transform="translate(824 1070)"><rect width="160" height="150" rx="16" fill="#0e131c" stroke="#232c3b"/><svg x="0" y="0" width="160" height="128" viewBox="-42 -262 124 108"><g transform="rotate(0 0 0)">
+<g transform="translate(824 1070)"><rect width="160" height="150" rx="16" fill="#1d1847" stroke="#3a3470"/><svg x="0" y="0" width="160" height="128" viewBox="-42 -262 124 108"><g transform="rotate(0 0 0)">
     
     <g transform="translate(-34 -52) rotate(22)">
     <g transform="translate(-3 0) rotate(16)"><path d="M-8 0C-10 33.6 -7.2 87.36 0 112C7.2 87.36 10 33.6 8 0Z" fill="#38475b"/><path d="M0 5V105" stroke="#7085a6" stroke-opacity=".4" stroke-width="1"/></g>
@@ -1292,8 +1292,8 @@
     <path d="M67 -205C71 -199 71 -191 67 -185" fill="none" stroke="#ae9b78" stroke-width="1.6" stroke-linecap="round"/>
     <path d="M53 -197C59 -195 62 -190 60 -186C56 -188 53 -192 52 -196Z" fill="#ae9b78"/>
     
-  </g></svg><text x="80" y="170" text-anchor="middle" font-size="13" fill="#7f8a99" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">playful</text></g>
-<g transform="translate(1010 900)"><rect width="160" height="150" rx="16" fill="#0e131c" stroke="#232c3b"/><svg x="0" y="0" width="160" height="128" viewBox="-42 -262 124 108"><g transform="rotate(0 0 0)">
+  </g></svg><text x="80" y="170" text-anchor="middle" font-size="13" fill="#b2a9d2" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">playful</text></g>
+<g transform="translate(1010 900)"><rect width="160" height="150" rx="16" fill="#1d1847" stroke="#3a3470"/><svg x="0" y="0" width="160" height="128" viewBox="-42 -262 124 108"><g transform="rotate(0 0 0)">
     
     <g transform="translate(-34 -52) rotate(22)">
     <g transform="translate(-3 0) rotate(16)"><path d="M-8 0C-10 33.6 -7.2 87.36 0 112C7.2 87.36 10 33.6 8 0Z" fill="#33463d"/><path d="M0 5V105" stroke="#6d8b97" stroke-opacity=".4" stroke-width="1"/></g>
@@ -1331,7 +1331,7 @@
     <path d="M53 -196C59 -193 62 -187 59 -181C55 -184 52 -189 51 -195Z" fill="#ae9b78"/><path d="M55 -193C58 -190 59 -187 58 -184" stroke="#8a6f74" stroke-width="2" stroke-linecap="round"/>
     
   </g></svg></g>
-<g transform="translate(1010 1070)"><rect width="160" height="150" rx="16" fill="#0e131c" stroke="#232c3b"/><svg x="0" y="0" width="160" height="128" viewBox="-42 -262 124 108"><g transform="rotate(0 0 0)">
+<g transform="translate(1010 1070)"><rect width="160" height="150" rx="16" fill="#1d1847" stroke="#3a3470"/><svg x="0" y="0" width="160" height="128" viewBox="-42 -262 124 108"><g transform="rotate(0 0 0)">
     
     <g transform="translate(-34 -52) rotate(22)">
     <g transform="translate(-3 0) rotate(16)"><path d="M-8 0C-10 33.6 -7.2 87.36 0 112C7.2 87.36 10 33.6 8 0Z" fill="#38475b"/><path d="M0 5V105" stroke="#7085a6" stroke-opacity=".4" stroke-width="1"/></g>
@@ -1368,8 +1368,8 @@
     <path d="M67 -205C71 -199 71 -191 67 -185" fill="none" stroke="#ae9b78" stroke-width="1.6" stroke-linecap="round"/>
     <path d="M53 -196C59 -193 62 -187 59 -181C55 -184 52 -189 51 -195Z" fill="#ae9b78"/><path d="M55 -193C58 -190 59 -187 58 -184" stroke="#8a6f74" stroke-width="2" stroke-linecap="round"/>
     
-  </g></svg><text x="80" y="170" text-anchor="middle" font-size="13" fill="#7f8a99" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">oh!</text></g>
-<g transform="translate(1196 900)"><rect width="160" height="150" rx="16" fill="#0e131c" stroke="#232c3b"/><svg x="0" y="0" width="160" height="128" viewBox="-42 -262 124 108"><g transform="rotate(0 0 0)">
+  </g></svg><text x="80" y="170" text-anchor="middle" font-size="13" fill="#b2a9d2" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">oh!</text></g>
+<g transform="translate(1196 900)"><rect width="160" height="150" rx="16" fill="#1d1847" stroke="#3a3470"/><svg x="0" y="0" width="160" height="128" viewBox="-42 -262 124 108"><g transform="rotate(0 0 0)">
     
     <g transform="translate(-34 -52) rotate(22)">
     <g transform="translate(-3 0) rotate(16)"><path d="M-8 0C-10 33.6 -7.2 87.36 0 112C7.2 87.36 10 33.6 8 0Z" fill="#33463d"/><path d="M0 5V105" stroke="#6d8b97" stroke-opacity=".4" stroke-width="1"/></g>
@@ -1407,7 +1407,7 @@
     <path d="M53 -197C59 -195 62 -190 60 -186C56 -188 53 -192 52 -196Z" fill="#ae9b78"/>
     
   </g></svg></g>
-<g transform="translate(1196 1070)"><rect width="160" height="150" rx="16" fill="#0e131c" stroke="#232c3b"/><svg x="0" y="0" width="160" height="128" viewBox="-42 -262 124 108"><g transform="rotate(0 0 0)">
+<g transform="translate(1196 1070)"><rect width="160" height="150" rx="16" fill="#1d1847" stroke="#3a3470"/><svg x="0" y="0" width="160" height="128" viewBox="-42 -262 124 108"><g transform="rotate(0 0 0)">
     
     <g transform="translate(-34 -52) rotate(22)">
     <g transform="translate(-3 0) rotate(16)"><path d="M-8 0C-10 33.6 -7.2 87.36 0 112C7.2 87.36 10 33.6 8 0Z" fill="#38475b"/><path d="M0 5V105" stroke="#7085a6" stroke-opacity=".4" stroke-width="1"/></g>
@@ -1444,8 +1444,8 @@
     <path d="M67 -205C71 -199 71 -191 67 -185" fill="none" stroke="#ae9b78" stroke-width="1.6" stroke-linecap="round"/>
     <path d="M53 -197C59 -195 62 -190 60 -186C56 -188 53 -192 52 -196Z" fill="#ae9b78"/>
     
-  </g></svg><text x="80" y="170" text-anchor="middle" font-size="13" fill="#7f8a99" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">dreamy</text></g>
-<g transform="translate(1382 900)"><rect width="160" height="150" rx="16" fill="#0e131c" stroke="#232c3b"/><svg x="0" y="0" width="160" height="128" viewBox="-42 -262 124 108"><g transform="rotate(0 0 0)">
+  </g></svg><text x="80" y="170" text-anchor="middle" font-size="13" fill="#b2a9d2" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">dreamy</text></g>
+<g transform="translate(1382 900)"><rect width="160" height="150" rx="16" fill="#1d1847" stroke="#3a3470"/><svg x="0" y="0" width="160" height="128" viewBox="-42 -262 124 108"><g transform="rotate(0 0 0)">
     
     <g transform="translate(-34 -52) rotate(22)">
     <g transform="translate(-3 0) rotate(16)"><path d="M-8 0C-10 33.6 -7.2 87.36 0 112C7.2 87.36 10 33.6 8 0Z" fill="#33463d"/><path d="M0 5V105" stroke="#6d8b97" stroke-opacity=".4" stroke-width="1"/></g>
@@ -1483,7 +1483,7 @@
     <path d="M53 -197C59 -195 62 -190 60 -186C56 -188 53 -192 52 -196Z" fill="#ae9b78"/>
     
   </g></svg></g>
-<g transform="translate(1382 1070)"><rect width="160" height="150" rx="16" fill="#0e131c" stroke="#232c3b"/><svg x="0" y="0" width="160" height="128" viewBox="-42 -262 124 108"><g transform="rotate(0 0 0)">
+<g transform="translate(1382 1070)"><rect width="160" height="150" rx="16" fill="#1d1847" stroke="#3a3470"/><svg x="0" y="0" width="160" height="128" viewBox="-42 -262 124 108"><g transform="rotate(0 0 0)">
     
     <g transform="translate(-34 -52) rotate(22)">
     <g transform="translate(-3 0) rotate(16)"><path d="M-8 0C-10 33.6 -7.2 87.36 0 112C7.2 87.36 10 33.6 8 0Z" fill="#38475b"/><path d="M0 5V105" stroke="#7085a6" stroke-opacity=".4" stroke-width="1"/></g>
@@ -1520,7 +1520,7 @@
     <path d="M67 -205C71 -199 71 -191 67 -185" fill="none" stroke="#ae9b78" stroke-width="1.6" stroke-linecap="round"/>
     <path d="M53 -197C59 -195 62 -190 60 -186C56 -188 53 -192 52 -196Z" fill="#ae9b78"/>
     
-  </g></svg><text x="80" y="170" text-anchor="middle" font-size="13" fill="#7f8a99" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">blissful</text></g>
-<text x="80" y="1285" font-size="13" font-weight="600" fill="#c4cbd4" letter-spacing=".12em" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">PALETTE</text>
-<g transform="translate(80 1300)"><rect width="104" height="40" rx="10" fill="#7c9c8c" stroke="#232c3b"/><text x="0" y="60" font-size="12" fill="#c4cbd4" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Lino</text><text x="0" y="76" font-size="11" fill="#7f8a99" font-family="ui-monospace, Menlo, Consolas, monospace">#7c9c8c</text></g><g transform="translate(204 1300)"><rect width="104" height="40" rx="10" fill="#a7c0b2" stroke="#232c3b"/><text x="0" y="60" font-size="12" fill="#c4cbd4" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Lino light</text><text x="0" y="76" font-size="11" fill="#7f8a99" font-family="ui-monospace, Menlo, Consolas, monospace">#a7c0b2</text></g><g transform="translate(328 1300)"><rect width="104" height="40" rx="10" fill="#55705f" stroke="#232c3b"/><text x="0" y="60" font-size="12" fill="#c4cbd4" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Lino shade</text><text x="0" y="76" font-size="11" fill="#7f8a99" font-family="ui-monospace, Menlo, Consolas, monospace">#55705f</text></g><g transform="translate(452 1300)"><rect width="104" height="40" rx="10" fill="#d9d3b9" stroke="#232c3b"/><text x="0" y="60" font-size="12" fill="#c4cbd4" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Lino mask</text><text x="0" y="76" font-size="11" fill="#7f8a99" font-family="ui-monospace, Menlo, Consolas, monospace">#d9d3b9</text></g><g transform="translate(576 1300)"><rect width="104" height="40" rx="10" fill="#8098b1" stroke="#232c3b"/><text x="0" y="60" font-size="12" fill="#c4cbd4" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Lua</text><text x="0" y="76" font-size="11" fill="#7f8a99" font-family="ui-monospace, Menlo, Consolas, monospace">#8098b1</text></g><g transform="translate(700 1300)"><rect width="104" height="40" rx="10" fill="#b3c4d6" stroke="#232c3b"/><text x="0" y="60" font-size="12" fill="#c4cbd4" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Lua light</text><text x="0" y="76" font-size="11" fill="#7f8a99" font-family="ui-monospace, Menlo, Consolas, monospace">#b3c4d6</text></g><g transform="translate(824 1300)"><rect width="104" height="40" rx="10" fill="#566b84" stroke="#232c3b"/><text x="0" y="60" font-size="12" fill="#c4cbd4" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Lua shade</text><text x="0" y="76" font-size="11" fill="#7f8a99" font-family="ui-monospace, Menlo, Consolas, monospace">#566b84</text></g><g transform="translate(948 1300)"><rect width="104" height="40" rx="10" fill="#e2e7ed" stroke="#232c3b"/><text x="0" y="60" font-size="12" fill="#c4cbd4" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Lua mask</text><text x="0" y="76" font-size="11" fill="#7f8a99" font-family="ui-monospace, Menlo, Consolas, monospace">#e2e7ed</text></g><g transform="translate(1072 1300)"><rect width="104" height="40" rx="10" fill="#dccdab" stroke="#232c3b"/><text x="0" y="60" font-size="12" fill="#c4cbd4" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Beak</text><text x="0" y="76" font-size="11" fill="#7f8a99" font-family="ui-monospace, Menlo, Consolas, monospace">#dccdab</text></g><g transform="translate(1196 1300)"><rect width="104" height="40" rx="10" fill="#8c86b2" stroke="#232c3b"/><text x="0" y="60" font-size="12" fill="#c4cbd4" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Cheek</text><text x="0" y="76" font-size="11" fill="#7f8a99" font-family="ui-monospace, Menlo, Consolas, monospace">#8c86b2</text></g><g transform="translate(1320 1300)"><rect width="104" height="40" rx="10" fill="#b4838b" stroke="#232c3b"/><text x="0" y="60" font-size="12" fill="#c4cbd4" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Rose</text><text x="0" y="76" font-size="11" fill="#7f8a99" font-family="ui-monospace, Menlo, Consolas, monospace">#b4838b</text></g><g transform="translate(1444 1300)"><rect width="104" height="40" rx="10" fill="#e3ebf1" stroke="#232c3b"/><text x="0" y="60" font-size="12" fill="#c4cbd4" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Rim light</text><text x="0" y="76" font-size="11" fill="#7f8a99" font-family="ui-monospace, Menlo, Consolas, monospace">#e3ebf1</text></g>
+  </g></svg><text x="80" y="170" text-anchor="middle" font-size="13" fill="#b2a9d2" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">blissful</text></g>
+<text x="80" y="1285" font-size="13" font-weight="600" fill="#f4e7da" letter-spacing=".12em" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">PALETTE</text>
+<g transform="translate(80 1300)"><rect width="104" height="40" rx="10" fill="#7c9c8c" stroke="#3a3470"/><text x="0" y="60" font-size="12" fill="#f4e7da" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Lino</text><text x="0" y="76" font-size="11" fill="#b2a9d2" font-family="ui-monospace, Menlo, Consolas, monospace">#7c9c8c</text></g><g transform="translate(204 1300)"><rect width="104" height="40" rx="10" fill="#a7c0b2" stroke="#3a3470"/><text x="0" y="60" font-size="12" fill="#f4e7da" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Lino light</text><text x="0" y="76" font-size="11" fill="#b2a9d2" font-family="ui-monospace, Menlo, Consolas, monospace">#a7c0b2</text></g><g transform="translate(328 1300)"><rect width="104" height="40" rx="10" fill="#55705f" stroke="#3a3470"/><text x="0" y="60" font-size="12" fill="#f4e7da" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Lino shade</text><text x="0" y="76" font-size="11" fill="#b2a9d2" font-family="ui-monospace, Menlo, Consolas, monospace">#55705f</text></g><g transform="translate(452 1300)"><rect width="104" height="40" rx="10" fill="#d9d3b9" stroke="#3a3470"/><text x="0" y="60" font-size="12" fill="#f4e7da" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Lino mask</text><text x="0" y="76" font-size="11" fill="#b2a9d2" font-family="ui-monospace, Menlo, Consolas, monospace">#d9d3b9</text></g><g transform="translate(576 1300)"><rect width="104" height="40" rx="10" fill="#8098b1" stroke="#3a3470"/><text x="0" y="60" font-size="12" fill="#f4e7da" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Lua</text><text x="0" y="76" font-size="11" fill="#b2a9d2" font-family="ui-monospace, Menlo, Consolas, monospace">#8098b1</text></g><g transform="translate(700 1300)"><rect width="104" height="40" rx="10" fill="#b3c4d6" stroke="#3a3470"/><text x="0" y="60" font-size="12" fill="#f4e7da" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Lua light</text><text x="0" y="76" font-size="11" fill="#b2a9d2" font-family="ui-monospace, Menlo, Consolas, monospace">#b3c4d6</text></g><g transform="translate(824 1300)"><rect width="104" height="40" rx="10" fill="#566b84" stroke="#3a3470"/><text x="0" y="60" font-size="12" fill="#f4e7da" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Lua shade</text><text x="0" y="76" font-size="11" fill="#b2a9d2" font-family="ui-monospace, Menlo, Consolas, monospace">#566b84</text></g><g transform="translate(948 1300)"><rect width="104" height="40" rx="10" fill="#e2e7ed" stroke="#3a3470"/><text x="0" y="60" font-size="12" fill="#f4e7da" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Lua mask</text><text x="0" y="76" font-size="11" fill="#b2a9d2" font-family="ui-monospace, Menlo, Consolas, monospace">#e2e7ed</text></g><g transform="translate(1072 1300)"><rect width="104" height="40" rx="10" fill="#dccdab" stroke="#3a3470"/><text x="0" y="60" font-size="12" fill="#f4e7da" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Beak</text><text x="0" y="76" font-size="11" fill="#b2a9d2" font-family="ui-monospace, Menlo, Consolas, monospace">#dccdab</text></g><g transform="translate(1196 1300)"><rect width="104" height="40" rx="10" fill="#8c86b2" stroke="#3a3470"/><text x="0" y="60" font-size="12" fill="#f4e7da" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Cheek</text><text x="0" y="76" font-size="11" fill="#b2a9d2" font-family="ui-monospace, Menlo, Consolas, monospace">#8c86b2</text></g><g transform="translate(1320 1300)"><rect width="104" height="40" rx="10" fill="#b4838b" stroke="#3a3470"/><text x="0" y="60" font-size="12" fill="#f4e7da" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Rose</text><text x="0" y="76" font-size="11" fill="#b2a9d2" font-family="ui-monospace, Menlo, Consolas, monospace">#b4838b</text></g><g transform="translate(1444 1300)"><rect width="104" height="40" rx="10" fill="#e3ebf1" stroke="#3a3470"/><text x="0" y="60" font-size="12" fill="#f4e7da" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Rim light</text><text x="0" y="76" font-size="11" fill="#b2a9d2" font-family="ui-monospace, Menlo, Consolas, monospace">#e3ebf1</text></g>
 </svg>
