@@ -2,7 +2,7 @@
 // one reactive store ($store.tt) and call the actions below (act.*). Rooms, media and cursors
 // live in host.js, guest.js and stage.js; nothing here talks to a server of ours.
 
-import { defineControls } from './controls.js';
+import { defineControls, nameSelectTriggers } from './controls.js';
 import { checkStun, STUN_SERVERS, buildIceServers, parseTurn } from '../core/ice.js';
 import { MAX_PEOPLE, cleanName } from '../core/room.js';
 import { resolvePhrase, resolveWord, splitPhrase, wordsFromLink } from '../core/words.js';
@@ -385,7 +385,9 @@ const act = {
     S.pageDraft = '';
   },
   setDropQuery(on) {
-    S.dropQuery = !!on;
+    // The switch also lets the native change event through, which carries no boolean.
+    if (typeof on !== 'boolean') return;
+    S.dropQuery = on;
     saveSettings();
   },
   stopOverlay() {
@@ -825,6 +827,7 @@ V.effect(() => {
 for (const tpl of document.querySelectorAll('template[data-late]')) tpl.replaceWith(tpl.content);
 defineControls(V);
 V.start();
+nameSelectTriggers();
 document.documentElement.classList.add('is-ready');
 if (joinFromLink) act.join();
 

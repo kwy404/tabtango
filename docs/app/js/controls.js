@@ -74,3 +74,19 @@ export function defineControls(V) {
     template: `<div class="tt-slider" role="slider" tabindex="0" :aria-label="label || null" :aria-valuemin="min" :aria-valuemax="max" :aria-valuenow="now" :data-dragging="dragging" @keydown="onKey" @pointerdown="onDown" @pointermove="onMove" @pointerup="onUp" @pointercancel="onUp"><span class="tt-slider-track"><span class="tt-slider-fill" :style="fillStyle"></span></span><span class="tt-slider-thumb" :style="thumbStyle"></span></div>`,
   });
 }
+
+/**
+ * v-select puts its aria-label on the host element, while the focusable trigger is a button inside
+ * it. Copy the name to the button, and keep it in step when the language changes.
+ */
+export function nameSelectTriggers(root = document) {
+  const sync = () => {
+    for (const host of root.querySelectorAll('v-select[aria-label]')) {
+      const button = host.querySelector('.v-select-trigger, button');
+      const name = host.getAttribute('aria-label');
+      if (button && name && button.getAttribute('aria-label') !== name) button.setAttribute('aria-label', name);
+    }
+  };
+  sync();
+  new MutationObserver(sync).observe(root.body || root, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-label'] });
+}
