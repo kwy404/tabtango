@@ -475,7 +475,8 @@ try {
     const r = el.getBoundingClientRect();
     el.dispatchEvent(new PointerEvent('pointerdown', { pointerType: 'touch', clientX: r.right - 4, clientY: r.bottom - 4, bubbles: true }));
   }, lastMsg);
-  await waitIn(guest, () => !!document.querySelector('.ctx-menu'), null, 5000);
+  // Wait for the message menu itself, not for any menu left from the step before.
+  await waitIn(guest, () => [...document.querySelectorAll('.ctx-menu [role^="menuitem"]')].some((x) => x.textContent.trim() === 'Reply'), null, 5000);
   await evalIn(guest, () => document.querySelector('.msg').dispatchEvent(new PointerEvent('pointerup', { pointerType: 'touch', bubbles: true })));
   const msgItems = await menuItems(guest);
   ok(['Copy', 'Reply', 'React'].every((x) => msgItems[0].items.includes(x)), `message menu (${JSON.stringify(msgItems)})`);
