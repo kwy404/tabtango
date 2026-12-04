@@ -10,8 +10,11 @@
 <p align="center">
   <a href="https://kwy404.github.io/tabtango/app/"><b>Open the app</b></a> &middot;
   <a href="https://kwy404.github.io/tabtango/">Website</a> &middot;
-  <a href="https://kwy404.github.io/tabtango/#download">Get the extension</a> &middot;
-  <a href="i18n/README.pt-BR.md">Leia em Português</a>
+  <a href="https://kwy404.github.io/tabtango/#download">Get the extension</a>
+</p>
+
+<p align="center">
+  <b>English</b> &middot; <a href="i18n/README.pt-BR.md">Português</a> &middot; <a href="i18n/README.es.md">Español</a> &middot; <a href="i18n/README.ja.md">日本語</a>
 </p>
 
 Share one browser tab with up to four friends. They watch it live with its sound, talk with you, chat, and point at it with their own colored cursors. Everything goes straight between browsers over WebRTC: no account, no install, no server of ours.
@@ -28,6 +31,8 @@ Share one browser tab with up to four friends. They watch it live with its sound
 
 ## What you get
 
+The [website](https://kwy404.github.io/tabtango/) has a practice floor where you can try the pointer layer with three pretend guests before you open the app.
+
 | | |
 | --- | --- |
 | <img src="assets/icons/light/share-tab.svg" width="28" alt=""> **Tab sharing with sound** | A browser tab (or a window or screen) at up to 1080p and 30 frames per second. |
@@ -38,7 +43,7 @@ Share one browser tab with up to four friends. They watch it live with its sound
 | <img src="assets/icons/light/people.svg" width="28" alt=""> **Cameras and device pickers** | Up to five small cameras next to the stage. Mute, camera off, and a picker for microphone, camera and speaker (where the browser allows it) that works mid call. |
 | <img src="assets/icons/light/spotlight.svg" width="28" alt=""> **A right click menu** | Right click, long press or Shift+F10: point here, follow someone's pointer with a zoomed view, copy the page link, set a person's volume or mute them for you, make someone the driver, copy, reply and react. |
 | <img src="assets/icons/light/follow.svg" width="28" alt=""> **Follow me** | Send the page you are on; guests open it in their own browser. |
-| <img src="assets/icons/light/install.svg" width="28" alt=""> **Installable, two languages** | A PWA in English and Portuguese, with a guest view made for phones. |
+| <img src="assets/icons/light/install.svg" width="28" alt=""> **Installable, four languages** | A PWA in English, Portuguese, Spanish and Japanese, with a guest view made for phones. Its pickers, switches and sliders are Voodoo.js components, so they look the same in every browser. |
 
 ## The optional extension
 
@@ -98,7 +103,7 @@ npm run e2e            # two browser profiles, fake media, a shared test tab
 npm run lint && npm run rules
 ```
 
-`src/` holds the shared modules; `npm run core` copies them to `docs/app/core/` and the cursor module to the extension. `npm run pack:extension` builds the zip, `npm run site` the landing page, `npm run art` the art.
+`src/` holds the shared modules; `npm run core` copies them to `docs/app/core/` and the cursor module to the extension. `npm run pack:extension` builds the zip, `npm run site` the website in four languages (`npm run site:check` checks the strings, the pages and every link), `npm run art` the art.
 
 <p align="center">
   <picture>
@@ -109,7 +114,7 @@ npm run lint && npm run rules
 
 ## Author
 
-Made by Alexandre Kohler: [GitHub](https://github.com/kwy404) and [LinkedIn](https://www.linkedin.com/in/alexandre-silva-173687256/). The site is built with [Monsoon](https://kwy404.github.io/monsoon/) and its interactive parts with [Voodoo.js](https://kwy404.github.io/Voodoo.js/).
+Made by Alexandre Kohler: [GitHub](https://github.com/kwy404) and [LinkedIn](https://www.linkedin.com/in/alexandre-silva-173687256/). The site and the app are built with [Monsoon](https://kwy404.github.io/monsoon/), [Voodoo.js](https://kwy404.github.io/Voodoo.js/) and [glyphfox](https://kwy404.github.io/glyphfox/).
 
 More from kwy404: [Monsoon](https://kwy404.github.io/monsoon/), [Voodoo.js](https://kwy404.github.io/Voodoo.js/), [kastor](https://kwy404.github.io/kastor/), [fontsketch](https://kwy404.github.io/fontsketch/), [filefinch](https://kwy404.github.io/filefinch/), [howlden](https://kwy404.github.io/howlden/), [installkite](https://kwy404.github.io/installkite/), [a11ymedic](https://kwy404.github.io/a11ymedic/), [cookieowl](https://kwy404.github.io/cookieowl/).
 

@@ -10,11 +10,16 @@
 <p align="center">
   <a href="https://kwy404.github.io/tabtango/app/"><b>Abrir o app</b></a> &middot;
   <a href="https://kwy404.github.io/tabtango/pt/">Site</a> &middot;
-  <a href="https://kwy404.github.io/tabtango/pt/#download">Baixar a extensão</a> &middot;
-  <a href="../README.md">Read in English</a>
+  <a href="https://kwy404.github.io/tabtango/pt/#download">Baixar a extensão</a>
+</p>
+
+<p align="center">
+  <a href="../README.md">English</a> &middot; <b>Português</b> &middot; <a href="README.es.md">Español</a> &middot; <a href="README.ja.md">日本語</a>
 </p>
 
 Compartilhe uma aba do navegador com até quatro amigos. Eles assistem ao vivo com o som, conversam com você, usam o chat e apontam com cursores coloridos. Tudo vai direto entre os navegadores por WebRTC: sem conta, sem instalar nada, sem servidor nosso.
+
+O [site](https://kwy404.github.io/tabtango/pt/) tem uma pista de treino para testar a camada de ponteiros com três convidados de mentira antes de abrir o app.
 
 ## Como funciona
 
@@ -35,9 +40,11 @@ Compartilhe uma aba do navegador com até quatro amigos. Eles assistem ao vivo c
 - **Chat com respostas, reações e "aponte aqui":** uma mensagem pode levar um ponto da aba que pisca em todas as telas.
 - **Câmeras, mudo, câmera desligada e escolha de microfone, câmera e alto-falante** (onde o navegador deixa), que valem no meio da chamada.
 - **Menu do botão direito**, toque longo ou Shift+F10: apontar aqui, seguir o ponteiro de alguém com zoom, copiar o link da página, volume e silenciar só para você, tornar alguém condutor, copiar, responder e reagir. O condutor guia com o ponteiro em destaque; ninguém controla o navegador do anfitrião.
-- **Câmeras** em blocos ao lado do palco, **Siga-me** para enviar a página em que você está, **PWA** em português e inglês.
+- **Siga-me** para enviar a página em que você está, e um **PWA** em português, inglês, espanhol e japonês, com seletores, chaves e controles deslizantes feitos com Voodoo.js, iguais em qualquer navegador.
 
 ## A extensão opcional
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/illustrations/extension-dark.svg"><img src="../assets/illustrations/extension.svg" width="560" alt="A extensão desenha os cursores dos convidados na própria aba compartilhada"></picture></p>
 
 Uma página da web não consegue ver nem desenhar em outra aba. Sem a extensão, os cursores aparecem no app sobre a transmissão. Com ela, aparecem também na própria aba compartilhada.
 
@@ -69,6 +76,8 @@ npm test
 npm run e2e
 ```
 
+`npm run site:check` confere os textos nos quatro idiomas, as páginas e todos os links.
+
 ## Autor
 
-Feito por Alexandre Kohler: [GitHub](https://github.com/kwy404) e [LinkedIn](https://www.linkedin.com/in/alexandre-silva-173687256/). Licença [MIT](../LICENSE).
+Feito por Alexandre Kohler: [GitHub](https://github.com/kwy404) e [LinkedIn](https://www.linkedin.com/in/alexandre-silva-173687256/). O site e o app usam [Monsoon](https://kwy404.github.io/monsoon/), [Voodoo.js](https://kwy404.github.io/Voodoo.js/) e [glyphfox](https://kwy404.github.io/glyphfox/). Licença [MIT](../LICENSE).
