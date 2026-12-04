@@ -16,7 +16,7 @@ if (!executablePath) {
   process.exit(1);
 }
 const args = new Set(process.argv.slice(2));
-const context = await pw.chromium.launchPersistentContext(mkdtempSync(join(tmpdir(), 'tabtango-art-')), { executablePath, headless: true });
+const context = await pw.chromium.launchPersistentContext(mkdtempSync(join(tmpdir(), 'tabtango-art-')), { executablePath, headless: true, locale: 'en-US' });
 
 async function render(svgPath, out, w, h, { bg = 'transparent', wait = 150 } = {}) {
   const page = await context.newPage();
@@ -32,7 +32,6 @@ async function render(svgPath, out, w, h, { bg = 'transparent', wait = 150 } = {
 for (const size of [192, 512]) await render('assets/brand/mark.svg', `docs/app/icons/icon-${size}.png`, size, size);
 await render('docs/app/icons/maskable.svg', 'docs/app/icons/maskable-512.png', 512, 512);
 for (const size of [16, 32, 48, 128]) await render('assets/brand/mark.svg', `extension/icons/icon-${size}.png`, size, size);
-await render('assets/banner-dark.svg', 'assets/social-preview.png', 1280, 420, { bg: '#100d26', wait: 2600 });
 
 if (args.has('--previews')) {
   mkdirSync('assets/preview', { recursive: true });
