@@ -1,5 +1,7 @@
-// English and Portuguese strings for the app. t(key, vars) reads the language from the store,
-// so every { t('...') } in the page updates when the language changes.
+// English, Portuguese, Spanish and Japanese strings for the app. t(key, vars) reads the language
+// from the store, so every { t('...') } in the page updates when the language changes.
+import { ES } from './i18n-es.js';
+import { JA } from './i18n-ja.js';
 
 export const STRINGS = {
   en: {
@@ -460,9 +462,17 @@ export const STRINGS = {
     'reason.strict-nat': 'As duas redes bloqueiam conexões diretas. Adicione um servidor TURN nas configurações.',
     'reason.timeout': 'A conexão não abriu a tempo.',
   },
+  es: ES,
+  ja: JA,
 };
 
-export const LANGS = ['en', 'pt'];
+export const LANGS = ['en', 'pt', 'es', 'ja'];
+
+/** Each language's own name, for the language picker. */
+export const LANG_NAMES = { en: 'English', pt: 'Português', es: 'Español', ja: '日本語' };
+
+/** The BCP 47 tag for the page and for date formatting. */
+export const HTML_LANG = { en: 'en', pt: 'pt-BR', es: 'es', ja: 'ja' };
 
 /** The first language the browser prefers that the app has. */
 export function pickLanguage(saved, preferred = globalThis.navigator?.languages || []) {

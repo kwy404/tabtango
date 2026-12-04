@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { STRINGS, pickLanguage, translate } from '../docs/app/js/i18n.js';
+import { HTML_LANG, LANGS, LANG_NAMES, STRINGS, pickLanguage, translate } from '../docs/app/js/i18n.js';
 import { COPY } from '../scripts/site/copy.mjs';
 import { ZIP_PATH, buildZip, sha256, unzip } from '../scripts/pack-extension.mjs';
 
@@ -21,16 +21,28 @@ describe('generated files', () => {
 });
 
 describe('languages', () => {
-  it('has every app string in English and Portuguese', () => {
+  const others = ['pt', 'es', 'ja'];
+
+  it('has every app string in English, Portuguese, Spanish and Japanese', () => {
     const en = Object.keys(STRINGS.en).sort();
-    expect(Object.keys(STRINGS.pt).sort()).toEqual(en);
-    for (const key of en) expect(STRINGS.pt[key].trim().length).toBeGreaterThan(0);
+    expect(LANGS).toEqual(['en', ...others]);
+    for (const lang of others) {
+      expect(Object.keys(STRINGS[lang]).sort(), lang).toEqual(en);
+      for (const key of en) expect(STRINGS[lang][key].trim().length, `${lang} ${key}`).toBeGreaterThan(0);
+    }
   });
 
-  it('keeps the same placeholders in both languages', () => {
+  it('keeps the same placeholders in every language', () => {
     for (const key of Object.keys(STRINGS.en)) {
       const vars = (s) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
-      expect(vars(STRINGS.pt[key]), key).toEqual(vars(STRINGS.en[key]));
+      for (const lang of others) expect(vars(STRINGS[lang][key]), `${lang} ${key}`).toEqual(vars(STRINGS.en[key]));
+    }
+  });
+
+  it('names every language and gives it a page language tag', () => {
+    for (const lang of LANGS) {
+      expect(LANG_NAMES[lang], lang).toBeTypeOf('string');
+      expect(HTML_LANG[lang], lang).toBeTypeOf('string');
     }
   });
 
@@ -44,10 +56,14 @@ describe('languages', () => {
 
   it('fills variables and picks a language', () => {
     expect(translate('pt', 'room.count', { n: 3 })).toBe('3 de 5');
+    expect(translate('es', 'room.count', { n: 3 })).toBe('3 de 5');
+    expect(translate('ja', 'room.count', { n: 3 })).toBe('3 / 5');
     expect(translate('en', 'no.such.key')).toBe('no.such.key');
     expect(pickLanguage(undefined, ['pt-BR', 'en'])).toBe('pt');
     expect(pickLanguage(undefined, ['fr'])).toBe('en');
     expect(pickLanguage('en', ['pt-BR'])).toBe('en');
+    expect(pickLanguage(undefined, ['es-MX', 'en'])).toBe('es');
+    expect(pickLanguage(undefined, ['ja-JP'])).toBe('ja');
   });
 
   it('has the same landing copy structure in both languages', () => {
@@ -60,10 +76,10 @@ describe('landing and app pages', () => {
   const pt = read('docs/pt/index.html');
   const app = read('docs/app/index.html');
 
-  it('use Monsoon 0.2.0 and Voodoo.js 1.0.0', () => {
+  it('use Monsoon 0.2.1 and Voodoo.js 1.1.1', () => {
     for (const html of [en, pt, app]) {
-      expect(html).toContain('https://cdn.jsdelivr.net/npm/monsooncss@0.2.0/dist/monsoon.min.css');
-      expect(html).toContain('https://cdn.jsdelivr.net/npm/voodoojs@1.0.0/dist/voodoo.full.min.js');
+      expect(html).toContain('https://cdn.jsdelivr.net/npm/monsooncss@0.2.1/dist/monsoon.min.css');
+      expect(html).toContain('https://cdn.jsdelivr.net/npm/voodoojs@1.1.1/dist/voodoo.full.min.js');
     }
     expect(app).toMatch(/v-data|v-show|v-for/);
   });
@@ -129,10 +145,13 @@ describe('extension package', () => {
     expect(manifest.web_accessible_resources).toBeUndefined();
   });
 
-  it('has its messages in English and Portuguese', () => {
+  it('has its messages in English, Portuguese, Spanish and Japanese', () => {
     const en = JSON.parse(read('extension/_locales/en/messages.json'));
-    const pt = JSON.parse(read('extension/_locales/pt_BR/messages.json'));
-    expect(Object.keys(pt).sort()).toEqual(Object.keys(en).sort());
+    for (const folder of ['pt_BR', 'es', 'ja']) {
+      const other = JSON.parse(read(`extension/_locales/${folder}/messages.json`));
+      expect(Object.keys(other).sort(), folder).toEqual(Object.keys(en).sort());
+      for (const [key, m] of Object.entries(other)) expect(m.message.trim().length, `${folder} ${key}`).toBeGreaterThan(0);
+    }
     const html = read('extension/popup.html');
     for (const m of html.matchAll(/data-i18n="(\w+)"/g)) expect(en[m[1]], m[1]).toBeDefined();
   });

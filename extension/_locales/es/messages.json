@@ -1,0 +1,59 @@
+{
+  "extName": {
+    "message": "tabtango"
+  },
+  "extDescription": {
+    "message": "Muestra los cursores y los clics de tus invitados en la pestaña que compartes en tabtango, y les envía la página en la que estás."
+  },
+  "actionTitle": {
+    "message": "tabtango: mostrar a los invitados aquí"
+  },
+  "statusIdle": {
+    "message": "Todavía no se muestran cursores en ninguna pestaña."
+  },
+  "statusNoApp": {
+    "message": "Abre primero la aplicación tabtango y crea una sala."
+  },
+  "statusHere": {
+    "message": "Mostrando los cursores de los invitados en esta pestaña."
+  },
+  "statusElsewhere": {
+    "message": "Mostrando los cursores de los invitados en otra pestaña."
+  },
+  "useTab": {
+    "message": "Mostrar los cursores de los invitados en esta pestaña"
+  },
+  "useTabHint": {
+    "message": "Úsalo en la pestaña que compartes. La capa solo dibuja: no puede hacer clic ni escribir."
+  },
+  "stopTab": {
+    "message": "Dejar de mostrar los cursores"
+  },
+  "sendPage": {
+    "message": "Enviar esta página a los invitados"
+  },
+  "sendPageHint": {
+    "message": "Los invitados reciben la dirección y pueden abrirla en su propio navegador. tabtango te pregunta antes de enviarla."
+  },
+  "autoFollow": {
+    "message": "Seguirme entre páginas"
+  },
+  "autoFollowHint": {
+    "message": "Mantiene la capa y envía las direcciones nuevas cuando se carga una página. Tu navegador pide antes acceso a los sitios, y puedes desactivarlo aquí cuando quieras."
+  },
+  "notAPage": {
+    "message": "Esta pestaña no es una página web, así que no hay nada que mostrar ni enviar."
+  },
+  "noAccess": {
+    "message": "El navegador no permitió dibujar en esta pestaña. Pulsa el botón de tabtango en la propia pestaña e inténtalo de nuevo."
+  },
+  "usingTab": {
+    "message": "Listo. Los cursores de los invitados aparecen aquí a medida que se mueven."
+  },
+  "pageSent": {
+    "message": "Enviada a la aplicación. Confírmala allí para compartirla con los invitados."
+  },
+  "noControl": {
+    "message": "Los invitados pueden señalar, pero nadie puede controlar tu navegador. Es a propósito."
+  }
+}

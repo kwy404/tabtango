@@ -54,7 +54,7 @@ html[data-theme='light'] {
   --shadow: 0 24px 50px -28px rgba(30, 27, 69, 0.4);
 }
 
-/* Opera GX and other forced dark modes: keep the chosen theme. */
+/* Forced dark modes in some browsers: keep the chosen theme. */
 :root { color-scheme: only light !important; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { color-scheme: only dark !important; } }
 :root[data-theme='light'], :root.light { color-scheme: only light !important; }

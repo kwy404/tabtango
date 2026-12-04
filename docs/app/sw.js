@@ -14,6 +14,8 @@ const SHELL = [
   'icons/icon-512.png',
   'js/main.js',
   'js/i18n.js',
+  'js/i18n-es.js',
+  'js/i18n-ja.js',
   'js/stage.js',
   'js/media.js',
   'js/host.js',

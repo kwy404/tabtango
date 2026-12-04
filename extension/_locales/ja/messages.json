@@ -1,0 +1,59 @@
+{
+  "extName": {
+    "message": "tabtango"
+  },
+  "extDescription": {
+    "message": "tabtango で共有しているタブに、ゲストのカーソルとクリックを表示し、いま開いているページをゲストに送ります。"
+  },
+  "actionTitle": {
+    "message": "tabtango: ここにゲストを表示"
+  },
+  "statusIdle": {
+    "message": "まだどのタブにもカーソルを表示していません。"
+  },
+  "statusNoApp": {
+    "message": "先に tabtango アプリを開いて、ルームをつくってください。"
+  },
+  "statusHere": {
+    "message": "このタブにゲストのカーソルを表示しています。"
+  },
+  "statusElsewhere": {
+    "message": "別のタブにゲストのカーソルを表示しています。"
+  },
+  "useTab": {
+    "message": "このタブにゲストのカーソルを表示"
+  },
+  "useTabHint": {
+    "message": "共有しているタブで使ってください。レイヤーは描画するだけで、クリックや入力はできません。"
+  },
+  "stopTab": {
+    "message": "カーソルの表示をやめる"
+  },
+  "sendPage": {
+    "message": "このページをゲストに送る"
+  },
+  "sendPageHint": {
+    "message": "ゲストにアドレスが届き、自分のブラウザーで開けます。送る前に tabtango が確認します。"
+  },
+  "autoFollow": {
+    "message": "ページをまたいで追従"
+  },
+  "autoFollowHint": {
+    "message": "ページの読み込み後もレイヤーを保ち、新しいアドレスを送ります。ブラウザーが先にサイトへのアクセスを尋ね、ここからいつでもオフにできます。"
+  },
+  "notAPage": {
+    "message": "このタブはウェブページではないため、表示するものも送るものもありません。"
+  },
+  "noAccess": {
+    "message": "ブラウザーがこのタブへの描画を許可しませんでした。そのタブ自体で tabtango のボタンを押して、もう一度お試しください。"
+  },
+  "usingTab": {
+    "message": "完了です。ゲストのカーソルが動くとここに表示されます。"
+  },
+  "pageSent": {
+    "message": "アプリに送りました。ゲストと共有するには、アプリで確認してください。"
+  },
+  "noControl": {
+    "message": "ゲストは指さしできますが、あなたのブラウザーを操作できる人はいません。意図した仕様です。"
+  }
+}

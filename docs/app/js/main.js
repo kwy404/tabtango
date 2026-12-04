@@ -9,7 +9,7 @@ import { resolvePhrase, resolveWord, splitPhrase, wordsFromLink } from '../core/
 import { ExtensionClient } from './ext.js';
 import { GuestRoom } from './guest.js';
 import { HostRoom } from './host.js';
-import { LANGS, pickLanguage, translate } from './i18n.js';
+import { HTML_LANG, LANGS, LANG_NAMES, pickLanguage, translate } from './i18n.js';
 import { hasReacted } from './chat.js';
 import { AudioSinks, canShareTab } from './media.js';
 import { ContextMenu, attachContextMenus } from './menu.js';
@@ -623,7 +623,7 @@ const act = {
   },
   setLang(l) {
     if (LANGS.includes(l)) S.lang = l;
-    document.documentElement.lang = S.lang === 'pt' ? 'pt-BR' : 'en';
+    document.documentElement.lang = HTML_LANG[S.lang] || 'en';
     saveSettings();
   },
   saveTurn() {
@@ -672,14 +672,13 @@ const act = {
 
 // Options for the ready-made v-select components. An empty value means nothing chosen there, but
 // "" is a real choice for a device (the system default), so devices travel as "d:<id>".
-const LANG_NAMES = { en: 'English', pt: 'Português' };
 V.config.globals.langOptions = LANGS.map((code) => ({ value: code, label: LANG_NAMES[code] || code }));
 V.config.globals.deviceOptions = (list, fallback) => [{ value: 'd:', label: fallback }, ...(list || []).map((d) => ({ value: `d:${d.id}`, label: d.label }))];
 V.config.globals.deviceValue = (id) => `d:${id || ''}`;
 V.config.globals.fromDevice = (v) => String(v ?? '').replace(/^d:/, '');
 V.config.globals.t = t;
 V.config.globals.act = act;
-V.config.globals.fmtTime = (at) => new Date(at).toLocaleTimeString(S.lang === 'pt' ? 'pt-BR' : 'en', { hour: '2-digit', minute: '2-digit' });
+V.config.globals.fmtTime = (at) => new Date(at).toLocaleTimeString(HTML_LANG[S.lang] || 'en', { hour: '2-digit', minute: '2-digit' });
 
 // Dialogs follow the store.
 V.effect(() => {
@@ -694,8 +693,17 @@ V.effect(() => {
 });
 $('#invite-dialog').addEventListener('close', () => (S.inviteOpen = false));
 $('#settings-dialog').addEventListener('close', () => (S.settingsOpen = false));
+// The Japanese fonts load only for people who use the app in Japanese.
+const JA_FONTS = 'https://fonts.googleapis.com/css2?family=Zen+Antique&family=Zen+Maru+Gothic:wght@400;500;700&display=swap';
+function loadJapaneseFonts() {
+  if (document.querySelector('link[data-ja-fonts]')) return;
+  const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: JA_FONTS });
+  link.dataset.jaFonts = '';
+  document.head.append(link);
+}
 V.effect(() => {
-  document.documentElement.lang = S.lang === 'pt' ? 'pt-BR' : 'en';
+  if (S.lang === 'ja') loadJapaneseFonts();
+  document.documentElement.lang = HTML_LANG[S.lang] || 'en';
   document.title = S.screen === 'room' ? `tabtango (${S.count}/${MAX_PEOPLE})` : 'tabtango';
 });
 
