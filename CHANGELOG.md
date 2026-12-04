@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.0 (2026-12-04)
+
+Spanish and Japanese, controls that look the same in every browser, and a new website.
+
+- The app and the extension now speak four languages: English, Portuguese, Spanish and Japanese. The language shows as a listbox of the four names (in the header and in Settings), and Japanese loads its fonts only when chosen. The extension has Spanish and Japanese messages for its popup.
+- Microphone, camera, speaker and language pickers, the "drop the page query" switch and the cursor smoothing slider are now Voodoo.js components, so they no longer change with the browser. They work with the keyboard (arrows, Page Up and Down, Home, End) and name themselves for screen readers.
+- Fixed: turning the "drop the page query" switch on did not stick, because the native change event also reached it.
+- New look for the app: a dance manual palette in light and dark, a display face for headings, and light and dark that stay put when a browser forces dark mode on pages.
+- A new website in English, Portuguese, Spanish and Japanese with a practice floor where you try the pointer layer with three pretend guests, a checksum you can copy for the extension download, and a plain list of limits and permissions. It sets hreflang, canonical addresses, a sitemap with alternates and a page for missing addresses.
+- Redrawn art: banners, illustrations, icons and the parakeets as printed plates, in a light and a dark version.
+- The READMEs exist in four languages.
+- New checks: the website strings of all four languages must match, with search friendly titles, and every link, image and SVG file is verified.
+
 ## 0.1.0
 
 First release.
