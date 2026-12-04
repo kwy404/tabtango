@@ -1,7 +1,7 @@
 // Camera tiles: one small video per person whose camera is on, with a name tag in their seat
 // color. Your own tile is mirrored, like a mirror. The container is left alone by Voodoo.js.
 
-import { colorForSlot } from '../core/cursor.js?v=236806b4a3';
+import { colorForSlot } from '../core/cursor.js?v=ab6bcb87d9';
 
 export class Tiles {
   constructor(root) {

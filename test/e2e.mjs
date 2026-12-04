@@ -1,15 +1,16 @@
 // End to end test in a real browser: two separate browser profiles (fresh --user-data-dir each),
 // fake camera and microphone, the site served under /tabtango/ like on its host.
 //   1. The host starts a room and shares a test tab (a page titled "tabtango test stage").
-//   2. The guest types the six words; both screens show the same six confirmation words and the
-//      host lets the guest in.
+//   2. The guest pastes the six words and is in the room: no confirmation words, nothing for the
+//      host to approve. A watcher on every page fails the run if any such prompt ever appears.
 //   3. The guest receives video frames of the tab (getStats: frames decoded keep rising).
 //   4. The guest's pointer moves and clicks over the stage; the host receives the cursor packets
 //      and draws the guest's cursor at the same normalized spot, with a click ripple.
 //   5. The host's pointer reaches the guest, chat goes both ways, the guest's voice reaches the
 //      host, mute, camera off and the device pickers work, and a page sent with "follow me" arrives.
 //   6. The same invite three ways: the first guest pastes the six words, a second guest opens the
-//      invite link, a third reads the QR code off the host's screen. All three reach the same room.
+//      invite link, a third reads the QR code off the host's screen. All three reach the same room,
+//      and three people are connected at once without a single prompt.
 //   7. Leaving updates the room.
 // Pairing runs through a local MQTT broker (test/local-broker.mjs). E2E_LIVE=1 uses the public ones.
 //
@@ -81,6 +82,15 @@ async function person(name, extraArgs = [], { fakeUi = true, viewport = { width:
   await context.addInitScript(
     ([brokerUrl, n]) => {
       if (!localStorage.getItem('tabtango:settings')) localStorage.setItem('tabtango:settings', JSON.stringify({ lang: 'en', name: n, brokers: brokerUrl ? [brokerUrl] : [] }));
+      // Record any confirmation or approval prompt that ever appears in the page.
+      window.__prompts = [];
+      const look = () => {
+        for (const el of document.querySelectorAll('.confirm-words, .door-guest, .let-in')) window.__prompts.push(el.className);
+      };
+      addEventListener('DOMContentLoaded', () => {
+        look();
+        new MutationObserver(look).observe(document.documentElement, { childList: true, subtree: true });
+      });
     },
     [broker?.url || '', name],
   );
@@ -133,16 +143,18 @@ async function readQr(p, selector) {
   return jsQR(Uint8ClampedArray.from(img.px), img.w, img.h)?.data ?? null;
 }
 
-/** Lets in the guest waiting at the door after checking that both sides show the same words. */
-async function letIn(g, count) {
-  await g.page.waitForSelector('.joining .confirm-words li', { timeout: 120000 });
-  const mine = await g.page.getAttribute('.joining .confirm-words', 'data-words');
-  const sel = `.door-guest:has(b:text-is("${g.name}"))`;
-  await host.page.waitForSelector(`${sel} .confirm-words li`, { timeout: 30000 });
-  ok((await host.page.getAttribute(`${sel} .confirm-words`, 'data-words')) === mine, `${g.name}: confirmation words match`);
-  await host.page.click(`${sel} .let-in`);
-  await waitIn(g, () => window.tabtango.S.screen === 'room' && window.tabtango.S.admitted);
+/** Fails when a page ever showed a confirmation or approval prompt. */
+async function noPrompts(p) {
+  const seen = await evalIn(p, () => window.__prompts);
+  ok(seen.length === 0, `${p.name} never saw a confirmation prompt (${seen.join(', ')})`);
+}
+
+/** Waits for a guest who came with the words to be in the room, with nobody pressing anything. */
+async function arrives(g, count) {
+  await waitIn(g, () => window.tabtango.S.screen === 'room' && window.tabtango.S.admitted, null, 120000);
   await waitIn(host, (n) => window.tabtango.S.people.length === n, count);
+  await noPrompts(g);
+  await noPrompts(host);
 }
 
 /** Client point on a stage layer for normalized frame coordinates (the same math as the app). */
@@ -185,7 +197,7 @@ try {
   });
   log(`host shares a tab (surface: ${capture.surface || 'unknown'}, label: ${capture.label})`);
 
-  // 2. Six words, confirmation words, let in.
+  // 2. Six words, and the guest is in.
   await host.page.click('#invite');
   await host.page.waitForSelector('.invite-words li', { timeout: 30000 });
   const words = (await host.page.getAttribute('.invite-words', 'data-words')).split(' ');
@@ -207,19 +219,8 @@ try {
   const boxes = await evalIn(guest, () => [0, 1, 2, 3, 4, 5].map((i) => document.getElementById(`word-${i}`).value));
   ok(boxes.join(' ') === words.join(' '), `a pasted phrase spreads one word per box (${boxes.join(' | ')})`);
   log('the guest pastes the whole phrase into the first box: one word per box, and it joins');
-  await guest.page.waitForSelector('.joining .confirm-words li', { timeout: 60000 });
-  const guestConfirm = await guest.page.getAttribute('.joining .confirm-words', 'data-words');
-  await host.page.waitForSelector('.door-guest .confirm-words li', { timeout: 30000 });
-  const hostConfirm = await host.page.getAttribute('.door-guest .confirm-words', 'data-words');
-  ok(guestConfirm && guestConfirm.split(' ').length === 6, 'guest shows six confirmation words');
-  ok(guestConfirm === hostConfirm, `confirmation words match (${guestConfirm} / ${hostConfirm})`);
-  ok(guestConfirm !== words.join(' '), 'confirmation words differ from the invite words');
-  log(`both screens show the same confirmation words: ${guestConfirm}`);
-  await shot(guest, 'guest-confirm.png');
-  await host.page.click('.door-guest .let-in');
-  await waitIn(guest, () => window.tabtango.S.screen === 'room' && window.tabtango.S.admitted);
-  await waitIn(host, () => window.tabtango.S.people.length === 2);
-  log('host lets the guest in; the room has 2 people');
+  await arrives(guest, 2);
+  log('the guest is in the room with nothing to confirm and nothing for the host to press; the room has 2 people');
 
   // 3. Video frames reach the guest.
   await waitIn(guest, () => window.tabtango.S.stage.live && document.querySelector('#stage video').videoWidth > 0, null, 30000);
@@ -513,9 +514,10 @@ try {
   const linkGuest = await person('Caio', [], { url: liveLink });
   extra.push(linkGuest);
   ok(!(await evalIn(linkGuest, () => location.hash)), 'the words are cleared from the address bar');
-  await letIn(linkGuest, 3);
+  await arrives(linkGuest, 3);
+  await waitIn(guest, () => window.tabtango.S.people.length === 3);
   const linkRoom = await evalIn(linkGuest, () => window.tabtango.S.roomName);
-  log('a second guest opens the invite link and goes straight to the door; the hash is cleared');
+  log('a second guest opens the invite link and is straight in; three people are connected and nobody saw a prompt');
   // To keep memory low the link guest leaves and closes its browser before the QR guest starts.
   await linkGuest.context.close();
   extra.length = 0;
@@ -527,7 +529,7 @@ try {
   const qrGuest = await person('Duda');
   extra.push(qrGuest);
   await qrGuest.page.goto(scanned);
-  await letIn(qrGuest, 3);
+  await arrives(qrGuest, 3);
   const rooms = [linkRoom, ...(await Promise.all([guest, qrGuest].map((g) => evalIn(g, () => window.tabtango.S.roomName))))];
   ok(rooms.every((r) => r && r === rooms[0]), `words, link and QR code reach the same room (${rooms.join(', ')})`);
   log('a third guest reads the QR code: words, link and QR code all reach the same room');
@@ -538,6 +540,8 @@ try {
   await waitIn(host, () => window.tabtango.S.people.length === 2, null, 20000);
   log('the first guest leaves and the host sees 2 people');
 
+  for (const p of [host, guest, qrGuest]) await noPrompts(p);
+  log('nobody ever saw a confirmation or approval prompt');
   const real = errors.filter((e) => !/favicon|ERR_INTERNET_DISCONNECTED|net::ERR/i.test(e));
   ok(real.length === 0, `no console errors:\n${real.join('\n')}`);
   log('no console errors');

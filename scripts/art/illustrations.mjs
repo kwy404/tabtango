@@ -74,7 +74,7 @@ ${guests}`;
   return card(T, 640, 400, body, { title: 'Share one browser tab: friends see it live, with its sound', css });
 }
 
-/** 2. Six words and a QR code, then six confirmation words on both screens. */
+/** 2. Six words, a QR code or a link, and the friend is in: nothing to confirm after. */
 export function sixWords(T) {
   const words = ['dance', 'rose', 'velvet', 'moon', 'silver', 'swing'];
   const css = `.tile { animation: rise .6s cubic-bezier(.2,.8,.2,1) both; }
@@ -94,15 +94,15 @@ ${words.map((_, i) => `.t${i} { animation-delay: ${0.15 * i}s; }`).join('\n')}
   const seed = [0x9b, 0x4e, 0xd3, 0x6a, 0xb5, 0x2c, 0xe7, 0x58, 0xa1, 0x3f, 0xc6, 0x71, 0x8d];
   for (let r = 0; r < 13; r++) for (let c = 0; c < 13; c++) if ((seed[r] >> (c % 8)) & 1 && !((r < 4 && c < 4) || (r < 4 && c > 8) || (r > 8 && c < 4))) qr += `M${c * 8} ${r * 8}h8v8h-8z`;
   const finder = (x, y) => `<rect x="${x}" y="${y}" width="28" height="28" rx="4" fill="none" stroke="#0b0f17" stroke-width="5"/><rect x="${x + 9}" y="${y + 9}" width="10" height="10" rx="2" fill="#0b0f17"/>`;
-  const body = `<text x="60" y="78" font-size="15" font-weight="650" fill="${T.text}" ${FONT}>Six words, or a QR code</text>
-<text x="60" y="96" font-size="12" fill="${T.mute}" ${FONT}>No link and no account</text>
+  const body = `<text x="60" y="78" font-size="15" font-weight="650" fill="${T.text}" ${FONT}>Six words, a QR code or a link</text>
+<text x="60" y="96" font-size="12" fill="${T.mute}" ${FONT}>No account and no check in</text>
 ${tiles}
 <g transform="translate(424 104)"><rect width="128" height="128" rx="14" fill="#fff" stroke="${T.line}"/><g transform="translate(12 12)">${finder(0, 0)}${finder(76, 0)}${finder(0, 76)}<path d="${qr}" fill="#0b0f17"/></g></g>
 <g transform="translate(60 268)"><rect width="492" height="78" rx="14" fill="${T.card}" stroke="${T.line}" stroke-width="1.5"/>
-<text x="18" y="30" font-size="12.5" font-weight="600" fill="${T.text}" ${FONT}>Both screens show the same six confirmation words</text>
-<text x="18" y="54" font-size="12" fill="${T.mute}" ${MONO}>echo  light  step  turn  floor  music</text>
+<text x="18" y="30" font-size="12.5" font-weight="600" fill="${T.text}" ${FONT}>Paste the words and you are in the room</text>
+<text x="18" y="54" font-size="12" fill="${T.mute}" ${FONT}>Nothing to read back, nobody to approve</text>
 <circle cx="452" cy="39" r="18" fill="none" stroke="${T.teal}" stroke-width="1.5"/><path class="ok" d="m443 39 6 6 12-12" fill="none" stroke="${T.teal}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>`;
-  return card(T, 612, 380, body, { title: 'Invite with six words or a QR code, then compare six confirmation words', css });
+  return card(T, 612, 380, body, { title: 'Invite with six words, a QR code or a link: paste them and you are in', css });
 }
 
 /** 3. The pointer layer: everyone's cursors, a laser trail and click ripples over the stream. */

@@ -48,7 +48,7 @@
     "figure": "Figure",
     "items": [
       ["Share a tab", "Start a room and pick the tab to show. Its sound comes along. The tab keeps working as usual for you.", "Share one browser tab: friends see it live, with its sound"],
-      ["Friends join three ways", "One button shows six words, a QR code and an invite link, all carrying the same words. Friends type the words, scan the code or open the link. You both compare six confirmation words, then you let them in.", "Invite with six words, a QR code or a link, then compare six confirmation words"],
+      ["Friends join three ways", "One button shows six words, a QR code and an invite link, all carrying the same words. Friends type or paste the words, scan the code or open the link, and they are in the room. Nothing to compare, nobody to approve.", "Invite with six words, a QR code or a link, and your friend is in"],
       ["Point, talk and follow", "Everyone sees everyone else's colored cursor, click ripples and a laser pointer over the stream. Talk through strong noise suppression, turn on cameras, chat, share a window or screen instead, and send the page you are on so friends can open it themselves.", "Everyone sees everyone else's colored cursor, click ripples and a laser pointer"]
     ]
   },
@@ -84,7 +84,7 @@
     "colExt": "With the extension",
     "app": [
       "Share a tab with its sound, or a window or screen",
-      "Invites by six words, QR code or link, confirmation words",
+      "Invites by six words, QR code or link, in one step",
       "Pointer layer in the app: cursors, ripples, laser",
       "Voice with noise suppression, cameras and text chat",
       "Send a page address to guests by hand"
@@ -160,7 +160,7 @@
     "title": "Straight between browsers",
     "items": [
       ["No server of ours", "The site is static files. Video, voice, chat and cursors go straight between browsers over WebRTC."],
-      ["Encrypted end to end", "Every connection is encrypted with DTLS. The six confirmation words come from both ends' certificates, so a stranger cannot slip in unnoticed."],
+      ["Encrypted end to end", "Every connection is encrypted with DTLS. The handshake travels sealed with a key made from the six words, so only someone holding the words can get in, and the relays see nothing but ciphertext."],
       ["No account, no tracking", "Pick a name and go. No sign up, no analytics, no ads. Your name and settings stay in your browser."]
     ]
   },
@@ -171,10 +171,10 @@
       ["Is tabtango free?", "Yes. It is free and open source under the MIT license."],
       ["How do I share one tab with sound?", "Start a room, press Share a tab, pick the tab in your browser's picker and keep the option to also share its audio switched on. Friends hear the tab and your voice."],
       ["How many people fit in a room?", "Five: you and four friends."],
-      ["Can friends join without installing anything?", "Yes. They open the invite link, type the six words or scan the QR code, and they are at the door. Nothing is installed. The extension is optional and only for the host."],
+      ["Can friends join without installing anything?", "Yes. They open the invite link, type the six words or scan the QR code, and they are in the room. Nothing is installed. The extension is optional and only for the host."],
       ["Can my friends click on my tab?", "No. They can point, ripple and laser, and you see it, but they cannot click, type or scroll in your browser. That is on purpose."],
       ["Do I need the extension?", "No. Without it, cursors show up in the app on top of the stream. The extension adds them to the real tab and offers the page you are on to send to guests."],
-      ["How do friends join?", "Three ways, all with the same six words: type them, scan the QR code with a phone camera, or open the invite link. The link keeps the words after the #, a part browsers never send to any server. The words last ten minutes, and both sides compare six confirmation words before you let anyone in."],
+      ["How do friends join?", "Three ways, all with the same six words: type them, scan the QR code with a phone camera, or open the invite link. The link keeps the words after the #, a part browsers never send to any server. The words last ten minutes, and whoever has them walks straight in, with no second check, so share them only with the people you mean."],
       ["Can we talk and see each other?", "Yes. Voice runs through a strong noise suppressor that works inside your browser, with a mic test. Cameras show as small tiles, and you can pick your microphone, camera and, where the browser allows it, your speaker."],
       ["Which browsers work?", "Hosting works in desktop browsers that can share a tab. Guests can use any current browser, including on a phone. The extension needs a browser that loads unpacked Manifest V3 extensions."],
       ["Does it work offline?", "The app installs and opens offline, but a room needs the internet to connect."]

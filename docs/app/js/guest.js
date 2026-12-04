@@ -1,15 +1,14 @@
-// The guest side of a room: knocks with the six words, answers the host's offer, shows the
-// confirmation words, then watches the shared tab, talks, chats and points.
+// The guest side of a room: knocks with the six words, answers the host's offer and is in the
+// room as soon as the connection opens, then watches the shared tab, talks, chats and points.
 
-import { randomId } from '../core/bytes.js?v=236806b4a3';
-import { colorForSlot, decodeCursor, encodeCursor } from '../core/cursor.js?v=236806b4a3';
-import { safeFollowUrl } from '../core/follow.js?v=236806b4a3';
-import { diagnose } from '../core/ice.js?v=236806b4a3';
-import { PeerLink } from '../core/link.js?v=236806b4a3';
-import { DoorKnocker } from '../core/pairing.js?v=236806b4a3';
-import { message, parseMessage } from '../core/room.js?v=236806b4a3';
-import { confirmWords } from '../core/words.js?v=236806b4a3';
-import { addChat, reactChat } from './chat.js?v=236806b4a3';
+import { randomId } from '../core/bytes.js?v=ab6bcb87d9';
+import { colorForSlot, decodeCursor, encodeCursor } from '../core/cursor.js?v=ab6bcb87d9';
+import { safeFollowUrl } from '../core/follow.js?v=ab6bcb87d9';
+import { diagnose } from '../core/ice.js?v=ab6bcb87d9';
+import { PeerLink } from '../core/link.js?v=ab6bcb87d9';
+import { DoorKnocker } from '../core/pairing.js?v=ab6bcb87d9';
+import { message, parseMessage } from '../core/room.js?v=ab6bcb87d9';
+import { addChat, reactChat } from './chat.js?v=ab6bcb87d9';
 
 export class GuestRoom {
   constructor({ S, stage, sinks, tiles, ice, brokers, toast, onEnd }) {
@@ -54,7 +53,6 @@ export class GuestRoom {
   async onOffer(m) {
     if (typeof m.sdp !== 'string') return;
     this.S.join.status = 'connecting';
-    this.nonce = String(m.nonce || '');
     this.S.roomName = String(m.room || '').slice(0, 40);
     const link = new PeerLink({ role: 'guest', iceServers: this.ice });
     this.link = link;
@@ -83,9 +81,6 @@ export class GuestRoom {
 
   onOpen() {
     this.knocker?.stop();
-    const [local, remote] = this.link.fingerprints();
-    this.S.join.confirm = confirmWords(local, remote, this.nonce);
-    this.S.join.status = 'confirm';
     this.link.send(message('hello', { name: this.S.name }));
     this.stage.sendPacket = (p) => this.slot !== null && this.S.admitted && this.link.sendCursor(encodeCursor({ ...p, slot: this.slot }));
     this.pinger = setInterval(() => this.ping(), 3000);
@@ -97,11 +92,10 @@ export class GuestRoom {
     const S = this.S;
     switch (m.t) {
       case 'welcome':
+        // The six words were the ticket: the host seats the guest and it is in the room.
         this.slot = m.slot;
         this.stage.mySlot = m.slot;
         S.mySlot = m.slot;
-        break;
-      case 'admitted':
         S.admitted = true;
         S.screen = 'room';
         this.attach();
@@ -140,7 +134,7 @@ export class GuestRoom {
         break;
       }
       case 'bye':
-        this.end(m.reason === 'ended' ? 'room.endedHost' : m.reason === 'removed' ? 'room.removed' : m.reason === 'turned-away' ? 'room.turnedAway' : m.reason === 'full' ? 'join.full' : 'room.lost');
+        this.end(m.reason === 'ended' ? 'room.endedHost' : m.reason === 'removed' ? 'room.removed' : m.reason === 'full' ? 'join.full' : 'room.lost');
         break;
       case 'pong':
         if (m.at) S.net.rtt = Math.max(0, Math.round(performance.now() - m.at));

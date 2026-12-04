@@ -2,20 +2,20 @@
 // one reactive store ($store.tt) and call the actions below (act.*). Rooms, media and cursors
 // live in host.js, guest.js and stage.js; nothing here talks to a server of ours.
 
-import { defineControls, nameSelectTriggers } from './controls.js?v=236806b4a3';
-import { checkStun, STUN_SERVERS, buildIceServers, parseTurn } from '../core/ice.js?v=236806b4a3';
-import { MAX_PEOPLE, cleanName } from '../core/room.js?v=236806b4a3';
-import { resolvePhrase, resolveWord, splitPhrase, wordsFromLink } from '../core/words.js?v=236806b4a3';
-import { ExtensionClient } from './ext.js?v=236806b4a3';
-import { GuestRoom } from './guest.js?v=236806b4a3';
-import { HostRoom } from './host.js?v=236806b4a3';
-import { HTML_LANG, LANGS, LANG_NAMES, pickLanguage, translate } from './i18n.js?v=236806b4a3';
-import { hasReacted } from './chat.js?v=236806b4a3';
-import { AudioSinks, canShareTab } from './media.js?v=236806b4a3';
-import { ContextMenu, attachContextMenus } from './menu.js?v=236806b4a3';
-import { Stage } from './stage.js?v=236806b4a3';
-import { Tiles } from './tiles.js?v=236806b4a3';
-import { NOISE_MODES, VoiceChain } from './voice.js?v=236806b4a3';
+import { defineControls, nameSelectTriggers } from './controls.js?v=ab6bcb87d9';
+import { checkStun, STUN_SERVERS, buildIceServers, parseTurn } from '../core/ice.js?v=ab6bcb87d9';
+import { MAX_PEOPLE, cleanName } from '../core/room.js?v=ab6bcb87d9';
+import { resolvePhrase, resolveWord, splitPhrase, wordsFromLink } from '../core/words.js?v=ab6bcb87d9';
+import { ExtensionClient } from './ext.js?v=ab6bcb87d9';
+import { GuestRoom } from './guest.js?v=ab6bcb87d9';
+import { HostRoom } from './host.js?v=ab6bcb87d9';
+import { HTML_LANG, LANGS, LANG_NAMES, pickLanguage, translate } from './i18n.js?v=ab6bcb87d9';
+import { hasReacted } from './chat.js?v=ab6bcb87d9';
+import { AudioSinks, canShareTab } from './media.js?v=ab6bcb87d9';
+import { ContextMenu, attachContextMenus } from './menu.js?v=ab6bcb87d9';
+import { Stage } from './stage.js?v=ab6bcb87d9';
+import { Tiles } from './tiles.js?v=ab6bcb87d9';
+import { NOISE_MODES, VoiceChain } from './voice.js?v=ab6bcb87d9';
 
 const V = window.V;
 const KEY = 'tabtango:settings';
@@ -47,12 +47,11 @@ const S = V.store('tt', {
   stun: { state: 'checking', answered: 0, total: STUN_SERVERS.length },
   canShare: canShareTab(),
   canScan: false,
-  join: { words: ['', '', '', '', '', ''], status: 'idle', error: '', errorVars: null, relays: 0, total: 0, confirm: [] },
+  join: { words: ['', '', '', '', '', ''], status: 'idle', error: '', errorVars: null, relays: 0, total: 0 },
   admitted: false,
   mySlot: null,
   invite: blankInvite(),
   inviteOpen: false,
-  waiting: [],
   people: [],
   count: 1,
   max: MAX_PEOPLE,
@@ -183,7 +182,6 @@ const appUrl = () => location.href.split('#')[0].split('?')[0];
 function resetRoom() {
   S.invite = blankInvite();
   S.inviteOpen = false;
-  S.waiting = [];
   S.people = [];
   S.count = 1;
   S.chat = [];
@@ -206,7 +204,6 @@ function resetRoom() {
   micPipe = null;
   S.admitted = false;
   S.mySlot = null;
-  S.join.confirm = [];
   S.join.status = 'idle';
   S.join.error = '';
   S.ext.matches = null;
@@ -354,12 +351,6 @@ const act = {
   },
   closeDoor() {
     host?.closeDoor();
-  },
-  admit(id) {
-    host?.admit(id);
-  },
-  turnAway(id) {
-    host?.turnAway(id);
   },
   removePerson(slot) {
     if (!host) return;
@@ -663,7 +654,7 @@ const act = {
     S.stun.state = r.ok ? 'ok' : 'fail';
   },
   async scan() {
-    const { scanWords } = await import('./scan.js?v=236806b4a3');
+    const { scanWords } = await import('./scan.js?v=ab6bcb87d9');
     const words = await scanWords(t);
     if (words) {
       S.join.words = words.slice(0, 6);

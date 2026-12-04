@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Geist+Mono:wght@400..600&family=Rozha+One&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.1/dist/monsoon.min.css">
-  <link rel="stylesheet" href="app.css?v=236806b4a3">
+  <link rel="stylesheet" href="app.css?v=ab6bcb87d9">
   <script>
     // Follows the system unless the person picked a theme before (Voodoo.js keeps the choice in voodoo:theme).
     (function () {
@@ -31,7 +31,7 @@
     })();
   </script>
   <script src="https://cdn.jsdelivr.net/npm/voodoojs@1.1.1/dist/voodoo.full.min.js" data-manual defer></script>
-  <script type="module" src="js/main.js?v=236806b4a3"></script>
+  <script type="module" src="js/main.js?v=ab6bcb87d9"></script>
 </head>
 <body class="tt">
   <svg width="0" height="0" class="sprite" aria-hidden="true">
@@ -163,7 +163,7 @@
 
     </section>
 
-    <!-- Joining: looking, connecting, confirmation words -->
+    <!-- Joining: looking, then connecting, then straight into the room -->
     <section class="joining" v-show="$store.tt.screen === 'joining'" aria-live="polite">
       <div class="join-card">
         <img class="join-art" src="../assets/brand/parakeets-head.svg" width="120" height="96" alt="">
@@ -173,14 +173,6 @@
         </div>
         <div v-show="$store.tt.join.status === 'connecting'">
           <h2><span class="spinner spinner-sm"></span> { t('join.connecting') }</h2>
-        </div>
-        <div class="confirm" v-show="$store.tt.join.status === 'confirm'">
-          <h2>{ t('join.checkTitle') }</h2>
-          <ol class="confirm-words" :data-words="$store.tt.join.confirm.join(' ')">
-            <li v-for="(w, i) in $store.tt.join.confirm" :key="i"><span>{ i + 1 }</span>{ w }</li>
-          </ol>
-          <p class="muted">{ t('join.checkHint') }</p>
-          <p class="waiting"><span class="spinner spinner-xs"></span> { t('join.waiting') }</p>
         </div>
         <div v-show="$store.tt.join.status === 'error'">
           <p class="alert alert-danger" role="alert">{ t($store.tt.join.error || 'room.lost') }</p>
@@ -262,7 +254,6 @@
       <aside class="side" aria-label="Room">
         <button id="invite" class="btn btn-primary btn-lg btn-block invite-btn" type="button" v-show="$store.tt.role === 'host'" @click="act.openInvite()">
           <svg class="ic"><use href="#i-invite"/></svg> { t('room.invite') }
-          <span class="badge badge-solid badge-warning" v-show="$store.tt.waiting.length">{ $store.tt.waiting.length }</span>
         </button>
 
         <div class="tabs-row" role="tablist">
@@ -281,7 +272,6 @@
               <button class="btn btn-ghost btn-xs" type="button" v-show="$store.tt.role === 'host' && !p.host" @click="act.removePerson(p.slot)">{ t('room.remove') }</button>
             </li>
           </ul>
-          <p class="muted small" v-show="$store.tt.role === 'host' && $store.tt.waiting.length">{ t('invite.atDoor') }: { $store.tt.waiting.map(w => w.name).join(', ') }</p>
           <button class="btn btn-ghost btn-sm leave" type="button" @click="act.leave()"><svg class="ic"><use href="#i-leave"/></svg> { $store.tt.role === 'host' ? t('room.end') : t('room.leave') }</button>
         </div>
 
@@ -378,21 +368,6 @@
             <button id="copy-link" class="btn btn-outline btn-sm" type="button" @click="act.copyInvite()"><svg class="ic"><use :href="$store.tt.invite.copied ? '#i-check' : '#i-copy'"/></svg> { $store.tt.invite.copied ? t('invite.copiedShort') : t('invite.copy') }</button>
           </div>
           <p class="muted small">{ t('invite.linkHint') }</p>
-        </div>
-      </div>
-
-      <div class="door" v-show="$store.tt.waiting.length">
-        <h3>{ t('invite.atDoor') }</h3>
-        <div class="door-guest" v-for="g in $store.tt.waiting" :key="g.id" :data-guest="g.id" :style="{ '--c': g.color }">
-          <p><span class="seat"></span> <b>{ g.name }</b></p>
-          <p class="muted small">{ t('invite.compare', { name: g.name }) }</p>
-          <ol class="confirm-words small-words" :data-words="g.words.join(' ')">
-            <li v-for="(w, i) in g.words" :key="i"><span>{ i + 1 }</span>{ w }</li>
-          </ol>
-          <div class="row">
-            <button class="btn btn-primary btn-sm let-in" type="button" @click="act.admit(g.id)"><svg class="ic"><use href="#i-check"/></svg> { t('invite.letIn') }</button>
-            <button class="btn btn-ghost btn-sm" type="button" @click="act.turnAway(g.id)"><svg class="ic"><use href="#i-x"/></svg> { t('invite.turnAway') }</button>
-          </div>
         </div>
       </div>
 

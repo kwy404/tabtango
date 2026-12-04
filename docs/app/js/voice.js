@@ -5,7 +5,7 @@
 //             spectral suppression and a voice gate. It is the default.
 // The mic test plays your processed voice back to you with a level meter.
 
-import { micConstraints, usesDenoise } from '../core/call.js?v=236806b4a3';
+import { micConstraints, usesDenoise } from '../core/call.js?v=ab6bcb87d9';
 
 export const NOISE_MODES = ['off', 'standard', 'strong'];
 
@@ -53,7 +53,7 @@ export class VoiceChain {
     const ctx = this.ensureContext();
     if (usesDenoise({ noiseMode }) && ctx?.audioWorklet && typeof AudioWorkletNode !== 'undefined') {
       try {
-        this.workletReady ??= ctx.audioWorklet.addModule(new URL('./denoise-worklet.js?v=236806b4a3', import.meta.url));
+        this.workletReady ??= ctx.audioWorklet.addModule(new URL('./denoise-worklet.js?v=ab6bcb87d9', import.meta.url));
         await this.workletReady;
         const src = ctx.createMediaStreamSource(raw);
         const node = new AudioWorkletNode(ctx, 'tabtango-denoise', { processorOptions: { sensitivity } });

@@ -42,9 +42,9 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Geist+Mono:wght@400..600&amp;family=Mynerve&amp;family=Rozha+One&amp;display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.1/dist/monsoon.min.css">
-<link rel="stylesheet" href="site.css?v=236806b4a3">
+<link rel="stylesheet" href="site.css?v=ab6bcb87d9">
 <script src="https://cdn.jsdelivr.net/npm/voodoojs@1.1.1/dist/voodoo.full.min.js" data-manual defer></script>
-<script type="module" src="site.js?v=236806b4a3"></script>
+<script type="module" src="site.js?v=ab6bcb87d9"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -116,7 +116,7 @@
       "name": "Can friends join without installing anything?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. They open the invite link, type the six words or scan the QR code, and they are at the door. Nothing is installed. The extension is optional and only for the host."
+        "text": "Yes. They open the invite link, type the six words or scan the QR code, and they are in the room. Nothing is installed. The extension is optional and only for the host."
       }
     },
     {
@@ -140,7 +140,7 @@
       "name": "How do friends join?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Three ways, all with the same six words: type them, scan the QR code with a phone camera, or open the invite link. The link keeps the words after the #, a part browsers never send to any server. The words last ten minutes, and both sides compare six confirmation words before you let anyone in."
+        "text": "Three ways, all with the same six words: type them, scan the QR code with a phone camera, or open the invite link. The link keeps the words after the #, a part browsers never send to any server. The words last ten minutes, and whoever has them walks straight in, with no second check, so share them only with the people you mean."
       }
     },
     {
@@ -236,8 +236,8 @@
     </li>
     <li class="tg-fig reveal">
       <div class="tg-fig-num" aria-hidden="true"><small>Figure</small><b>2</b></div>
-      <figure class="tg-plate tg-fig-plate"><img class="tg-only-light" src="assets/illustrations/six-words.svg" width="640" height="400" alt="Invite with six words, a QR code or a link, then compare six confirmation words" loading="lazy" decoding="async"><img class="tg-only-dark" src="assets/illustrations/six-words-dark.svg" width="640" height="400" alt="" loading="lazy" decoding="async"></figure>
-      <div class="tg-fig-copy"><h3>Friends join three ways</h3><p>One button shows six words, a QR code and an invite link, all carrying the same words. Friends type the words, scan the code or open the link. You both compare six confirmation words, then you let them in.</p></div>
+      <figure class="tg-plate tg-fig-plate"><img class="tg-only-light" src="assets/illustrations/six-words.svg" width="640" height="400" alt="Invite with six words, a QR code or a link, and your friend is in" loading="lazy" decoding="async"><img class="tg-only-dark" src="assets/illustrations/six-words-dark.svg" width="640" height="400" alt="" loading="lazy" decoding="async"></figure>
+      <div class="tg-fig-copy"><h3>Friends join three ways</h3><p>One button shows six words, a QR code and an invite link, all carrying the same words. Friends type or paste the words, scan the code or open the link, and they are in the room. Nothing to compare, nobody to approve.</p></div>
     </li>
     <li class="tg-fig reveal">
       <div class="tg-fig-num" aria-hidden="true"><small>Figure</small><b>3</b></div>
@@ -301,7 +301,7 @@
   <div class="tg-ledger reveal">
     <div class="tg-ledger-col">
       <h3><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-cursor"/></svg> The web app alone</h3>
-      <ul><li>Share a tab with its sound, or a window or screen</li><li>Invites by six words, QR code or link, confirmation words</li><li>Pointer layer in the app: cursors, ripples, laser</li><li>Voice with noise suppression, cameras and text chat</li><li>Send a page address to guests by hand</li></ul>
+      <ul><li>Share a tab with its sound, or a window or screen</li><li>Invites by six words, QR code or link, in one step</li><li>Pointer layer in the app: cursors, ripples, laser</li><li>Voice with noise suppression, cameras and text chat</li><li>Send a page address to guests by hand</li></ul>
     </div>
     <div class="tg-ledger-col tg-ledger-ext">
       <h3><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-puzzle"/></svg> With the extension</h3>
@@ -380,7 +380,7 @@
   </header>
   <ul class="tg-seals">
     <li class="reveal"><span class="tg-seal" aria-hidden="true"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-wifi"/></svg></span><h3>No server of ours</h3><p>The site is static files. Video, voice, chat and cursors go straight between browsers over WebRTC.</p></li>
-    <li class="reveal"><span class="tg-seal" aria-hidden="true"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg></span><h3>Encrypted end to end</h3><p>Every connection is encrypted with DTLS. The six confirmation words come from both ends' certificates, so a stranger cannot slip in unnoticed.</p></li>
+    <li class="reveal"><span class="tg-seal" aria-hidden="true"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg></span><h3>Encrypted end to end</h3><p>Every connection is encrypted with DTLS. The handshake travels sealed with a key made from the six words, so only someone holding the words can get in, and the relays see nothing but ciphertext.</p></li>
     <li class="reveal"><span class="tg-seal" aria-hidden="true"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-users"/></svg></span><h3>No account, no tracking</h3><p>Pick a name and go. No sign up, no analytics, no ads. Your name and settings stay in your browser.</p></li>
   </ul>
 </section>
@@ -405,7 +405,7 @@
     </div>
     <div class="tg-qa reveal" v-data="{ open: false }">
       <h3><button class="tg-q" type="button" id="faq-q-3" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-3" @click="open = !open"><span>Can friends join without installing anything?</span><svg class="tg-ic tg-chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button></h3>
-      <div class="tg-a" id="faq-a-3" role="region" aria-labelledby="faq-q-3" v-show="open"><p>Yes. They open the invite link, type the six words or scan the QR code, and they are at the door. Nothing is installed. The extension is optional and only for the host.</p></div>
+      <div class="tg-a" id="faq-a-3" role="region" aria-labelledby="faq-q-3" v-show="open"><p>Yes. They open the invite link, type the six words or scan the QR code, and they are in the room. Nothing is installed. The extension is optional and only for the host.</p></div>
     </div>
     <div class="tg-qa reveal" v-data="{ open: false }">
       <h3><button class="tg-q" type="button" id="faq-q-4" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-4" @click="open = !open"><span>Can my friends click on my tab?</span><svg class="tg-ic tg-chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button></h3>
@@ -417,7 +417,7 @@
     </div>
     <div class="tg-qa reveal" v-data="{ open: false }">
       <h3><button class="tg-q" type="button" id="faq-q-6" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-6" @click="open = !open"><span>How do friends join?</span><svg class="tg-ic tg-chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button></h3>
-      <div class="tg-a" id="faq-a-6" role="region" aria-labelledby="faq-q-6" v-show="open"><p>Three ways, all with the same six words: type them, scan the QR code with a phone camera, or open the invite link. The link keeps the words after the #, a part browsers never send to any server. The words last ten minutes, and both sides compare six confirmation words before you let anyone in.</p></div>
+      <div class="tg-a" id="faq-a-6" role="region" aria-labelledby="faq-q-6" v-show="open"><p>Three ways, all with the same six words: type them, scan the QR code with a phone camera, or open the invite link. The link keeps the words after the #, a part browsers never send to any server. The words last ten minutes, and whoever has them walks straight in, with no second check, so share them only with the people you mean.</p></div>
     </div>
     <div class="tg-qa reveal" v-data="{ open: false }">
       <h3><button class="tg-q" type="button" id="faq-q-7" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-7" @click="open = !open"><span>Can we talk and see each other?</span><svg class="tg-ic tg-chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button></h3>

@@ -1,17 +1,17 @@
-// The host side of a room: opens the door with six words, makes one connection per guest, lets
-// guests in after the confirmation words match, shares the tab and passes chat, cursors and
-// voices between everyone (the host is the hub of a star).
+// The host side of a room: opens the door with six words, makes one connection per guest, takes
+// every guest who came with the words straight into the room, shares the tab and passes chat,
+// cursors and voices between everyone (the host is the hub of a star).
 
-import { randomId } from '../core/bytes.js?v=236806b4a3';
-import { colorForSlot, decodeCursor, encodeCursor, withSlot } from '../core/cursor.js?v=236806b4a3';
-import { safeFollowUrl } from '../core/follow.js?v=236806b4a3';
-import { PeerLink, RELAY_SLOTS } from '../core/link.js?v=236806b4a3';
-import { RoomDoor } from '../core/pairing.js?v=236806b4a3';
-import { encodeQR, qrSvg } from '../core/qr.js?v=236806b4a3';
-import { BEFORE_ADMIT, FROM_GUEST, Roster, message, parseMessage } from '../core/room.js?v=236806b4a3';
-import { confirmWords, wordsLink } from '../core/words.js?v=236806b4a3';
-import { addChat, reactChat } from './chat.js?v=236806b4a3';
-import { captureTab } from './media.js?v=236806b4a3';
+import { randomId } from '../core/bytes.js?v=ab6bcb87d9';
+import { colorForSlot, decodeCursor, encodeCursor, withSlot } from '../core/cursor.js?v=ab6bcb87d9';
+import { safeFollowUrl } from '../core/follow.js?v=ab6bcb87d9';
+import { PeerLink, RELAY_SLOTS } from '../core/link.js?v=ab6bcb87d9';
+import { RoomDoor } from '../core/pairing.js?v=ab6bcb87d9';
+import { encodeQR, qrSvg } from '../core/qr.js?v=ab6bcb87d9';
+import { FROM_GUEST, Roster, message, parseMessage } from '../core/room.js?v=ab6bcb87d9';
+import { wordsLink } from '../core/words.js?v=ab6bcb87d9';
+import { addChat, reactChat } from './chat.js?v=ab6bcb87d9';
+import { captureTab } from './media.js?v=ab6bcb87d9';
 
 const HOST_ID = 'host';
 
@@ -28,7 +28,7 @@ export class HostRoom {
     this.toast = toast;
     this.appUrl = appUrl;
     this.roster = new Roster({ id: HOST_ID, name: S.name });
-    this.guests = new Map(); // guest id -> { id, link, nonce, person, voice, words, admitted }
+    this.guests = new Map(); // guest id -> { id, link, person, voice, inRoom }
     this.door = null;
     this.tab = null; // { stream, video, audio }
     this.mic = null;
@@ -88,15 +88,15 @@ export class HostRoom {
 
   async makeOffer(guestId) {
     const link = new PeerLink({ role: 'host', iceServers: this.ice });
-    const entry = { id: guestId, link, nonce: randomId(12), person: null, voice: null, words: [], admitted: false, name: '' };
+    const entry = { id: guestId, link, person: null, voice: null, inRoom: false, name: '' };
     this.guests.set(guestId, entry);
     this.wire(entry);
-    // Every media slot is in the offer already; the tab and voices are only attached with
-    // replaceTrack after the guest is let in.
+    // Every media slot is in the offer already; the tab and voices are attached with
+    // replaceTrack once the connection opens.
     const sdp = await link.offer();
     // A guest that knocked but never connected gives its seat back.
     setTimeout(() => !link.open && this.drop(entry, 'failed', true), 60000);
-    return { sdp, nonce: entry.nonce, room: this.S.name };
+    return { sdp, room: this.S.name };
   }
 
   async onAnswer({ guest, sdp, name }) {
@@ -118,13 +118,13 @@ export class HostRoom {
     link.on('track', ({ track, mid }) => {
       if (mid && mid === link.tx.voice.mid) {
         entry.voice = track;
-        if (entry.admitted) {
+        if (entry.inRoom) {
           this.sinks.play(`voice-${entry.id}`, track, entry.person?.slot ?? null);
           this.updateRelays();
         }
       } else if (mid && mid === link.tx.camera.mid) {
         entry.camTrack = track;
-        if (entry.admitted) {
+        if (entry.inRoom) {
           this.updateRelays();
           this.refreshTiles();
         }
@@ -143,43 +143,25 @@ export class HostRoom {
       return;
     }
     entry.person = person;
-    const [local, remote] = entry.link.fingerprints();
-    entry.words = confirmWords(local, remote, entry.nonce);
+    // The answer came sealed with the key from the six words: that was the ticket. The guest is
+    // in the room now, with nothing for anyone to confirm.
+    entry.inRoom = true;
     entry.link.send(message('welcome', { slot: person.slot, room: this.S.name }));
-    this.syncWaiting();
-    this.toast('toast.atDoor', { name: person.name });
-    this.S.inviteOpen = true;
+    this.enter(entry).catch(() => this.drop(entry, 'failed'));
   }
 
-  syncWaiting() {
-    this.S.waiting = [...this.guests.values()].filter((g) => g.person && !g.admitted).map((g) => ({ id: g.id, name: g.person.name, slot: g.person.slot, words: g.words, color: colorForSlot(g.person.slot) }));
-  }
-
-  async admit(id) {
-    const entry = this.guests.get(id);
-    if (!entry?.person || entry.admitted) return;
-    entry.admitted = true;
-    this.roster.admit(id);
-    entry.link.send(message('admitted'));
+  async enter(entry) {
     await entry.link.setTab(this.tab?.video, this.tab?.audio);
     await entry.link.setVoice(this.mic);
     await entry.link.setCamera(this.cam);
     if (entry.voice) this.sinks.play(`voice-${entry.id}`, entry.voice, entry.person?.slot ?? null);
     await this.updateRelays();
     this.sendStage(entry);
-    this.syncWaiting();
     this.syncPeople();
     this.toast('toast.joined', { name: entry.person.name });
-    if (!this.waitingCount()) this.S.inviteOpen = false;
+    // The friend is in: the invite gives the stage back. The door stays open for the next one.
+    this.S.inviteOpen = false;
     if (this.roster.seatsLeft() === 0) this.S.invite.status = 'full';
-  }
-
-  turnAway(id) {
-    const entry = this.guests.get(id);
-    if (!entry) return;
-    entry.link.send(message('bye', { reason: 'turned-away' }));
-    setTimeout(() => entry.link.close(), 300);
-    this.drop(entry, 'turned-away', true);
   }
 
   remove(id) {
@@ -190,10 +172,6 @@ export class HostRoom {
     this.drop(entry, 'removed', true);
   }
 
-  waitingCount() {
-    return [...this.guests.values()].filter((g) => g.person && !g.admitted).length;
-  }
-
   drop(entry, reason, quiet = false) {
     if (!this.guests.has(entry.id)) return;
     this.guests.delete(entry.id);
@@ -201,9 +179,8 @@ export class HostRoom {
     const p = this.roster.remove(entry.id);
     this.sinks.stop(`voice-${entry.id}`);
     if (entry.person) this.tiles.remove(entry.person.slot);
-    if (reason !== 'removed' && reason !== 'turned-away') entry.link.close();
-    this.syncWaiting();
-    if (entry.admitted) {
+    if (reason !== 'removed') entry.link.close();
+    if (entry.inRoom) {
       this.updateRelays();
       this.syncPeople();
       if (!quiet && p) this.toast('toast.left', { name: p.name });
@@ -211,8 +188,9 @@ export class HostRoom {
     if (this.S.invite.status === 'full' && this.roster.seatsLeft() > 0) this.S.invite.status = this.door && !this.door.stopped ? 'open' : 'closed';
   }
 
-  admitted() {
-    return [...this.guests.values()].filter((g) => g.admitted);
+  /** The guests in the room. */
+  present() {
+    return [...this.guests.values()].filter((g) => g.inRoom);
   }
 
   // ---------- messages ----------
@@ -220,21 +198,20 @@ export class HostRoom {
   onMessage(entry, text) {
     const m = parseMessage(text);
     if (!m || !FROM_GUEST.has(m.t)) return;
-    if (!entry.admitted && !BEFORE_ADMIT.has(m.t)) return;
+    if (!entry.inRoom) return;
     if (m.t === 'hello') {
       entry.name = m.name;
       if (entry.person) {
         this.roster.rename(entry.id, m.name);
-        this.syncWaiting();
-        if (entry.admitted) this.syncPeople();
+        this.syncPeople();
       }
     } else if (m.t === 'chat') {
       const msg = { id: m.id || randomId(6), slot: entry.person.slot, text: m.text, at: Date.now(), ...(m.reply ? { reply: m.reply } : {}), ...(m.spot ? { spot: m.spot } : {}) };
       this.addChat(msg);
-      for (const g of this.admitted()) if (g !== entry) g.link.send(message('chat', msg));
+      for (const g of this.present()) if (g !== entry) g.link.send(message('chat', msg));
     } else if (m.t === 'react') {
       const slot = entry.person.slot;
-      if (reactChat(this.S, m.id, m.key, slot, m.on, 0)) for (const g of this.admitted()) if (g !== entry) g.link.send(message('react', { id: m.id, key: m.key, on: m.on, slot }));
+      if (reactChat(this.S, m.id, m.key, slot, m.on, 0)) for (const g of this.present()) if (g !== entry) g.link.send(message('react', { id: m.id, key: m.key, on: m.on, slot }));
     } else if (m.t === 'muted') {
       this.roster.setMuted(entry.id, m.muted);
       this.syncPeople();
@@ -266,19 +243,19 @@ export class HostRoom {
     if (!parsed) return false;
     const msg = { id: parsed.id, slot: 0, text: parsed.text, at: Date.now(), ...(parsed.reply ? { reply: parsed.reply } : {}), ...(parsed.spot ? { spot: parsed.spot } : {}) };
     this.addChat(msg);
-    for (const g of this.admitted()) g.link.send(message('chat', msg));
+    for (const g of this.present()) g.link.send(message('chat', msg));
     return true;
   }
 
   sendReact(id, key, on) {
     if (!reactChat(this.S, id, key, 0, on, 0)) return;
-    for (const g of this.admitted()) g.link.send(message('react', { id, key, on, slot: 0 }));
+    for (const g of this.present()) g.link.send(message('react', { id, key, on, slot: 0 }));
   }
 
   async setCamera(track) {
     this.cam = track;
     this.roster.setCam(HOST_ID, !!track);
-    await Promise.all(this.admitted().map((g) => g.link.setCamera(track)));
+    await Promise.all(this.present().map((g) => g.link.setCamera(track)));
     this.syncPeople();
     this.refreshTiles();
   }
@@ -287,7 +264,7 @@ export class HostRoom {
     this.tiles.set(0, { track: this.cam, name: this.S.name, mirror: true });
     for (const g of this.guests.values()) {
       if (!g.person) continue;
-      const on = g.admitted && g.person.cam && g.camTrack;
+      const on = g.inRoom && g.person.cam && g.camTrack;
       this.tiles.set(g.person.slot, { track: on ? g.camTrack : null, name: g.person.name });
     }
   }
@@ -305,7 +282,7 @@ export class HostRoom {
     this.S.people = list.map((p) => ({ ...p, me: p.slot === 0, color: colorForSlot(p.slot), route: this.routeOf(p.slot) }));
     this.S.count = list.length;
     this.stage.setPeople(list);
-    for (const g of this.admitted()) g.link.send(message('people', { people: list }));
+    for (const g of this.present()) g.link.send(message('people', { people: list }));
     this.ext.send({ type: 'people', people: list.filter((p) => p.slot !== 0).map((p) => ({ slot: p.slot, name: p.name, color: colorForSlot(p.slot) })) });
   }
 
@@ -317,19 +294,19 @@ export class HostRoom {
   // ---------- cursors ----------
 
   onCursor(entry, data) {
-    if (!entry.admitted) return;
+    if (!entry.inRoom) return;
     const p = decodeCursor(data);
     if (!p) return;
     const slot = entry.person.slot;
     const bytes = withSlot(new Uint8Array(data), slot);
     this.stage.push({ ...p, slot });
-    for (const g of this.admitted()) if (g !== entry) g.link.sendCursor(bytes);
+    for (const g of this.present()) if (g !== entry) g.link.sendCursor(bytes);
     const { w, h } = this.stage.size();
     this.ext.send({ type: 'cursor', slot, seq: p.seq, x: p.x, y: p.y, kind: p.kind, laser: p.laser, pressed: p.pressed, fw: w, fh: h });
   }
 
   broadcastCursor(bytes) {
-    for (const g of this.admitted()) g.link.sendCursor(bytes);
+    for (const g of this.present()) g.link.sendCursor(bytes);
   }
 
   // ---------- media ----------
@@ -348,7 +325,7 @@ export class HostRoom {
     this.tab = tab;
     tab.video?.addEventListener('ended', () => this.tab === tab && this.stopTab());
     this.stage.setStream(tab.stream, { muted: true });
-    await Promise.all(this.admitted().map((g) => g.link.setTab(tab.video, tab.audio)));
+    await Promise.all(this.present().map((g) => g.link.setTab(tab.video, tab.audio)));
     S.stage.live = true;
     S.stage.audio = !!tab.audio;
     S.stage.surface = tab.video?.getSettings?.().displaySurface || '';
@@ -363,7 +340,7 @@ export class HostRoom {
     for (const tr of this.tab.stream.getTracks()) tr.stop();
     this.tab = null;
     this.stage.setStream(null);
-    for (const g of this.admitted()) g.link.setTab(null, null).catch(() => {});
+    for (const g of this.present()) g.link.setTab(null, null).catch(() => {});
     this.S.stage.live = false;
     this.S.stage.audio = false;
     this.S.ext.matches = null;
@@ -381,7 +358,7 @@ export class HostRoom {
   sendStage(only) {
     const { w, h } = this.stage.size();
     const msg = message('stage', { live: !!this.tab, audio: !!this.tab?.audio, w, h });
-    for (const g of only ? [only] : this.admitted()) g.link.send(msg);
+    for (const g of only ? [only] : this.present()) g.link.send(msg);
     this.S.stage.w = w;
     this.S.stage.h = h;
   }
@@ -389,13 +366,13 @@ export class HostRoom {
   async setMic(track) {
     this.mic = track;
     this.roster.setMuted(HOST_ID, !track);
-    await Promise.all(this.admitted().map((g) => g.link.setVoice(track)));
+    await Promise.all(this.present().map((g) => g.link.setVoice(track)));
     this.syncPeople();
   }
 
   /** Every guest hears the other guests through the host: relay slot i carries another guest's voice. */
   async updateRelays() {
-    const list = this.admitted().sort((a, b) => a.person.slot - b.person.slot);
+    const list = this.present().sort((a, b) => a.person.slot - b.person.slot);
     for (const g of list) {
       const others = list.filter((o) => o !== g).slice(0, RELAY_SLOTS);
       for (let i = 0; i < RELAY_SLOTS; i++) {
@@ -424,7 +401,7 @@ export class HostRoom {
   sendPage(id) {
     const page = this.S.pages.find((p) => p.id === id);
     if (!page) return;
-    for (const g of this.admitted()) g.link.send(message('follow', { url: page.href, title: page.title }));
+    for (const g of this.present()) g.link.send(message('follow', { url: page.href, title: page.title }));
     page.state = 'sent';
   }
 
@@ -438,7 +415,7 @@ export class HostRoom {
     }
     if (Date.now() % 4000 < 1000) {
       let changed = false;
-      for (const g of this.admitted()) {
+      for (const g of this.present()) {
         const s = await g.link.stats().catch(() => null);
         if (s && s.route !== g.route) {
           g.route = s.route;
@@ -472,7 +449,7 @@ export class HostRoom {
   /** For the browser test and debugging: what the host has seen. */
   debug() {
     return {
-      guests: [...this.guests.values()].map((g) => ({ id: g.id, slot: g.person?.slot, admitted: g.admitted, words: g.words })),
+      guests: [...this.guests.values()].map((g) => ({ id: g.id, slot: g.person?.slot, inRoom: g.inRoom })),
       stage: { ...this.stage.stats },
       cursors: [...this.stage.seats.entries()].map(([slot, s]) => ({ slot, visible: s.visible, x: s.x, y: s.y })),
     };

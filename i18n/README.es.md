@@ -26,7 +26,7 @@ El [sitio web](https://kwy404.github.io/tabtango/es/) tiene una pista de prácti
 <table>
   <tr>
     <td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/illustrations/share-tab-dark.svg"><img src="../assets/illustrations/share-tab.svg" alt="Una pestaña compartida bajo dos focos, transmitida a tres amigos"></picture><br><b>1. Comparte una pestaña</b><br>Crea una sala y elige la pestaña. El sonido viaja con ella.</td>
-    <td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/illustrations/six-words-dark.svg"><img src="../assets/illustrations/six-words.svg" alt="Seis palabras, un código QR y seis palabras de confirmación"></picture><br><b>2. Los amigos entran de tres maneras</b><br>Seis palabras, un código QR o un enlace de invitación, todos con las mismas palabras. Las dos pantallas muestran seis palabras de confirmación y tú dejas entrar.</td>
+    <td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/illustrations/six-words-dark.svg"><img src="../assets/illustrations/six-words.svg" alt="Seis palabras, un código QR o un enlace, y el amigo ya está en la sala"></picture><br><b>2. Los amigos entran de tres maneras</b><br>Seis palabras, un código QR o un enlace de invitación, todos con las mismas palabras. Tu amigo pega las palabras, escanea el código o abre el enlace y ya está en la sala, sin nada que confirmar.</td>
     <td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/illustrations/pointer-layer-dark.svg"><img src="../assets/illustrations/pointer-layer.svg" alt="Cursores de colores, ondas de clic y un láser sobre la transmisión"></picture><br><b>3. Señalen, hablen y síganse</b><br>Cursores, ondas de clic y láser, voz, cámaras y chat.</td>
   </tr>
 </table>
@@ -35,7 +35,7 @@ El [sitio web](https://kwy404.github.io/tabtango/es/) tiene una pista de prácti
 
 - **Pestaña con sonido**, o una ventana o toda la pantalla, hasta 1080p a 30 fotogramas por segundo.
 - **Capa de punteros:** el cursor de cada persona en el color de su asiento, suavizado al llegar, con ondas de clic y láser.
-- **Seis palabras, código QR o enlace:** el enlace lleva las palabras después del `#`, la parte que el navegador nunca envía a ningún servidor, y abrirlo lleva directo a la puerta. Seis palabras de confirmación de ambos extremos detectan a quien no debería estar.
+- **Seis palabras, código QR o enlace:** el enlace lleva las palabras después del `#`, la parte que el navegador nunca envía a ningún servidor, y abrirlo lleva directo a la sala. No hay una segunda verificación: las palabras son la entrada, así que compártelas solo con quien quieras.
 - **Voz con supresión de ruido Fuerte**, activada por defecto en un AudioWorklet, con prueba de micrófono.
 - **Chat con respuestas, reacciones y "señala aquí":** un mensaje puede llevar un punto de la pestaña que parpadea en todas las pantallas.
 - **Cámaras, silencio, cámara apagada y selector de micrófono, cámara y altavoz** (donde el navegador lo permite), que funcionan en plena llamada.

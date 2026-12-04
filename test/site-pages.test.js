@@ -152,6 +152,18 @@ describe('website pages and app page', () => {
     expect(app).toContain('class="invite-words"');
   });
 
+  it('have no confirmation step: no words to compare, no let in or turn away, no waiting for the host', () => {
+    const host = read('docs/app/js/host.js');
+    const guest = read('docs/app/js/guest.js');
+    expect(app).not.toMatch(/confirm-words|door-guest|let-in|act\.admit|act\.turnAway|\$store\.tt\.waiting|join\.status === 'confirm'/);
+    expect(host).not.toMatch(/confirmWords|turnAway|admit\(|syncWaiting/);
+    expect(guest).not.toMatch(/confirmWords|status = 'confirm'/);
+    for (const lang of LANGS) {
+      const keys = Object.keys(STRINGS[lang]).filter((k) => /^(join\.(check|waiting)|invite\.(atDoor|compare|letIn|turnAway)|toast\.atDoor|room\.turnedAway)/.test(k));
+      expect(keys, lang).toEqual([]);
+    }
+  });
+
   it('respect reduced motion', () => {
     expect(read('docs/site.css')).toContain('prefers-reduced-motion');
     expect(read('docs/site.js')).toContain('prefers-reduced-motion');

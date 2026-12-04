@@ -26,7 +26,7 @@
 <table>
   <tr>
     <td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/illustrations/share-tab-dark.svg"><img src="../assets/illustrations/share-tab.svg" alt="2つのスポットライトの下の共有タブが3人の友だちに配信されている"></picture><br><b>1. タブを共有する</b><br>ルームを作って共有するタブを選びます。音もいっしょに届きます。</td>
-    <td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/illustrations/six-words-dark.svg"><img src="../assets/illustrations/six-words.svg" alt="6つの言葉、QRコード、6つの確認用の言葉"></picture><br><b>2. 友だちは3通りで入れる</b><br>6つの言葉、QRコード、招待リンクのどれでも、同じ言葉を使います。両方の画面に6つの確認用の言葉が出るので、あなたが入室を許可します。</td>
+    <td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/illustrations/six-words-dark.svg"><img src="../assets/illustrations/six-words.svg" alt="6つの言葉、QRコード、リンクで、友だちはそのままルームへ"></picture><br><b>2. 友だちは3通りで入れる</b><br>6つの言葉、QRコード、招待リンクのどれでも、同じ言葉を使います。友だちは言葉を貼り付けるか、コードを読み取るか、リンクを開くだけでルームに入れます。確認の手順はありません。</td>
     <td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/illustrations/pointer-layer-dark.svg"><img src="../assets/illustrations/pointer-layer.svg" alt="配信の上に重なるカラーカーソル、クリックの波紋、レーザー"></picture><br><b>3. 指して、話して、ついていく</b><br>カーソル、クリックの波紋、レーザー、音声、カメラ、チャット。</td>
   </tr>
 </table>
@@ -35,7 +35,7 @@
 
 - **音つきのタブ共有**。ウィンドウや画面全体も、最大1080p、毎秒30フレームで共有できます。
 - **ポインター機能:** 全員のカーソルを席の色で表示し、届いたときになめらかに動かし、クリックの波紋とレーザーも出ます。
-- **6つの言葉、QRコード、リンク:** リンクは言葉を`#`の後ろに入れます。ブラウザはその部分をどのサーバーにも送らず、リンクを開けばそのまま入口に着きます。両側の6つの確認用の言葉で、入るべきでない人を見つけられます。
+- **6つの言葉、QRコード、リンク:** リンクは言葉を`#`の後ろに入れます。ブラウザはその部分をどのサーバーにも送らず、リンクを開けばそのままルームに入れます。2回目の確認はなく、言葉がそのままチケットなので、招待したい人にだけ共有してください。
 - **強力なノイズ抑制つきの音声。** AudioWorkletで標準でオンになり、マイクテストもあります。
 - **返信、リアクション、「ここを見て」つきのチャット:** メッセージに共有タブの1点を添えると、全員の画面で点滅します。
 - **カメラ、ミュート、カメラオフ、マイク、カメラ、スピーカーの選択**(ブラウザが許す場合)。通話中でも切り替えられます。

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { fakeBroker } from './fake-broker.js';
 import { DoorKnocker, RoomDoor } from '../src/pairing.js';
-import { confirmWords, generateWords } from '../src/words.js';
+import { generateWords } from '../src/words.js';
 
 const opts = (WebSocket, extra = {}) => ({ brokers: ['wss://a', 'wss://b'], WebSocket, iterations: 1000, knockEvery: 20, timeout: 200, ...extra });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -17,7 +17,7 @@ describe('six word room door over relays', () => {
   it('gives each guest its own offer and takes each answer once', async () => {
     const WS = fakeBroker();
     const made = [];
-    const door = new RoomDoor((guest) => (made.push(guest), { sdp: `offer for ${guest}`, nonce: `n-${guest}` }), opts(WS));
+    const door = new RoomDoor((guest) => (made.push(guest), { sdp: `offer for ${guest}` }), opts(WS));
     const words = await door.start();
     const answers = [];
     door.on('answer', (m) => answers.push(m));
@@ -115,12 +115,24 @@ describe('six word room door over relays', () => {
     for (const s of [door, stranger]) s.stop();
   });
 
-  it('gives each guest different confirmation words with the host', () => {
-    const host = 'sha-256 aa';
-    const one = confirmWords(host, 'sha-256 bb', 'nonce1');
-    const two = confirmWords(host, 'sha-256 cc', 'nonce2');
-    expect(one).toHaveLength(6);
-    expect(one).not.toEqual(two);
-    expect(confirmWords('sha-256 bb', host, 'nonce1')).toEqual(one);
+  it('makes no offer for a relay user who does not know the words, while a friend with them gets one', async () => {
+    const WS = fakeBroker();
+    const made = [];
+    const door = new RoomDoor((guest) => (made.push(guest), { sdp: 'offer' }), opts(WS));
+    const words = await door.start();
+    const stranger = new DoorKnocker(opts(WS));
+    let strangerGot = false;
+    stranger.on('offer', () => (strangerGot = true));
+    await stranger.start(generateWords());
+    await wait(200);
+    expect(made).toEqual([]);
+    expect(strangerGot).toBe(false);
+    const friend = new DoorKnocker(opts(WS));
+    let offer = null;
+    friend.on('offer', (m) => (offer = m));
+    await friend.start(words);
+    await until(() => offer);
+    expect(made).toEqual([friend.id]);
+    for (const s of [door, stranger, friend]) s.stop();
   });
 });

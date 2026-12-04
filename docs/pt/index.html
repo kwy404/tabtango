@@ -41,9 +41,9 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Geist+Mono:wght@400..600&amp;family=Mynerve&amp;family=Rozha+One&amp;display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.1/dist/monsoon.min.css">
-<link rel="stylesheet" href="../site.css?v=236806b4a3">
+<link rel="stylesheet" href="../site.css?v=ab6bcb87d9">
 <script src="https://cdn.jsdelivr.net/npm/voodoojs@1.1.1/dist/voodoo.full.min.js" data-manual defer></script>
-<script type="module" src="../site.js?v=236806b4a3"></script>
+<script type="module" src="../site.js?v=ab6bcb87d9"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -115,7 +115,7 @@
       "name": "Os amigos entram sem instalar nada?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sim. Eles abrem o link de convite, digitam as seis palavras ou leem o QR code e já estão na porta. Nada é instalado. A extensão é opcional e só para quem cria a sala."
+        "text": "Sim. Eles abrem o link de convite, digitam as seis palavras ou leem o QR code e já estão na sala. Nada é instalado. A extensão é opcional e só para quem cria a sala."
       }
     },
     {
@@ -139,7 +139,7 @@
       "name": "Como os amigos entram?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "De três jeitos, todos com as mesmas seis palavras: digitando, lendo o QR code com a câmera do celular ou abrindo o link de convite. O link guarda as palavras depois do #, uma parte que o navegador nunca envia a nenhum servidor. As palavras valem dez minutos, e os dois lados comparam seis palavras de confirmação antes de você deixar alguém entrar."
+        "text": "De três jeitos, todos com as mesmas seis palavras: digitando, lendo o QR code com a câmera do celular ou abrindo o link de convite. O link guarda as palavras depois do #, uma parte que o navegador nunca envia a nenhum servidor. As palavras valem dez minutos, e quem as tiver entra direto, sem segunda conferência, então compartilhe só com quem você quer."
       }
     },
     {
@@ -235,8 +235,8 @@
     </li>
     <li class="tg-fig reveal">
       <div class="tg-fig-num" aria-hidden="true"><small>Figura</small><b>2</b></div>
-      <figure class="tg-plate tg-fig-plate"><img class="tg-only-light" src="../assets/illustrations/six-words.svg" width="640" height="400" alt="Convite com seis palavras, QR code ou link, depois seis palavras de confirmação" loading="lazy" decoding="async"><img class="tg-only-dark" src="../assets/illustrations/six-words-dark.svg" width="640" height="400" alt="" loading="lazy" decoding="async"></figure>
-      <div class="tg-fig-copy"><h3>Os amigos entram de três jeitos</h3><p>Um botão mostra seis palavras, um QR code e um link de convite, todos com as mesmas palavras. Os amigos digitam as palavras, leem o código ou abrem o link. Vocês comparam seis palavras de confirmação e você deixa entrar.</p></div>
+      <figure class="tg-plate tg-fig-plate"><img class="tg-only-light" src="../assets/illustrations/six-words.svg" width="640" height="400" alt="Convite com seis palavras, QR code ou link, e o amigo já entra" loading="lazy" decoding="async"><img class="tg-only-dark" src="../assets/illustrations/six-words-dark.svg" width="640" height="400" alt="" loading="lazy" decoding="async"></figure>
+      <div class="tg-fig-copy"><h3>Os amigos entram de três jeitos</h3><p>Um botão mostra seis palavras, um QR code e um link de convite, todos com as mesmas palavras. Os amigos digitam ou colam as palavras, leem o código ou abrem o link e já estão na sala. Nada para comparar, ninguém para aprovar.</p></div>
     </li>
     <li class="tg-fig reveal">
       <div class="tg-fig-num" aria-hidden="true"><small>Figura</small><b>3</b></div>
@@ -300,7 +300,7 @@
   <div class="tg-ledger reveal">
     <div class="tg-ledger-col">
       <h3><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-cursor"/></svg> Só o app</h3>
-      <ul><li>Compartilhar uma aba com o som, ou uma janela ou a tela</li><li>Convite com seis palavras, QR code ou link, palavras de confirmação</li><li>Camada de ponteiros no app: cursores, ondas, laser</li><li>Voz com supressão de ruído, câmeras e chat de texto</li><li>Enviar o endereço de uma página à mão</li></ul>
+      <ul><li>Compartilhar uma aba com o som, ou uma janela ou a tela</li><li>Convite com seis palavras, QR code ou link, em um passo</li><li>Camada de ponteiros no app: cursores, ondas, laser</li><li>Voz com supressão de ruído, câmeras e chat de texto</li><li>Enviar o endereço de uma página à mão</li></ul>
     </div>
     <div class="tg-ledger-col tg-ledger-ext">
       <h3><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-puzzle"/></svg> Com a extensão</h3>
@@ -379,7 +379,7 @@
   </header>
   <ul class="tg-seals">
     <li class="reveal"><span class="tg-seal" aria-hidden="true"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-wifi"/></svg></span><h3>Nenhum servidor nosso</h3><p>O site são arquivos estáticos. Vídeo, voz, chat e cursores vão direto entre os navegadores por WebRTC.</p></li>
-    <li class="reveal"><span class="tg-seal" aria-hidden="true"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg></span><h3>Criptografia de ponta a ponta</h3><p>Toda conexão é criptografada com DTLS. As seis palavras de confirmação vêm dos certificados das duas pontas, então um estranho não entra sem ser notado.</p></li>
+    <li class="reveal"><span class="tg-seal" aria-hidden="true"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg></span><h3>Criptografia de ponta a ponta</h3><p>Toda conexão é criptografada com DTLS. O aperto de mão viaja selado com uma chave feita das seis palavras, então só quem tem as palavras consegue entrar, e os relays só veem texto cifrado.</p></li>
     <li class="reveal"><span class="tg-seal" aria-hidden="true"><svg class="tg-ic" aria-hidden="true" focusable="false"><use href="#i-users"/></svg></span><h3>Sem conta, sem rastreio</h3><p>Escolha um nome e pronto. Sem cadastro, sem analytics, sem anúncios. Seu nome e configurações ficam no seu navegador.</p></li>
   </ul>
 </section>
@@ -404,7 +404,7 @@
     </div>
     <div class="tg-qa reveal" v-data="{ open: false }">
       <h3><button class="tg-q" type="button" id="faq-q-3" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-3" @click="open = !open"><span>Os amigos entram sem instalar nada?</span><svg class="tg-ic tg-chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button></h3>
-      <div class="tg-a" id="faq-a-3" role="region" aria-labelledby="faq-q-3" v-show="open"><p>Sim. Eles abrem o link de convite, digitam as seis palavras ou leem o QR code e já estão na porta. Nada é instalado. A extensão é opcional e só para quem cria a sala.</p></div>
+      <div class="tg-a" id="faq-a-3" role="region" aria-labelledby="faq-q-3" v-show="open"><p>Sim. Eles abrem o link de convite, digitam as seis palavras ou leem o QR code e já estão na sala. Nada é instalado. A extensão é opcional e só para quem cria a sala.</p></div>
     </div>
     <div class="tg-qa reveal" v-data="{ open: false }">
       <h3><button class="tg-q" type="button" id="faq-q-4" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-4" @click="open = !open"><span>Meus amigos podem clicar na minha aba?</span><svg class="tg-ic tg-chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button></h3>
@@ -416,7 +416,7 @@
     </div>
     <div class="tg-qa reveal" v-data="{ open: false }">
       <h3><button class="tg-q" type="button" id="faq-q-6" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-6" @click="open = !open"><span>Como os amigos entram?</span><svg class="tg-ic tg-chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button></h3>
-      <div class="tg-a" id="faq-a-6" role="region" aria-labelledby="faq-q-6" v-show="open"><p>De três jeitos, todos com as mesmas seis palavras: digitando, lendo o QR code com a câmera do celular ou abrindo o link de convite. O link guarda as palavras depois do #, uma parte que o navegador nunca envia a nenhum servidor. As palavras valem dez minutos, e os dois lados comparam seis palavras de confirmação antes de você deixar alguém entrar.</p></div>
+      <div class="tg-a" id="faq-a-6" role="region" aria-labelledby="faq-q-6" v-show="open"><p>De três jeitos, todos com as mesmas seis palavras: digitando, lendo o QR code com a câmera do celular ou abrindo o link de convite. O link guarda as palavras depois do #, uma parte que o navegador nunca envia a nenhum servidor. As palavras valem dez minutos, e quem as tiver entra direto, sem segunda conferência, então compartilhe só com quem você quer.</p></div>
     </div>
     <div class="tg-qa reveal" v-data="{ open: false }">
       <h3><button class="tg-q" type="button" id="faq-q-7" :aria-expanded="open ? 'true' : 'false'" aria-controls="faq-a-7" @click="open = !open"><span>Dá para conversar e se ver?</span><svg class="tg-ic tg-chev" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button></h3>

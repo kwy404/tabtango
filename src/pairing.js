@@ -3,8 +3,9 @@
 //   host:  shows the words, and for every guest that knocks (up to the free seats) makes a fresh
 //          offer for that guest only, then takes that guest's answer
 //   guest: knocks with "join" until its offer arrives, then sends its answer a few times
-// The words stay open for 10 minutes or until the host closes the door. Every guest still has to
-// be let in by the host after both screens show the same confirmation words (see words.js).
+// The words stay open for 10 minutes or until the host closes the door. They are the whole
+// ticket: a guest whose answer arrives sealed with the key from the words is in the room as soon
+// as its connection opens, with nothing else to confirm.
 // The brokers are not ours and only ever see a random topic and ciphertext.
 
 import { Emitter } from './emitter.js';

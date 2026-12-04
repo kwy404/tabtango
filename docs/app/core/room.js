@@ -48,22 +48,23 @@ export const cleanChat = (s) =>
     .slice(0, CHAT_MAX);
 
 /**
- * The host's list of people. Seat 0 is the host. A guest gets a seat when its connection opens
- * (state 'waiting'), is 'in' once the host lets it in after comparing the words, and frees the
- * seat when it leaves or is turned away. The host may name one person the driver: their pointer
- * leads and is highlighted on every screen. It never gives anyone control of the host's browser.
+ * The host's list of people. Seat 0 is the host. A guest who came with the six words is in the
+ * room the moment its connection opens: it gets the lowest free seat, with nothing to confirm,
+ * and frees the seat when it leaves or is removed. The host may name one person the driver: their
+ * pointer leads and is highlighted on every screen. It never gives anyone control of the host's
+ * browser.
  */
 export class Roster {
   constructor(host) {
-    this.people = new Map([[host.id, { id: host.id, name: cleanName(host.name, 'Host'), slot: 0, state: 'in', host: true, muted: true, cam: false }]]);
+    this.people = new Map([[host.id, { id: host.id, name: cleanName(host.name, 'Host'), slot: 0, host: true, muted: true, cam: false }]]);
     this.hostId = host.id;
     this.driver = null;
   }
 
-  /** Names the driver by seat, or null for nobody. Only someone who is in can drive. */
+  /** Names the driver by seat, or null for nobody. */
   setDriver(slot) {
     const p = slot === null ? null : this.bySlot(slot);
-    this.driver = p && p.state === 'in' ? p.slot : null;
+    this.driver = p ? p.slot : null;
     return this.driver;
   }
 
@@ -75,23 +76,16 @@ export class Roster {
     return MAX_PEOPLE - this.people.size;
   }
 
-  /** Gives a newcomer the lowest free seat. Returns the person, or null when the room is full. */
+  /** Gives a newcomer the lowest free seat, in the room at once. Returns the person, or null when the room is full. */
   seat(id, name) {
     if (this.people.has(id)) return this.people.get(id);
     if (this.seatsLeft() <= 0) return null;
     const used = new Set([...this.people.values()].map((p) => p.slot));
     let slot = 1;
     while (used.has(slot)) slot++;
-    const person = { id, name: cleanName(name), slot, state: 'waiting', host: false, muted: true, cam: false };
+    const person = { id, name: cleanName(name), slot, host: false, muted: true, cam: false };
     this.people.set(id, person);
     return person;
-  }
-
-  admit(id) {
-    const p = this.people.get(id);
-    if (!p || p.host) return false;
-    p.state = 'in';
-    return true;
   }
 
   rename(id, name) {
@@ -126,15 +120,14 @@ export class Roster {
     return null;
   }
 
-  /** People who are in, guests only: they receive the stream, chat and cursors. */
-  admitted() {
-    return [...this.people.values()].filter((p) => !p.host && p.state === 'in');
+  /** The guests in the room: they receive the stream, chat and cursors. */
+  guests() {
+    return [...this.people.values()].filter((p) => !p.host);
   }
 
-  /** What every guest is told about the room. Waiting guests are not shown to others. */
+  /** What every guest is told about the room. */
   publicList() {
     return [...this.people.values()]
-      .filter((p) => p.state === 'in')
       .sort((a, b) => a.slot - b.slot)
       .map((p) => ({ slot: p.slot, name: p.name, host: p.host, muted: p.muted, cam: !!p.cam, driver: p.slot === this.driver }));
   }
@@ -144,7 +137,7 @@ export class Roster {
 const TYPES = {
   hello: (m) => ({ name: cleanName(m.name) }),
   welcome: (m) => (Number.isInteger(m.slot) && m.slot >= 0 && m.slot < MAX_PEOPLE ? { slot: m.slot, room: clean(m.room, 40) } : null),
-  admitted: () => ({}),
+
   people: (m) => (Array.isArray(m.people) ? { people: m.people.slice(0, MAX_PEOPLE).map(personIn).filter(Boolean) } : null),
   chat: (m) => {
     const text = cleanChat(m.text);
@@ -219,5 +212,3 @@ export function parseMessage(text) {
 
 /** Messages a guest may send to the host. Everything else from a guest is ignored. */
 export const FROM_GUEST = new Set(['hello', 'chat', 'react', 'muted', 'cam', 'bye', 'ping', 'pong']);
-/** What a guest may send before it is let in. */
-export const BEFORE_ADMIT = new Set(['hello', 'bye', 'ping', 'pong']);

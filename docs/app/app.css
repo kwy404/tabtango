@@ -220,11 +220,9 @@ main { position: relative; z-index: 1; outline: none; }
 .join-card { width: min(560px, 100%); text-align: center; padding: 32px 24px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); display: grid; gap: 14px; justify-items: center; }
 .join-card h2 { font-size: 22px; letter-spacing: -0.02em; margin: 0; display: flex; gap: 10px; align-items: center; justify-content: center; }
 .join-art { width: 120px; height: auto; }
-.confirm-words, .invite-words { list-style: none; margin: 8px 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; }
-.confirm-words li, .invite-words li { display: flex; gap: 8px; align-items: baseline; padding: 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); font: 600 17px var(--mono); }
-.confirm-words li span, .invite-words li span { font-size: 11px; color: var(--muted-foreground); }
-.small-words li { padding: 8px; font-size: 14px; }
-.waiting { display: flex; gap: 8px; align-items: center; color: var(--accent); margin: 0; }
+.invite-words { list-style: none; margin: 8px 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; }
+.invite-words li { display: flex; gap: 8px; align-items: baseline; padding: 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); font: 600 17px var(--mono); }
+.invite-words li span { font-size: 11px; color: var(--muted-foreground); }
 
 /* ---------- room ---------- */
 .room { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; padding: 16px; max-width: 2200px; margin: 0 auto; min-height: calc(100dvh - var(--bar-h)); }
@@ -331,10 +329,6 @@ main { position: relative; z-index: 1; outline: none; }
 .invite-link .row { flex-wrap: nowrap; }
 .invite-link input { font: 500 13px var(--mono); min-width: 0; }
 .invite-link p { margin: 0; }
-.door { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); display: grid; gap: 12px; }
-.door h3 { margin: 0; font-size: 15px; }
-.door-guest { padding: 12px; border-radius: 12px; border: 1px solid color-mix(in oklab, var(--c) 40%, var(--border)); background: var(--surface-2); }
-.door-guest p { margin: 0 0 4px; display: flex; align-items: center; gap: 8px; }
 .modal-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-top: 18px; }
 .settings-box { --modal-w: 560px; }
 .set-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
@@ -372,7 +366,7 @@ main { position: relative; z-index: 1; outline: none; }
   .stage-tools .label-text { display: none; }
   .invite-body { grid-template-columns: 1fr; justify-items: center; }
   .qr-card { width: 200px; }
-  .confirm-words, .invite-words { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .invite-words { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .word-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 360px) {

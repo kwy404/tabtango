@@ -5,7 +5,7 @@
 
 // VERSION is the asset version stamped by scripts/sync-core.mjs. The pages ask for scripts and
 // styles with ?v=VERSION, so the cache name and the precached URLs change with them.
-const VERSION = '236806b4a3';
+const VERSION = 'ab6bcb87d9';
 const CACHE = `tabtango-app-${VERSION}`;
 const SHELL = [
   './',

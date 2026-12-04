@@ -48,7 +48,7 @@
     "figure": "Figura",
     "items": [
       ["Comparte una pestaña", "Crea una sala y elige la pestaña que quieres mostrar. Su sonido va incluido. La pestaña sigue funcionando con normalidad para ti.", "Comparte una pestaña: tus amigos la ven en vivo, con su sonido"],
-      ["Tus amigos entran de tres formas", "Un botón muestra seis palabras, un código QR y un enlace de invitación, todos con las mismas palabras. Tus amigos escriben las palabras, escanean el código o abren el enlace. Los dos comparan seis palabras de confirmación y tú los dejas entrar.", "Invitación con seis palabras, un código QR o un enlace, y luego seis palabras de confirmación"],
+      ["Tus amigos entran de tres formas", "Un botón muestra seis palabras, un código QR y un enlace de invitación, todos con las mismas palabras. Tus amigos escriben o pegan las palabras, escanean el código o abren el enlace y ya están en la sala. Nada que comparar, nadie que apruebe.", "Invitación con seis palabras, un código QR o un enlace, y tu amigo ya está dentro"],
       ["Señalen, hablen y sigan", "Todos ven el cursor de color de todos, las ondas de los clics y un puntero láser sobre la transmisión. Habla con supresión de ruido fuerte, activa las cámaras, chatea, comparte una ventana o la pantalla y envía la página en la que estás para que tus amigos la abran.", "Todos ven el cursor de color de todos, las ondas de los clics y un puntero láser"]
     ]
   },
@@ -84,7 +84,7 @@
     "colExt": "Con la extensión",
     "app": [
       "Compartir una pestaña con su sonido, o una ventana o la pantalla",
-      "Invitaciones con seis palabras, código QR o enlace, y palabras de confirmación",
+      "Invitaciones con seis palabras, código QR o enlace, en un solo paso",
       "Capa de punteros en la aplicación: cursores, ondas, láser",
       "Voz con supresión de ruido, cámaras y chat de texto",
       "Enviar a mano la dirección de una página a los invitados"
@@ -160,7 +160,7 @@
     "title": "Directo entre navegadores",
     "items": [
       ["Ningún servidor nuestro", "El sitio son archivos estáticos. El vídeo, la voz, el chat y los cursores van directos entre navegadores por WebRTC."],
-      ["Cifrado de extremo a extremo", "Toda conexión está cifrada con DTLS. Las seis palabras de confirmación salen de los certificados de ambos extremos, así que un desconocido no puede colarse sin que se note."],
+      ["Cifrado de extremo a extremo", "Toda conexión está cifrada con DTLS. El saludo inicial viaja sellado con una clave hecha a partir de las seis palabras, así que solo quien tiene las palabras puede entrar, y los relays solo ven texto cifrado."],
       ["Sin cuenta, sin rastreo", "Elige un nombre y listo. Sin registro, sin analítica, sin anuncios. Tu nombre y tus ajustes se quedan en tu navegador."]
     ]
   },
@@ -171,10 +171,10 @@
       ["¿tabtango es gratis?", "Sí. Es gratis y de código abierto, con licencia MIT."],
       ["¿Cómo comparto una pestaña con sonido?", "Crea una sala, pulsa Compartir una pestaña, elige la pestaña en el selector del navegador y deja activada la opción de compartir también su audio. Tus amigos oyen la pestaña y tu voz."],
       ["¿Cuántas personas caben en una sala?", "Cinco: tú y cuatro amigos."],
-      ["¿Pueden entrar mis amigos sin instalar nada?", "Sí. Abren el enlace de invitación, escriben las seis palabras o escanean el código QR, y ya están en la puerta. No se instala nada. La extensión es opcional y solo para quien organiza."],
+      ["¿Pueden entrar mis amigos sin instalar nada?", "Sí. Abren el enlace de invitación, escriben las seis palabras o escanean el código QR, y ya están en la sala. No se instala nada. La extensión es opcional y solo para quien organiza."],
       ["¿Pueden mis amigos hacer clic en mi pestaña?", "No. Pueden señalar, hacer ondas y usar el láser, y tú lo ves, pero no pueden hacer clic, escribir ni desplazarse en tu navegador. Es a propósito."],
       ["¿Necesito la extensión?", "No. Sin ella, los cursores aparecen en la aplicación sobre la transmisión. La extensión los añade a la pestaña real y ofrece la página en la que estás para enviarla a los invitados."],
-      ["¿Cómo entran mis amigos?", "De tres formas, todas con las mismas seis palabras: escribirlas, escanear el código QR con la cámara del móvil o abrir el enlace de invitación. El enlace guarda las palabras después del #, una parte que los navegadores nunca envían a ningún servidor. Las palabras duran diez minutos, y ambos lados comparan seis palabras de confirmación antes de que dejes entrar a nadie."],
+      ["¿Cómo entran mis amigos?", "De tres formas, todas con las mismas seis palabras: escribirlas, escanear el código QR con la cámara del móvil o abrir el enlace de invitación. El enlace guarda las palabras después del #, una parte que los navegadores nunca envían a ningún servidor. Las palabras duran diez minutos, y quien las tenga entra directo, sin una segunda verificación, así que compártelas solo con quien quieras."],
       ["¿Podemos hablar y vernos?", "Sí. La voz pasa por un supresor de ruido fuerte que funciona dentro de tu navegador, con prueba de micrófono. Las cámaras se ven como cuadros pequeños, y puedes elegir micrófono, cámara y, donde el navegador lo permite, altavoz."],
       ["¿Qué navegadores funcionan?", "Organizar funciona en navegadores de escritorio que pueden compartir una pestaña. Los invitados pueden usar cualquier navegador actual, también en el móvil. La extensión necesita un navegador que cargue extensiones Manifest V3 sin empaquetar."],
       ["¿Funciona sin conexión?", "La aplicación se instala y se abre sin conexión, pero una sala necesita internet para conectarse."]

@@ -24,7 +24,7 @@ Share one browser tab with up to four friends. They watch it live with its sound
 <table>
   <tr>
     <td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/illustrations/share-tab-dark.svg"><img src="assets/illustrations/share-tab.svg" alt="A shared tab under two spotlights, streaming to three friends"></picture><br><b>1. Share a tab</b><br>Start a room and pick the tab to show. Its sound comes along.</td>
-    <td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/illustrations/six-words-dark.svg"><img src="assets/illustrations/six-words.svg" alt="Six words, a QR code and six confirmation words"></picture><br><b>2. Friends join three ways</b><br>Six words, a QR code or an invite link, all carrying the same words. Both screens then show six confirmation words, and you let your friend in.</td>
+    <td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/illustrations/six-words-dark.svg"><img src="assets/illustrations/six-words.svg" alt="Six words, a QR code or a link, and the friend is in the room"></picture><br><b>2. Friends join three ways</b><br>Six words, a QR code or an invite link, all carrying the same words. Your friend pastes them, scans the code or opens the link and is in the room, with nothing to confirm.</td>
     <td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/illustrations/pointer-layer-dark.svg"><img src="assets/illustrations/pointer-layer.svg" alt="Colored cursors, click ripples and a laser trail over the stream"></picture><br><b>3. Point, talk and follow</b><br>Cursors, click ripples and a laser over the stream, voice, cameras and chat.</td>
   </tr>
 </table>
@@ -37,7 +37,7 @@ The [website](https://kwy404.github.io/tabtango/) has a practice floor where you
 | --- | --- |
 | <img src="assets/icons/light/share-tab.svg" width="28" alt=""> **Tab sharing with sound** | A browser tab (or a window or screen) at up to 1080p and 30 frames per second. |
 | <img src="assets/icons/light/pointer.svg" width="28" alt=""> **The pointer layer** | Everyone's cursor in their seat color, smoothed on arrival, with click ripples and a laser. |
-| <img src="assets/icons/light/six-words.svg" width="28" alt=""> **Six words, a QR code or a link** | The link carries the words after the `#`, which browsers never send to any server, and opening it goes straight to the door. Six confirmation words from both ends catch anyone who should not be there. |
+| <img src="assets/icons/light/six-words.svg" width="28" alt=""> **Six words, a QR code or a link** | The link carries the words after the `#`, which browsers never send to any server, and opening it goes straight into the room. There is no second check: the words are the ticket, so share them only with the people you mean. |
 | <img src="assets/icons/light/voice.svg" width="28" alt=""> **Voice with Strong noise suppression** | Our own suppressor runs in an AudioWorklet by default: hum, hiss, fans and keyboard clicks stay out. A mic test lets you hear yourself. |
 | <img src="assets/icons/light/chat.svg" width="28" alt=""> **Chat, replies, reactions, "point at this"** | A message can carry a spot on the shared tab that flashes on every screen. |
 | <img src="assets/icons/light/people.svg" width="28" alt=""> **Cameras and device pickers** | Up to five small cameras next to the stage. Mute, camera off, and a picker for microphone, camera and speaker (where the browser allows it) that works mid call. |
@@ -87,7 +87,7 @@ It is installed by hand because it is not in any extension store. It works in de
 
 ## Under the hood
 
-- **Pairing:** six BIP39 words (66 bits). PBKDF2 and HKDF turn them into a relay topic and an AES-GCM key. The host makes one WebRTC offer per guest; the confirmation words come from both DTLS fingerprints.
+- **Pairing:** six BIP39 words (66 bits). PBKDF2 and HKDF turn them into a relay topic and an AES-GCM key. The host makes one WebRTC offer per guest, and the offer and the answer travel sealed with that key, so the DTLS fingerprints they carry bind each connection to someone who knew the words. A guest is in the room as soon as its connection opens.
 - **Topology:** a star. Each guest has one connection to the host, which passes on chat, cursors, voices and cameras. All media slots are in the first offer, so nothing is renegotiated.
 - **Cursors:** 9 byte packets on an unordered, no retransmit data channel. Coordinates are normalized to the video frame (letterboxing included), sent at most 30 times a second with the last position never lost, and drawn about 90 ms in the past between the two samples around that moment.
 - **Art:** the banner, the dancing parakeets and the illustrations above are SVG files that animate with CSS inside the SVG, and stand still when your system asks for reduced motion.

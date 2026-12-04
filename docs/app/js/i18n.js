@@ -1,7 +1,7 @@
 // English, Portuguese, Spanish and Japanese strings for the app. t(key, vars) reads the language
 // from the store, so every { t('...') } in the page updates when the language changes.
-import { ES } from './i18n-es.js?v=236806b4a3';
-import { JA } from './i18n-ja.js?v=236806b4a3';
+import { ES } from './i18n-es.js?v=ab6bcb87d9';
+import { JA } from './i18n-ja.js?v=ab6bcb87d9';
 
 export const STRINGS = {
   en: {
@@ -28,7 +28,7 @@ export const STRINGS = {
     'home.waysTitle': 'Three ways in, all with the same six words',
     'home.wayWords': 'Type the six words, or paste them all into the first box.',
     'home.wayQr': 'Scan the host’s QR code with your phone camera.',
-    'home.wayLink': 'Open the invite link the host sent: it brings you straight to the door.',
+    'home.wayLink': 'Open the invite link the host sent: it takes you straight into the room.',
     'home.ext': 'Optional: the tabtango extension draws your friends’ cursors on the real tab, not only in this app.',
     'home.extLink': 'How to install it',
     'home.honest': 'Guests can point, talk and chat. Nobody can click or type in your browser.',
@@ -36,9 +36,6 @@ export const STRINGS = {
     'join.looking': 'Looking for the room...',
     'join.relays': 'Meeting point: {n} of {total} public relays answered',
     'join.connecting': 'Found it. Connecting straight to the host...',
-    'join.checkTitle': 'Compare these six words with the host',
-    'join.checkHint': 'The host sees the same six words next to your name. When they match, the host lets you in.',
-    'join.waiting': 'Waiting for the host to let you in',
     'join.cancel': 'Cancel',
     'join.bad': 'Check the words: {list} could not be read.',
     'join.full': 'This room is full. A room holds 5 people.',
@@ -63,7 +60,6 @@ export const STRINGS = {
     'room.ended': 'The room has ended.',
     'room.endedHost': 'The host ended the room.',
     'room.removed': 'The host removed you from the room.',
-    'room.turnedAway': 'The host did not let you in. The words may not have matched.',
     'room.lost': 'The connection to the host was lost.',
     'room.home': 'Back to start',
     'room.route.direct': 'direct',
@@ -122,7 +118,7 @@ export const STRINGS = {
     'invite.copiedShort': 'Copied',
     'invite.copied': 'Invite link copied.',
     'invite.copyFailed': 'Could not copy. Select the link and copy it by hand.',
-    'invite.linkHint': 'The words travel after the # in the link, a part browsers never send to any server. Anyone with the link reaches your door, and you still let them in.',
+    'invite.linkHint': 'The words travel after the # in the link, a part browsers never send to any server. Anyone with the words or the link walks straight in while the door is open, with nothing to approve, so share them only with the people you mean and close the door when everyone is here.',
     'invite.opening': 'Opening the door...',
     'invite.open': 'Open for {left}',
     'invite.closed': 'The door is closed. Open it again to let more people in.',
@@ -132,10 +128,6 @@ export const STRINGS = {
     'invite.close': 'Close the door',
     'invite.done': 'Done',
     'invite.qr': 'QR code with the six words',
-    'invite.atDoor': 'At the door',
-    'invite.compare': 'Ask {name} to read their six words. Let them in only if they match these.',
-    'invite.letIn': 'Words match, let in',
-    'invite.turnAway': 'Turn away',
     'invite.error': 'The public meeting points did not answer: {error}',
 
     'chat.placeholder': 'Message everyone',
@@ -220,7 +212,6 @@ export const STRINGS = {
     'scan.notours': 'That QR code is not a tabtango invite.',
     'scan.nocamera': 'The camera is not available: {error}',
 
-    'toast.atDoor': '{name} is at the door. Open Invite friends to compare the words.',
     'toast.joined': '{name} joined.',
     'toast.left': '{name} left.',
     'toast.page': 'The host sent a page: {host}',
@@ -257,7 +248,7 @@ export const STRINGS = {
     'home.waysTitle': 'Três jeitos de entrar, todos com as mesmas seis palavras',
     'home.wayWords': 'Digite as seis palavras, ou cole todas no primeiro quadro.',
     'home.wayQr': 'Leia o QR code do anfitrião com a câmera do celular.',
-    'home.wayLink': 'Abra o link de convite que o anfitrião mandou: ele leva direto à porta.',
+    'home.wayLink': 'Abra o link de convite que o anfitrião mandou: ele leva você direto para a sala.',
     'home.ext': 'Opcional: a extensão do tabtango desenha os cursores dos amigos na aba de verdade, não só neste app.',
     'home.extLink': 'Como instalar',
     'home.honest': 'Convidados podem apontar, falar e conversar. Ninguém clica nem digita no seu navegador.',
@@ -265,9 +256,6 @@ export const STRINGS = {
     'join.looking': 'Procurando a sala...',
     'join.relays': 'Ponto de encontro: {n} de {total} relays públicos responderam',
     'join.connecting': 'Achamos. Conectando direto com o anfitrião...',
-    'join.checkTitle': 'Compare estas seis palavras com o anfitrião',
-    'join.checkHint': 'O anfitrião vê as mesmas seis palavras ao lado do seu nome. Quando baterem, ele deixa você entrar.',
-    'join.waiting': 'Esperando o anfitrião deixar você entrar',
     'join.cancel': 'Cancelar',
     'join.bad': 'Confira as palavras: não deu para ler {list}.',
     'join.full': 'Esta sala está cheia. Uma sala comporta 5 pessoas.',
@@ -292,7 +280,6 @@ export const STRINGS = {
     'room.ended': 'A sala terminou.',
     'room.endedHost': 'O anfitrião encerrou a sala.',
     'room.removed': 'O anfitrião removeu você da sala.',
-    'room.turnedAway': 'O anfitrião não deixou você entrar. Talvez as palavras não tenham batido.',
     'room.lost': 'A conexão com o anfitrião caiu.',
     'room.home': 'Voltar ao início',
     'room.route.direct': 'direta',
@@ -351,7 +338,7 @@ export const STRINGS = {
     'invite.copiedShort': 'Copiado',
     'invite.copied': 'Link de convite copiado.',
     'invite.copyFailed': 'Não deu para copiar. Selecione o link e copie à mão.',
-    'invite.linkHint': 'As palavras vão depois do # no link, uma parte que o navegador nunca envia a nenhum servidor. Quem tiver o link chega à sua porta, e você ainda decide se entra.',
+    'invite.linkHint': 'As palavras vão depois do # no link, uma parte que o navegador nunca envia a nenhum servidor. Quem tiver as palavras ou o link entra direto enquanto a porta estiver aberta, sem aprovação, então compartilhe só com quem você quer e feche a porta quando todos chegarem.',
     'invite.opening': 'Abrindo a porta...',
     'invite.open': 'Aberta por {left}',
     'invite.closed': 'A porta está fechada. Abra de novo para deixar mais gente entrar.',
@@ -361,10 +348,6 @@ export const STRINGS = {
     'invite.close': 'Fechar a porta',
     'invite.done': 'Pronto',
     'invite.qr': 'QR code com as seis palavras',
-    'invite.atDoor': 'Na porta',
-    'invite.compare': 'Peça para {name} ler as seis palavras. Deixe entrar só se baterem com estas.',
-    'invite.letIn': 'As palavras batem, deixar entrar',
-    'invite.turnAway': 'Recusar',
     'invite.error': 'Os pontos de encontro públicos não responderam: {error}',
 
     'chat.placeholder': 'Mensagem para todos',
@@ -449,7 +432,6 @@ export const STRINGS = {
     'scan.notours': 'Esse QR code não é um convite do tabtango.',
     'scan.nocamera': 'A câmera não está disponível: {error}',
 
-    'toast.atDoor': '{name} está na porta. Abra Convidar amigos para comparar as palavras.',
     'toast.joined': '{name} entrou.',
     'toast.left': '{name} saiu.',
     'toast.page': 'O anfitrião enviou uma página: {host}',

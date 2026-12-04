@@ -139,8 +139,6 @@ try {
   const words = (await host.page.getAttribute('.invite-words', 'data-words')).split(' ');
   for (let i = 0; i < 6; i++) await guest.page.fill(`#word-${i}`, words[i]);
   await guest.page.click('#join');
-  await host.page.waitForSelector('.door-guest .let-in', { timeout: 60000 });
-  await host.page.click('.door-guest .let-in');
   await wait(guest, () => window.tabtango.S.admitted && window.tabtango.S.stage.live && document.querySelector('#stage video').videoWidth > 0);
   log('a guest joins and watches the tab');
 

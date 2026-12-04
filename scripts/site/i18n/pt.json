@@ -48,7 +48,7 @@
     "figure": "Figura",
     "items": [
       ["Compartilhe uma aba", "Crie uma sala e escolha a aba que quer mostrar. O som vai junto. A aba continua funcionando normalmente para você.", "Compartilhe uma aba: os amigos veem ao vivo, com o som"],
-      ["Os amigos entram de três jeitos", "Um botão mostra seis palavras, um QR code e um link de convite, todos com as mesmas palavras. Os amigos digitam as palavras, leem o código ou abrem o link. Vocês comparam seis palavras de confirmação e você deixa entrar.", "Convite com seis palavras, QR code ou link, depois seis palavras de confirmação"],
+      ["Os amigos entram de três jeitos", "Um botão mostra seis palavras, um QR code e um link de convite, todos com as mesmas palavras. Os amigos digitam ou colam as palavras, leem o código ou abrem o link e já estão na sala. Nada para comparar, ninguém para aprovar.", "Convite com seis palavras, QR code ou link, e o amigo já entra"],
       ["Apontem, conversem e sigam", "Todos veem o cursor colorido de todos, ondas de clique e um laser sobre a transmissão. Fale com supressão de ruído forte, ligue a câmera, converse no chat, compartilhe uma janela ou a tela e envie a página em que você está para os amigos abrirem.", "Todos veem o cursor colorido de todos, ondas de clique e um laser"]
     ]
   },
@@ -84,7 +84,7 @@
     "colExt": "Com a extensão",
     "app": [
       "Compartilhar uma aba com o som, ou uma janela ou a tela",
-      "Convite com seis palavras, QR code ou link, palavras de confirmação",
+      "Convite com seis palavras, QR code ou link, em um passo",
       "Camada de ponteiros no app: cursores, ondas, laser",
       "Voz com supressão de ruído, câmeras e chat de texto",
       "Enviar o endereço de uma página à mão"
@@ -160,7 +160,7 @@
     "title": "Direto entre os navegadores",
     "items": [
       ["Nenhum servidor nosso", "O site são arquivos estáticos. Vídeo, voz, chat e cursores vão direto entre os navegadores por WebRTC."],
-      ["Criptografia de ponta a ponta", "Toda conexão é criptografada com DTLS. As seis palavras de confirmação vêm dos certificados das duas pontas, então um estranho não entra sem ser notado."],
+      ["Criptografia de ponta a ponta", "Toda conexão é criptografada com DTLS. O aperto de mão viaja selado com uma chave feita das seis palavras, então só quem tem as palavras consegue entrar, e os relays só veem texto cifrado."],
       ["Sem conta, sem rastreio", "Escolha um nome e pronto. Sem cadastro, sem analytics, sem anúncios. Seu nome e configurações ficam no seu navegador."]
     ]
   },
@@ -171,10 +171,10 @@
       ["O tabtango é grátis?", "Sim. É grátis e de código aberto, com licença MIT."],
       ["Como compartilho uma aba com som?", "Crie uma sala, aperte Compartilhar uma aba, escolha a aba no seletor do navegador e deixe ligada a opção de compartilhar também o áudio da aba. Os amigos ouvem a aba e a sua voz."],
       ["Quantas pessoas cabem numa sala?", "Cinco: você e quatro amigos."],
-      ["Os amigos entram sem instalar nada?", "Sim. Eles abrem o link de convite, digitam as seis palavras ou leem o QR code e já estão na porta. Nada é instalado. A extensão é opcional e só para quem cria a sala."],
+      ["Os amigos entram sem instalar nada?", "Sim. Eles abrem o link de convite, digitam as seis palavras ou leem o QR code e já estão na sala. Nada é instalado. A extensão é opcional e só para quem cria a sala."],
       ["Meus amigos podem clicar na minha aba?", "Não. Eles apontam, fazem ondas e usam o laser, e você vê tudo, mas não clicam, digitam nem rolam no seu navegador. É de propósito."],
       ["Preciso da extensão?", "Não. Sem ela, os cursores aparecem no app sobre a transmissão. A extensão coloca os cursores na aba de verdade e oferece a página em que você está para enviar."],
-      ["Como os amigos entram?", "De três jeitos, todos com as mesmas seis palavras: digitando, lendo o QR code com a câmera do celular ou abrindo o link de convite. O link guarda as palavras depois do #, uma parte que o navegador nunca envia a nenhum servidor. As palavras valem dez minutos, e os dois lados comparam seis palavras de confirmação antes de você deixar alguém entrar."],
+      ["Como os amigos entram?", "De três jeitos, todos com as mesmas seis palavras: digitando, lendo o QR code com a câmera do celular ou abrindo o link de convite. O link guarda as palavras depois do #, uma parte que o navegador nunca envia a nenhum servidor. As palavras valem dez minutos, e quem as tiver entra direto, sem segunda conferência, então compartilhe só com quem você quer."],
       ["Dá para conversar e se ver?", "Sim. A voz passa por uma supressão de ruído forte que roda no seu navegador, com teste de microfone. As câmeras aparecem em quadrinhos, e você escolhe o microfone, a câmera e, onde o navegador deixa, o alto-falante."],
       ["Quais navegadores funcionam?", "Criar a sala funciona em navegadores de computador que conseguem compartilhar uma aba. Os convidados podem usar qualquer navegador atual, inclusive no celular. A extensão precisa de um navegador que carregue extensões Manifest V3 sem compactação."],
       ["Funciona offline?", "O app instala e abre offline, mas a sala precisa de internet para conectar."]
