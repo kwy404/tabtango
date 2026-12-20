@@ -48,7 +48,7 @@ for (const file of pages) {
 // README images and relative links.
 for (const file of ['README.md', 'i18n/README.pt-BR.md', 'i18n/README.es.md', 'i18n/README.ja.md']) {
   const text = readFileSync(file, 'utf8');
-  for (const m of text.matchAll(/(?:src|srcset)="([^"]+)"|\]\(((?!https?:)[^)#]+)\)/g)) local(file, m[1] || m[2]);
+  for (const m of text.matchAll(/(?:src|srcset)="((?!https?:)[^"]+)"|\]\(((?!https?:)[^)#]+)\)/g)) local(file, m[1] || m[2]);
 }
 
 // Open Graph images named in the pages, and every SVG must be well formed.
