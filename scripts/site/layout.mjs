@@ -128,7 +128,7 @@ export function topBar(base, code) {
     </nav>
     <div class="tg-tools">
       ${langPick(base, code)}
-      <button class="tg-iconbtn tg-theme" type="button" v-theme-toggle aria-label="${esc(t.nav.theme)}" title="${esc(t.nav.theme)}">${icon('moon', 'tg-ic tg-moon')}${icon('sun', 'tg-ic tg-sun')}</button>
+      <a class="tg-iconbtn" href="https://github.com/sponsors/kwy404" rel="noopener" aria-label="Sponsor" title="Sponsor"><svg class="tg-ic" viewBox="0 0 24 24" width="20" height="20" style="fill:#ea4aaa;stroke:none" aria-hidden="true" focusable="false"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.2 0 4 1.2 5.4 3.1 1.4-1.9 3.2-3.1 5.4-3.1 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg></a><button class="tg-iconbtn tg-theme" type="button" v-theme-toggle aria-label="${esc(t.nav.theme)}" title="${esc(t.nav.theme)}">${icon('moon', 'tg-ic tg-moon')}${icon('sun', 'tg-ic tg-sun')}</button>
       <a class="tg-btn tg-btn-sm tg-open" href="${app}">${txt(t.nav.open)}</a>
       <button class="tg-iconbtn tg-menu" type="button" @click="open = !open" :aria-expanded="open ? 'true' : 'false'" aria-controls="tg-nav" aria-label="${esc(t.nav.menu)}" title="${esc(t.nav.menu)}">${icon('menu')}</button>
     </div>
